@@ -39,9 +39,10 @@ struct CellarEntry: Identifiable, Codable, Equatable {
         price.priceNumeric
     }
 
-    /// The 1-4 stars the user gave; imported ratings on another scale (e.g. "4.5") are rounded and capped.
+    /// The user's own 1-4 star rating; 0 when unrated.
     var stars: Int {
-        min(4, max(0, Int((Double(userRating) ?? 0).rounded())))
+        guard let n = Int(userRating), (1...4).contains(n) else { return 0 }
+        return n
     }
 
     var color: String {
