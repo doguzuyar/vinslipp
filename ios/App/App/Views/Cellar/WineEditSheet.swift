@@ -278,6 +278,27 @@ struct WineEditSheet: View {
                             displayedComponents: .date
                         )
                         .foregroundStyle(.secondary)
+                        if entry.status == .history {
+                            HStack {
+                                Text("Rating")
+                                    .foregroundStyle(.secondary)
+                                Spacer()
+                                // Tapping the current rating again clears it.
+                                ForEach(1...4, id: \.self) { n in
+                                    Button {
+                                        entry.userRating = entry.stars == n ? "" : "\(n)"
+                                    } label: {
+                                        Image(systemName: n <= entry.stars ? "star.fill" : "star")
+                                            .foregroundStyle(.yellow)
+                                            .frame(width: 36, height: 36)
+                                            .contentShape(Rectangle())
+                                    }
+                                    .accessibilityLabel("\(n) star\(n == 1 ? "" : "s")")
+                                }
+                            }
+                            // Plain buttons in one Form row share a tap target.
+                            .buttonStyle(.borderless)
+                        }
                     }
                 }
 

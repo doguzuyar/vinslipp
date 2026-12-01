@@ -39,6 +39,11 @@ struct CellarEntry: Identifiable, Codable, Equatable {
         price.priceNumeric
     }
 
+    /// The 1-4 stars the user gave; imported ratings on another scale (e.g. "4.5") are rounded and capped.
+    var stars: Int {
+        min(4, max(0, Int((Double(userRating) ?? 0).rounded())))
+    }
+
     var color: String {
         guard let year = Int(drinkYear) ?? Int(vintage) else { return "#888888" }
         return AppColors.color(forYear: year)

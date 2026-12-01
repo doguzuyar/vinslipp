@@ -31,6 +31,7 @@ struct CellarTab: View {
     @State private var editingEntry: CellarEntry?
     @State private var shareURL: URL?
     @State private var deleteCandidate: CellarEntry?
+    @State private var ratingCandidate: CellarEntry?
     @State private var showClearConfirm = false
     @State private var showImportConfirm = false
 
@@ -191,6 +192,7 @@ struct CellarTab: View {
                     if let entry = deleteCandidate {
                         cellarService.moveToHistory(id: entry.id)
                         deleteCandidate = nil
+                        ratingCandidate = entry
                     }
                 }
             }
@@ -206,6 +208,32 @@ struct CellarTab: View {
         } message: {
             if let entry = deleteCandidate {
                 Text("What would you like to do with \(entry.winery) \(entry.wineName)?")
+            }
+        }
+        .alert(
+            "Rate This Wine",
+            isPresented: Binding(
+                get: { ratingCandidate != nil },
+                set: { if !$0 { ratingCandidate = nil } }
+            )
+        ) {
+            ForEach((1...4).reversed(), id: \.self) { n in
+                Button(String(repeating: "\u{2605}", count: n)) {
+                    // Rate the stored history entry, not the cellar copy captured before the move.
+                    if let id = ratingCandidate?.id,
+                       var entry = cellarService.entries.first(where: { $0.id == id }) {
+                        entry.userRating = "\(n)"
+                        cellarService.updateEntry(entry)
+                    }
+                    ratingCandidate = nil
+                }
+            }
+            Button("Not Now", role: .cancel) {
+                ratingCandidate = nil
+            }
+        } message: {
+            if let entry = ratingCandidate {
+                Text("How was \(entry.winery) \(entry.wineName)?")
             }
         }
         .alert("Clear All Wines?", isPresented: $showClearConfirm) {
@@ -764,10 +792,18 @@ private struct HistoryWineRow: View {
                         .font(.caption.weight(.medium))
                         .foregroundStyle(.secondary)
                 }
-                Text(wine.wineName)
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
-                    .lineLimit(1)
+                HStack {
+                    Text(wine.wineName)
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                        .lineLimit(1)
+                    Spacer()
+                    if wine.stars > 0 {
+                        Text(String(repeating: "\u{2605}", count: wine.stars))
+                            .font(.caption)
+                            .foregroundStyle(.yellow)
+                    }
+                }
                 HStack(spacing: 8) {
                     if !wine.vintage.isEmpty {
                         Text(wine.vintage)
