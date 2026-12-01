@@ -786,24 +786,20 @@ private struct HistoryWineRow: View {
                         .font(.subheadline.weight(.semibold))
                         .lineLimit(1)
                     Spacer()
-                    // Moving a wine to history stamps addedDate, so here it is the day it was drunk.
-                    Text(DateFormatters.iso.date(from: wine.addedDate)?
-                        .formatted(date: .abbreviated, time: .omitted) ?? wine.addedDate)
-                        .font(.caption.weight(.medium))
-                        .foregroundStyle(.secondary)
-                }
-                HStack {
-                    Text(wine.wineName)
-                        .font(.caption)
-                        .foregroundStyle(.secondary)
-                        .lineLimit(1)
-                    Spacer()
                     if wine.stars > 0 {
                         Text(String(repeating: "\u{2605}", count: wine.stars))
                             .font(.caption)
                             .foregroundStyle(.yellow)
                     }
                 }
+                HStack {
+                    Text(wine.wineName)
+                        .lineLimit(1)
+                    Spacer()
+                    Text(wine.price)
+                }
+                .font(.caption)
+                .foregroundStyle(.secondary)
                 HStack(spacing: 8) {
                     if !wine.vintage.isEmpty {
                         Text(wine.vintage)
@@ -830,6 +826,12 @@ private struct HistoryWineRow: View {
                             .lineLimit(1)
                     }
                     Spacer()
+                    // Moving a wine to history stamps addedDate, so here it is the day it was drunk.
+                    Text(DateFormatters.iso.date(from: wine.addedDate)?
+                        .formatted(date: .abbreviated, time: .omitted) ?? wine.addedDate)
+                        .font(.caption2)
+                        .foregroundStyle(.tertiary)
+                        .lineLimit(1)
                 }
             }
             .padding(.vertical, 8)
