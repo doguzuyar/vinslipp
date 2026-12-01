@@ -269,13 +269,15 @@ struct WineEditSheet: View {
                             Text(entry.source.rawValue.capitalized)
                                 .foregroundStyle(.tertiary)
                         }
-                        HStack {
-                            Text("Added")
-                                .foregroundStyle(.secondary)
-                            Spacer()
-                            Text(entry.addedDate)
-                                .foregroundStyle(.tertiary)
-                        }
+                        DatePicker(
+                            entry.status == .history ? "Drunk" : "Added",
+                            selection: Binding(
+                                get: { DateFormatters.iso.date(from: entry.addedDate) ?? Date() },
+                                set: { entry.addedDate = DateFormatters.iso.string(from: $0) }
+                            ),
+                            displayedComponents: .date
+                        )
+                        .foregroundStyle(.secondary)
                     }
                 }
 

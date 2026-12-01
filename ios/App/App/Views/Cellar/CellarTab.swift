@@ -753,9 +753,17 @@ private struct HistoryWineRow: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
             VStack(alignment: .leading, spacing: 2) {
-                Text(wine.winery)
-                    .font(.subheadline.weight(.semibold))
-                    .lineLimit(1)
+                HStack {
+                    Text(wine.winery)
+                        .font(.subheadline.weight(.semibold))
+                        .lineLimit(1)
+                    Spacer()
+                    // Moving a wine to history stamps addedDate, so here it is the day it was drunk.
+                    Text(DateFormatters.iso.date(from: wine.addedDate)?
+                        .formatted(date: .abbreviated, time: .omitted) ?? wine.addedDate)
+                        .font(.caption.weight(.medium))
+                        .foregroundStyle(.secondary)
+                }
                 Text(wine.wineName)
                     .font(.caption)
                     .foregroundStyle(.secondary)
