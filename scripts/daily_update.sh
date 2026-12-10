@@ -4,7 +4,12 @@ source ~/.profile
 set -eo pipefail
 cd ~/vinslipp
 
-git pull --rebase --autostash
+# A network blip at 04:00 (DNS down on 2026-12-09) must not cost the whole day: retry for up to an hour.
+for i in {1..12}; do
+    git pull --rebase --autostash && break
+    [ "$i" -eq 12 ] && exit 1
+    sleep 300
+done
 
 .venv/bin/python scripts/wine_cellar.py
 # Ratings land in releases.json as they come; a crash keeps the ones already made.
@@ -22,5 +27,8 @@ else
     echo "Auction step failed, skipped"
 fi
 
-git pull --rebase --autostash
-git push
+for i in {1..12}; do
+    git pull --rebase --autostash && git push && break
+    [ "$i" -eq 12 ] && exit 1
+    sleep 300
+done
