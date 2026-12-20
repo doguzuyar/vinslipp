@@ -593,13 +593,18 @@ struct ProducerDetail: View {
         return region == "bordeaux" ? "Bdx" : region == "burgundy" ? "Burg" : region
     }
 
+    @EnvironmentObject private var dataService: DataService
+
     // Region-level vintage index (the Vintage view's factor) for this producer's region.
+    // Like vs Avg, a vintage under minLots region lots still shows, in grey.
     @ViewBuilder
     private func regionIndexText(for vintage: Int) -> some View {
-        if let region = producerRegion, let factor = vintageIndex[region]?[String(vintage)] {
+        if let region = producerRegion,
+           let factor = dataService.auctionData?.vintage_index?[region]?[String(vintage)] {
+            let lots = dataService.auctionData?.vintage_index_lots?[region]?[String(vintage)] ?? 0
             Text(String(format: "%.2fx", factor))
                 .font(.caption2.weight(.medium))
-                .foregroundStyle(vintageFactorColor(factor))
+                .foregroundStyle(lots >= AuctionTab.minLots ? vintageFactorColor(factor) : .secondary)
         } else {
             Text("n/a")
                 .font(.caption2)
