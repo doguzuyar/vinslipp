@@ -607,22 +607,48 @@ struct ProducerDetail: View {
         }
     }
 
+    // nil until tapped: the price history starts open only when nothing is for sale.
+    @State private var showHistory: Bool?
+    @State private var showAbout = false
+
+    private var historyOpen: Bool { showHistory ?? liveLots.isEmpty }
+
+    /// A vintage's past average per bottle against the producer's overall average.
+    private func vintageRatio(_ vintage: Int) -> Double? {
+        guard let stat = producer.vintageStats[String(vintage)],
+              stat.avg_hammer_sek > 0, producer.avgHammerSek > 0 else { return nil }
+        return Double(stat.avg_hammer_sek) / Double(producer.avgHammerSek)
+    }
+
+    // Same look as the app's other section titles and folds ("Past Releases (12)").
+    private func sectionHeader(_ title: String) -> some View {
+        Text(title)
+            .font(.caption.weight(.medium))
+            .foregroundStyle(.secondary)
+    }
+
+    private func foldHeader(_ title: String, isOpen: Bool, toggle: @escaping () -> Void) -> some View {
+        Button {
+            withAnimation(.easeInOut(duration: 0.2)) { toggle() }
+        } label: {
+            HStack {
+                sectionHeader(title)
+                Spacer()
+                Image(systemName: isOpen ? "chevron.up" : "chevron.down")
+                    .font(.caption)
+                    .foregroundStyle(.tertiary)
+                    .accessibilityHidden(true)
+            }
+            .padding(.vertical, 6)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityValue(isOpen ? "Expanded" : "Collapsed")
+    }
+
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
             Divider()
-
-            if let info = producer.info, !info.isEmpty {
-                VStack(alignment: .leading, spacing: 2) {
-                    Text("Info")
-                        .font(.system(size: 9))
-                        .foregroundStyle(.tertiary)
-                        .textCase(.uppercase)
-                    Text(info)
-                        .font(.caption2)
-                        .foregroundStyle(.secondary)
-                        .fixedSize(horizontal: false, vertical: true)
-                }
-            }
 
             HStack(spacing: 16) {
                 DetailChip(label: "Sold", value: "\(producer.sold)/\(producer.totalLots)")
@@ -631,7 +657,40 @@ struct ProducerDetail: View {
                 DetailChip(label: "Avg Hammer", value: "\(producer.avgHammerSek.formatted()) SEK")
             }
 
+            if !liveLots.isEmpty {
+                // Not "for sale": the list also holds lots that already ended unsold.
+                sectionHeader("Current Auction (\(liveLots.count))")
+                    .padding(.top, 6)
+                VStack(spacing: 0) {
+                    ForEach(liveLots.sorted(by: liveLotOrder)) { lot in
+                        LiveWineRow(
+                            wine: lot,
+                            isExpanded: expandedLotId == lot.id,
+                            vintageFactor: vintageFactor(for: lot),
+                            expectedPerBottle: lot.expected_per_bottle,
+                            history: producer.vintageStats[String(lot.vintage)],
+                            historyRatio: vintageRatio(lot.vintage)
+                        )
+                            .contentShape(Rectangle())
+                            .onTapGesture {
+                                withAnimation(.easeInOut(duration: 0.2)) {
+                                    expandedLotId = expandedLotId == lot.id ? nil : lot.id
+                                }
+                            }
+                        Divider()
+                    }
+                }
+                .padding(.horizontal, -28)
+            }
+
             if !producer.vintages.isEmpty {
+                foldHeader("Price History (\(producer.vintages.count) vintages)", isOpen: historyOpen) {
+                    showHistory = !historyOpen
+                }
+                .padding(.top, 6)
+            }
+
+            if !producer.vintages.isEmpty && historyOpen {
                 VStack(alignment: .leading, spacing: 3) {
                     HStack(spacing: 8) {
                         Text("Vintage / Lots / Avg Hammer per bt")
@@ -647,9 +706,9 @@ struct ProducerDetail: View {
                     VStack(spacing: 0) {
                         ForEach(producer.vintages.sorted(by: >), id: \.self) { vintage in
                             let stat = producer.vintageStats[String(vintage)]
-                            let ratio: Double? = (stat != nil && stat!.lots >= AuctionTab.minLots && producer.avgHammerSek > 0)
-                                ? Double(stat!.avg_hammer_sek) / Double(producer.avgHammerSek)
-                                : nil
+                            let ratio = vintageRatio(vintage)
+                            // Under minLots sales the ratio is shown in grey: one or two lots are no vintage signal.
+                            let isSignal = (stat?.lots ?? 0) >= AuctionTab.minLots
                             HStack(spacing: 8) {
                                 Text(String(vintage))
                                     .font(.caption2.weight(.medium))
@@ -667,7 +726,7 @@ struct ProducerDetail: View {
                                         if let ratio {
                                             Text(String(format: "%.2fx", ratio))
                                                 .font(.caption2.weight(.medium))
-                                                .foregroundStyle(vintageFactorColor(ratio))
+                                                .foregroundStyle(isSignal ? vintageFactorColor(ratio) : .secondary)
                                         } else {
                                             Text("n/a")
                                                 .font(.caption2)
@@ -686,37 +745,21 @@ struct ProducerDetail: View {
                             }
                             .padding(.horizontal, 28)
                             .padding(.vertical, 4)
-                            .background(ratio.map { vintageFactorColor($0).opacity(0.08) } ?? Color.clear)
+                            .background(isSignal ? ratio.map { vintageFactorColor($0).opacity(0.08) } ?? Color.clear : Color.clear)
                         }
                     }
                     .padding(.horizontal, -28)
                 }
             }
 
-            if !liveLots.isEmpty {
-                Divider().padding(.top, 4)
-                Text("Current Lots")
-                    .font(.system(size: 9))
-                    .foregroundStyle(.tertiary)
-                    .textCase(.uppercase)
-                VStack(spacing: 0) {
-                    ForEach(liveLots.sorted(by: liveLotOrder)) { lot in
-                        LiveWineRow(
-                            wine: lot,
-                            isExpanded: expandedLotId == lot.id,
-                            vintageFactor: vintageFactor(for: lot),
-                            expectedPerBottle: lot.expected_per_bottle
-                        )
-                            .contentShape(Rectangle())
-                            .onTapGesture {
-                                withAnimation(.easeInOut(duration: 0.2)) {
-                                    expandedLotId = expandedLotId == lot.id ? nil : lot.id
-                                }
-                            }
-                        Divider()
-                    }
+            if let info = producer.info, !info.isEmpty {
+                foldHeader("About", isOpen: showAbout) { showAbout.toggle() }
+                if showAbout {
+                    Text(info)
+                        .font(.caption2)
+                        .foregroundStyle(.secondary)
+                        .fixedSize(horizontal: false, vertical: true)
                 }
-                .padding(.horizontal, -28)
             }
         }
         .padding(.horizontal, 28)
@@ -736,6 +779,9 @@ struct LiveWineRow: View {
     let isExpanded: Bool
     var vintageFactor: Double?
     var expectedPerBottle: Int?
+    /// Earlier sales of this producer's vintage, and their price against the producer's average.
+    var history: AuctionVintageStat?
+    var historyRatio: Double?
     @EnvironmentObject var cellarService: CellarService
     @State private var safariURL: URL?
     @State private var showAddToCellar = false
@@ -777,9 +823,10 @@ struct LiveWineRow: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
             HStack(spacing: 12) {
+                // Four text lines here, so the bar is taller than the three-line rows elsewhere.
                 RoundedRectangle(cornerRadius: 2)
                     .fill(barColor)
-                    .frame(width: 4, height: 44)
+                    .frame(width: 4, height: 60)
 
                 VStack(alignment: .leading, spacing: 2) {
                     HStack {
@@ -817,6 +864,23 @@ struct LiveWineRow: View {
                             .font(.caption2)
                             .foregroundStyle(.tertiary)
                     }
+                    // The ratio sits with the history text: it describes the vintage, not this lot's bid.
+                    HStack(spacing: 4) {
+                        if let history, history.avg_hammer_sek > 0 {
+                            Text("Vintage sold \(history.avg_hammer_sek.formatted()) SEK/bt, \(history.lots) \(history.lots == 1 ? "lot" : "lots")")
+                            if let historyRatio {
+                                Text(String(format: "%.2fx", historyRatio))
+                                    .fontWeight(.medium)
+                                    .foregroundStyle(history.lots >= AuctionTab.minLots ? vintageFactorColor(historyRatio) : .secondary)
+                            }
+                        } else {
+                            Text("No earlier sales of this vintage")
+                        }
+                        Spacer(minLength: 0)
+                    }
+                    .lineLimit(1)
+                    .font(.caption2)
+                    .foregroundStyle(.tertiary)
                 }
             }
             .padding(.vertical, 8)
