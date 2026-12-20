@@ -398,7 +398,8 @@ struct AuctionTab: View {
     }
 
     private var vintageAnalysisList: some View {
-        let index = vintageIndex
+        // Every vintage, thin ones included: vintageSection greys those under minLots.
+        let index = dataService.auctionData?.vintage_index ?? [:]
         let lotsIndex = dataService.auctionData?.vintage_index_lots ?? [:]
         let regions = regionFilters.filter {
             auctionSelectedRegions.isEmpty || auctionSelectedRegions.contains($0)
@@ -428,6 +429,7 @@ struct AuctionTab: View {
                 .padding(.bottom, 6)
             ForEach(factors.keys.sorted(by: >), id: \.self) { vintage in
                 if let factor = factors[vintage] {
+                    let isSignal = (lots[vintage] ?? 0) >= Self.minLots
                     HStack(spacing: 8) {
                         Text(vintage)
                             .font(.caption.weight(.medium))
@@ -439,11 +441,11 @@ struct AuctionTab: View {
                         Spacer()
                         Text(String(format: "%.2fx", factor))
                             .font(.caption.weight(.medium))
-                            .foregroundStyle(vintageFactorColor(factor))
+                            .foregroundStyle(isSignal ? vintageFactorColor(factor) : .secondary)
                     }
                     .padding(.horizontal, 16)
                     .padding(.vertical, 6)
-                    .background(vintageFactorColor(factor).opacity(0.08))
+                    .background(isSignal ? vintageFactorColor(factor).opacity(0.08) : Color.clear)
                     Divider().padding(.leading, 16)
                 }
             }
