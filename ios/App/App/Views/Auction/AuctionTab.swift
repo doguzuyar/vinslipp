@@ -46,6 +46,37 @@ struct AuctionTab: View {
 
     private let regionFilters = ["Bordeaux", "Burgundy"]
 
+    // Recent mode only: keep lots whose vintage is strong, average or weak (the lot bar's colour).
+    @AppStorage("auction_selectedStrengthsData") private var selectedStrengthsData: Data = Data()
+
+    private var selectedStrengths: Set<String> {
+        get { decodeSet(selectedStrengthsData) }
+        nonmutating set { selectedStrengthsData = encodeSet(newValue) }
+    }
+
+    private let strengthFilters = ["Strong (green)", "Average (yellow)", "Weak (red)"]
+
+    // Recent mode only: keep lots by how many bottles they hold.
+    @AppStorage("auction_selectedBottlesData") private var selectedBottlesData: Data = Data()
+
+    private var selectedBottles: Set<String> {
+        get { decodeSet(selectedBottlesData) }
+        nonmutating set { selectedBottlesData = encodeSet(newValue) }
+    }
+
+    private let bottleFilters = ["1 bottle", "2-5 bottles", "6+ bottles"]
+
+    private func matchesBottles(_ lot: LiveWine) -> Bool {
+        let group = lot.bottles <= 1 ? bottleFilters[0] : lot.bottles <= 5 ? bottleFilters[1] : bottleFilters[2]
+        return selectedBottles.contains(group)
+    }
+
+    private func matchesStrength(_ lot: LiveWine, index: [String: [String: Double]]) -> Bool {
+        guard lot.vintage > 0, let factor = index[lot.category]?[String(lot.vintage)] else { return false }
+        let strength = vintageStrength(factor)
+        return selectedStrengths.contains { $0.hasPrefix(strength) }
+    }
+
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @Environment(\.hasTopBand) private var hasTopBand
     // At accessibility text sizes the tab bar grows into the header's row, so keep the header below it.
@@ -65,13 +96,18 @@ struct AuctionTab: View {
 
     private var hasActiveFilters: Bool {
         // Both regions selected is the default and filters nothing.
-        !auctionSelectedRegions.isEmpty && auctionSelectedRegions != Set(regionFilters)
+        (!auctionSelectedRegions.isEmpty && auctionSelectedRegions != Set(regionFilters))
+            || (showLive && (!selectedStrengths.isEmpty || !selectedBottles.isEmpty))
     }
 
     private var liveLotsByProducer: [String: [LiveWine]] {
         guard let data = dataService.liveWinesData else { return [:] }
+        let strengthFilter = showLive && !selectedStrengths.isEmpty
+        let bottleFilter = showLive && !selectedBottles.isEmpty
+        let index = vintageIndex
         var map: [String: [LiveWine]] = [:]
-        for w in data.wines {
+        for w in data.wines where (!strengthFilter || matchesStrength(w, index: index))
+            && (!bottleFilter || matchesBottles(w)) {
             map[normalizedProducerKey(liveProducerKey(w.title)), default: []].append(w)
         }
         return map
@@ -278,7 +314,15 @@ struct AuctionTab: View {
                     toggle($0, in: auctionSelectedRegions) { auctionSelectedRegions = $0 }
                 }
 
-                if !showLive {
+                // Same place either way: the vintage table without Recent, a strength filter with it.
+                if showLive {
+                    filterMenu(label: "Vintage", options: strengthFilters, selected: selectedStrengths) {
+                        toggle($0, in: selectedStrengths) { selectedStrengths = $0 }
+                    }
+                    filterMenu(label: "Bottles", options: bottleFilters, selected: selectedBottles) {
+                        toggle($0, in: selectedBottles) { selectedBottles = $0 }
+                    }
+                } else {
                     FilterChip(label: "Vintage", isActive: showVintageAnalysis) {
                         showVintageAnalysis.toggle()
                     }
@@ -446,8 +490,15 @@ struct AuctionTab: View {
 
     private func clearAllFilters() {
         auctionSelectedRegions = []
+        selectedStrengths = []
+        selectedBottles = []
         searchText = ""
     }
+}
+
+/// The words for vintageFactorColor's green, yellow and red.
+func vintageStrength(_ factor: Double) -> String {
+    factor >= 1 ? "Strong" : factor >= 0.8 ? "Average" : "Weak"
 }
 
 // Green at or above the reference (1.0x), yellow down to 0.8x, red below.
@@ -574,11 +625,16 @@ struct ProducerDetail: View {
         }
     }
 
-    // nil until tapped: the price history starts open only when nothing is for sale.
-    @State private var showHistory: Bool?
-    @State private var showAbout = false
+    private enum DetailTab { case auction, history }
 
-    private var historyOpen: Bool { showHistory ?? liveLots.isEmpty }
+    // nil until tapped: opens on the current auction, or on the price history when nothing is for sale.
+    @State private var pickedTab: DetailTab?
+
+    private var tab: DetailTab {
+        if liveLots.isEmpty { return .history }
+        if producer.vintages.isEmpty { return .auction }
+        return pickedTab ?? .auction
+    }
 
     /// A vintage's past average per bottle against the producer's overall average.
     private func vintageRatio(_ vintage: Int) -> Double? {
@@ -587,40 +643,42 @@ struct ProducerDetail: View {
         return Double(stat.avg_hammer_sek) / Double(producer.avgHammerSek)
     }
 
-    // Same look as the app's other section titles and folds ("Past Releases (12)").
+    // Same look as the app's other section titles ("Past Releases (12)").
     private func sectionHeader(_ title: String) -> some View {
         Text(title)
             .font(.caption.weight(.medium))
             .foregroundStyle(.secondary)
     }
 
-    private func foldHeader(_ title: String, isOpen: Bool, toggle: @escaping () -> Void) -> some View {
-        Button {
-            withAnimation(.easeInOut(duration: 0.2)) { toggle() }
-        } label: {
-            HStack {
-                sectionHeader(title)
-                Spacer()
-                Image(systemName: isOpen ? "chevron.up" : "chevron.down")
-                    .font(.caption)
-                    .foregroundStyle(.tertiary)
-                    .accessibilityHidden(true)
-            }
-            .padding(.vertical, 6)
-            .contentShape(Rectangle())
-        }
-        .buttonStyle(.plain)
-        .accessibilityValue(isOpen ? "Expanded" : "Collapsed")
-    }
-
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
             Divider()
 
-            if !liveLots.isEmpty {
+            if let info = producer.info, !info.isEmpty {
+                Text(info)
+                    .font(.caption2)
+                    .foregroundStyle(.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .padding(.top, 4)
+            }
+
+            if !liveLots.isEmpty && !producer.vintages.isEmpty {
                 // Not "for sale": the list also holds lots that already ended unsold.
+                Picker("Show", selection: Binding(get: { tab }, set: { pickedTab = $0 })) {
+                    Text("Current Auction (\(liveLots.count))").tag(DetailTab.auction)
+                    Text("Price History").tag(DetailTab.history)
+                }
+                .pickerStyle(.segmented)
+                .padding(.top, 6)
+            } else if !liveLots.isEmpty {
                 sectionHeader("Current Auction (\(liveLots.count))")
                     .padding(.top, 6)
+            } else if !producer.vintages.isEmpty {
+                sectionHeader("Price History (\(producer.vintages.count) vintages)")
+                    .padding(.top, 6)
+            }
+
+            if tab == .auction && !liveLots.isEmpty {
                 VStack(spacing: 0) {
                     ForEach(liveLots.sorted(by: liveLotOrder)) { lot in
                         LiveWineRow(
@@ -641,14 +699,7 @@ struct ProducerDetail: View {
                 .padding(.horizontal, -28)
             }
 
-            if !producer.vintages.isEmpty {
-                foldHeader("Price History (\(producer.vintages.count) vintages)", isOpen: historyOpen) {
-                    showHistory = !historyOpen
-                }
-                .padding(.top, 6)
-            }
-
-            if !producer.vintages.isEmpty && historyOpen {
+            if tab == .history && !producer.vintages.isEmpty {
                 VStack(alignment: .leading, spacing: 3) {
                     HStack(spacing: 8) {
                         Text("Vintage / Lots / Avg Hammer per bt")
@@ -707,16 +758,6 @@ struct ProducerDetail: View {
                         }
                     }
                     .padding(.horizontal, -28)
-                }
-            }
-
-            if let info = producer.info, !info.isEmpty {
-                foldHeader("About", isOpen: showAbout) { showAbout.toggle() }
-                if showAbout {
-                    Text(info)
-                        .font(.caption2)
-                        .foregroundStyle(.secondary)
-                        .fixedSize(horizontal: false, vertical: true)
                 }
             }
         }
@@ -779,7 +820,7 @@ struct LiveWineRow: View {
                 RoundedRectangle(cornerRadius: 2)
                     .fill(barColor)
                     .frame(width: 4, height: 32)
-                    .accessibilityLabel(vintageFactor.map { $0 >= 1 ? "Strong vintage" : $0 >= 0.8 ? "Average vintage" : "Weak vintage" } ?? "")
+                    .accessibilityLabel(vintageFactor.map { "\(vintageStrength($0)) vintage" } ?? "")
                     .accessibilityHidden(vintageFactor == nil)
 
                 VStack(alignment: .leading, spacing: 2) {
