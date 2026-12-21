@@ -518,9 +518,10 @@ struct ProducerRow: View {
                         Spacer()
                         // The producer's track record against Bukowskis' estimates, the one stats number that predicts.
                         if let prem = producer.premiumPercent {
-                            Text("\(prem >= 0 ? "+" : "")\(Int(prem.rounded()))% vs est.")
+                            Text("\(prem >= 0 ? "+" : "")\(Int(prem.rounded()))%")
                                 .font(.caption.weight(.medium))
                                 .foregroundStyle(recordColor(prem))
+                                .accessibilityLabel("\(Int(prem.rounded())) percent versus estimate")
                         }
                     }
                     Text("\(producer.sold) sold, avg \(producer.avgHammerSek.formatted()) SEK/bt")
