@@ -500,16 +500,23 @@ struct ProducerRow: View {
                         Spacer()
                         // The producer's track record against Bukowskis' estimates, the one stats number that predicts.
                         if let prem = producer.premiumPercent {
-                            Text("\(prem >= 0 ? "+" : "")\(Int(prem.rounded()))%")
+                            // Sign from the rounded value, so a tiny plus never reads "+0%".
+                            Text("\(Int(prem.rounded()) > 0 ? "+" : "")\(Int(prem.rounded()))%")
                                 .font(.caption.weight(.medium))
                                 .foregroundStyle(recordColor(prem))
                                 .accessibilityLabel("\(Int(prem.rounded())) percent versus estimate")
                         }
                     }
-                    Text("\(producer.sold) sold, avg \(producer.avgHammerSek.formatted()) SEK/bt")
-                        .font(.caption)
-                        .foregroundStyle(.secondary)
-                        .lineLimit(1)
+                    // Like a release row: the price sits under the figure on the right.
+                    HStack {
+                        Text("\(producer.sold) sold")
+                            .lineLimit(1)
+                        Spacer()
+                        Text("\(producer.avgHammerSek.formatted()) SEK")
+                            .accessibilityLabel("Average \(producer.avgHammerSek) SEK per bottle")
+                    }
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
                 }
             }
             .padding(.vertical, 8)
