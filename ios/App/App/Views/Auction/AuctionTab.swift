@@ -479,8 +479,9 @@ struct ProducerRow: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
             HStack(spacing: 12) {
+                // The region; the percentage on the right carries the green or red.
                 RoundedRectangle(cornerRadius: 2)
-                    .fill(recordColor(producer.premiumPercent))
+                    .fill(producer.regions.first == "burgundy" ? Color.vinslippBurgundy : .vinslippBordeaux)
                     .frame(width: 4, height: 32)
 
                 VStack(alignment: .leading, spacing: 2) {
