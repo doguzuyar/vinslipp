@@ -741,8 +741,9 @@ struct LiveWineRow: View {
     @State private var safariURL: URL?
     @State private var showAddToCellar = false
 
+    /// How strong the year is for the region: green, yellow or red like the Vintage view, grey with too little data.
     private var barColor: Color {
-        wine.category == "bordeaux" ? .vinslippBordeaux : .vinslippBurgundy
+        vintageFactor.map(vintageFactorColor) ?? Color(.systemGray3)
     }
 
     private var cellarEntry: CellarEntry {
@@ -777,16 +778,11 @@ struct LiveWineRow: View {
                 RoundedRectangle(cornerRadius: 2)
                     .fill(barColor)
                     .frame(width: 4, height: 32)
+                    .accessibilityLabel(vintageFactor.map { $0 >= 1 ? "Strong vintage" : $0 >= 0.8 ? "Average vintage" : "Weak vintage" } ?? "")
+                    .accessibilityHidden(vintageFactor == nil)
 
                 VStack(alignment: .leading, spacing: 2) {
                     HStack(spacing: 6) {
-                        // How strong the year is for the region: green, yellow or red like the Vintage view.
-                        if let vintageFactor {
-                            Circle()
-                                .fill(vintageFactorColor(vintageFactor))
-                                .frame(width: 6, height: 6)
-                                .accessibilityLabel(vintageFactor >= 1 ? "Strong vintage" : vintageFactor >= 0.8 ? "Average vintage" : "Weak vintage")
-                        }
                         Text(wine.title)
                             .font(.subheadline.weight(.semibold))
                             .lineLimit(1)

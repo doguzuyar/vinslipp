@@ -20,9 +20,6 @@ extension Color {
             return UIColor(hue: h, saturation: max(s, 0.55), brightness: 0.75, alpha: a)
         })
     }
-
-    static let vinslippBordeaux = Color(hex: "4D1421")
-    static let vinslippBurgundy = Color(hex: "722F37")
 }
 
 // MARK: - Shared Date Formatters
