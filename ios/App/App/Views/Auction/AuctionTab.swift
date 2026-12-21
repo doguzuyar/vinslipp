@@ -630,9 +630,14 @@ struct ProducerDetail: View {
     // nil until tapped: opens on the current auction, or on the price history when nothing is for sale.
     @State private var pickedTab: DetailTab?
 
+    /// Years with at least one sale; years whose lots all went unsold have no price to show.
+    private var soldVintages: [Int] {
+        producer.vintages.filter { producer.vintageStats[String($0)] != nil }.sorted(by: >)
+    }
+
     private var tab: DetailTab {
         if liveLots.isEmpty { return .history }
-        if producer.vintages.isEmpty { return .auction }
+        if soldVintages.isEmpty { return .auction }
         return pickedTab ?? .auction
     }
 
@@ -662,7 +667,7 @@ struct ProducerDetail: View {
                     .padding(.top, 4)
             }
 
-            if !liveLots.isEmpty && !producer.vintages.isEmpty {
+            if !liveLots.isEmpty && !soldVintages.isEmpty {
                 // Not "for sale": the list also holds lots that already ended unsold.
                 Picker("Show", selection: Binding(get: { tab }, set: { pickedTab = $0 })) {
                     Text("Current Auction (\(liveLots.count))").tag(DetailTab.auction)
@@ -673,8 +678,8 @@ struct ProducerDetail: View {
             } else if !liveLots.isEmpty {
                 sectionHeader("Current Auction (\(liveLots.count))")
                     .padding(.top, 6)
-            } else if !producer.vintages.isEmpty {
-                sectionHeader("Price History (\(producer.vintages.count) vintages)")
+            } else if !soldVintages.isEmpty {
+                sectionHeader("Price History (\(soldVintages.count) vintages)")
                     .padding(.top, 6)
             }
 
@@ -699,7 +704,7 @@ struct ProducerDetail: View {
                 .padding(.horizontal, -28)
             }
 
-            if tab == .history && !producer.vintages.isEmpty {
+            if tab == .history && !soldVintages.isEmpty {
                 VStack(alignment: .leading, spacing: 3) {
                     HStack(spacing: 8) {
                         Text("Vintage / Lots / Avg Hammer per bt")
@@ -713,7 +718,7 @@ struct ProducerDetail: View {
                     .foregroundStyle(.tertiary)
                     .textCase(.uppercase)
                     VStack(spacing: 0) {
-                        ForEach(producer.vintages.sorted(by: >), id: \.self) { vintage in
+                        ForEach(soldVintages, id: \.self) { vintage in
                             let stat = producer.vintageStats[String(vintage)]
                             let ratio = vintageRatio(vintage)
                             // Under minLots sales the ratio is shown in grey: one or two lots are no vintage signal.
@@ -743,11 +748,6 @@ struct ProducerDetail: View {
                                         }
                                     }
                                     .frame(width: 42, alignment: .trailing)
-                                } else {
-                                    Spacer()
-                                    Text("No sales")
-                                        .font(.caption2)
-                                        .foregroundStyle(.tertiary)
                                 }
                                 regionIndexText(for: vintage)
                                     .frame(width: 42, alignment: .trailing)
