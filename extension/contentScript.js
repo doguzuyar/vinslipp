@@ -5,15 +5,10 @@ const CARD_SELECTORS = [
   "div.c-my-pages-lot-card",
 ];
 
-// My pages (favourites) cards hold "Estimate 1 200 SEK" / "Current bid 2 000 SEK" as plain text.
+// My pages (favourites) cards hold "Estimate 1 200 SEK" as plain text.
 const ESTIMATE_SELECTOR = "[class*='estimate-value'], .c-my-pages-lot-card__estimate";
-const HAMMER_SELECTOR = "[class*='result-value'], .c-my-pages-lot-card__price";
 
 const BADGE_SRC = chrome.runtime.getURL("vinslipp.png");
-
-// The BUY light shows when the lot's region vintage index (published per lot as
-// vintage_factor) is not red, i.e. at least 0.8x.
-const BUY_MIN_FACTOR = 0.8;
 
 function wineSearchUrl(wineName) {
   return "https://www.google.com/search?q=" + encodeURIComponent(wineName);
@@ -309,50 +304,47 @@ function addBadge(card) {
   card.dataset.badgeInjected = "true";
 
   if (isBukowskis) {
-    // Win price and BUY light come precomputed per lot in live_wines.json.
-    const estimateEl = card.querySelector(ESTIMATE_SELECTOR);
+    // Both signals come precomputed per lot in live_wines.json, the same ones the app shows.
     const wine = findLiveWineRating(card);
-    if (estimateEl && wine?.expected_per_bottle) {
-      const bottles = wine.bottles || 1;
-      const winPrice = wine.expected_per_bottle * bottles;
-
-      if (!card.querySelector("[data-guarantee-price]")) {
-        const guaranteeEl = document.createElement("div");
-        guaranteeEl.dataset.guaranteePrice = "true";
-        guaranteeEl.textContent = `Win: ${winPrice.toLocaleString("sv-SE")} SEK`;
-        guaranteeEl.title = wine.expected_basis + (bottles > 1 ? ` x ${bottles} bottles` : "");
-        // Same row as "Estimate ...": inline, pushed to the right edge.
-        Object.assign(guaranteeEl.style, {
-          fontSize: "13px",
-          fontWeight: "600",
-          color: "#1a1a1a",
-          display: "inline",
-          float: "right",
-          marginLeft: "12px",
-        });
-
-        if (estimateEl.matches(".c-my-pages-lot-card__estimate")) {
-          estimateEl.appendChild(guaranteeEl);
-        } else {
-          estimateEl.parentNode.insertBefore(guaranteeEl, estimateEl.nextSibling);
-        }
-      }
-
-      if (wine.vintage_factor >= BUY_MIN_FACTOR) {
-        const hammer = parsePrice(card.querySelector(HAMMER_SELECTOR)?.textContent);
-        const indicator = document.createElement("div");
-        Object.assign(indicator.style, {
-          position: "absolute",
-          bottom: "-3px",
-          right: "-3px",
-          width: "12px",
-          height: "12px",
-          borderRadius: "50%",
-          backgroundColor: hammer && hammer > winPrice ? "#ef4444" : "#22c55e",
-          border: "2px solid white",
-          zIndex: "21",
-        });
-        badge.appendChild(indicator);
+    if (wine?.vintage_factor) {
+      // How strong the year is for the region: green, yellow or red like the app's vintage dot.
+      const f = wine.vintage_factor;
+      const dot = document.createElement("div");
+      dot.title = `Vintage index ${f.toFixed(2)}x`;
+      Object.assign(dot.style, {
+        position: "absolute",
+        bottom: "-3px",
+        right: "-3px",
+        width: "12px",
+        height: "12px",
+        borderRadius: "50%",
+        backgroundColor: f >= 1 ? "#22c55e" : f >= 0.8 ? "#eab308" : "#ef4444",
+        border: "2px solid white",
+        zIndex: "21",
+      });
+      badge.appendChild(dot);
+    }
+    const estimateEl = card.querySelector(ESTIMATE_SELECTOR);
+    if (estimateEl && wine?.estimate_trend && !card.querySelector("[data-vinslipp-trend]")) {
+      // Above means you will likely pay more than the estimate (red), below a likely bargain (green).
+      const up = wine.estimate_trend > 0;
+      const trendEl = document.createElement("div");
+      trendEl.dataset.vinslippTrend = "true";
+      trendEl.textContent = up ? "\u2191 Likely above" : "\u2193 Likely below";
+      trendEl.title = up ? "Usually sells above its estimate" : "Usually sells below its estimate";
+      // Same row as "Estimate ...": inline, pushed to the right edge.
+      Object.assign(trendEl.style, {
+        fontSize: "13px",
+        fontWeight: "600",
+        color: up ? "#dc2626" : "#16a34a",
+        display: "inline",
+        float: "right",
+        marginLeft: "12px",
+      });
+      if (estimateEl.matches(".c-my-pages-lot-card__estimate")) {
+        estimateEl.appendChild(trendEl);
+      } else {
+        estimateEl.parentNode.insertBefore(trendEl, estimateEl.nextSibling);
       }
     }
   }
@@ -378,25 +370,6 @@ function injectAllRatings() {
   if (!liveWinesById && !releasesMap) return;
 
   const url = window.location.href;
-
-  if (url.includes("bukowskis.com") && liveWinesById) {
-    document.querySelectorAll("div.c-lot-index-lot, div.c-lot-cell, div.c-my-pages-lot-card").forEach((card) => {
-      if (card.querySelector("[data-wine-rating]")) return;
-      const wine = findLiveWineRating(card);
-      if (!wine || !wine.rating_score) return;
-      const ratingEl = createRatingEl(wine.rating_score, wine.rating_reason);
-      // My pages cards: keep the rating above the "Place a bid" button.
-      const cta = card.querySelector(".c-my-pages-lot-card__call-to-action");
-      if (cta) {
-        card.insertBefore(ratingEl, cta);
-        return;
-      }
-      // Inside the price block, right under the Estimate row: the card itself is a
-      // flex column with a gap, so appending to the card leaves an empty band.
-      const target = card.querySelector("[class*='price-block']") || card;
-      target.appendChild(ratingEl);
-    });
-  }
 
   if (url.includes("systembolaget.se") && releasesMap) {
     document.querySelectorAll(CARD_SELECTORS[0]).forEach((card) => {
@@ -442,13 +415,6 @@ function extractTitleParts(card) {
   }
 
   return [];
-}
-
-function parsePrice(priceText) {
-  if (!priceText) return null;
-  const cleaned = priceText.replace(/[^\d]/g, "");
-  const value = parseInt(cleaned, 10);
-  return isNaN(value) ? null : value;
 }
 
 let initialized = false;

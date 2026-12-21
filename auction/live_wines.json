@@ -21,7 +21,7 @@
       "rating_score": 3,
       "rating_reason": "Stellar year, hold 5+ years",
       "vintage": 2012,
-      "vintage_factor": 0.96
+      "vintage_factor": 0.97
     },
     {
       "lot_id": "2500415",
@@ -37,7 +37,7 @@
       "rating_score": 2,
       "rating_reason": "1992 weak vintage, drink now",
       "vintage": 1992,
-      "vintage_factor": 0.72
+      "vintage_factor": 0.75
     },
     {
       "lot_id": "2481634",
@@ -53,7 +53,7 @@
       "rating_score": 3,
       "rating_reason": "Mature, drink now",
       "vintage": 1995,
-      "vintage_factor": 1.06
+      "vintage_factor": 1.07
     },
     {
       "lot_id": "2494739",
@@ -69,7 +69,7 @@
       "rating_score": 3,
       "rating_reason": "Both mature, drink now–2032",
       "vintage": 2004,
-      "vintage_factor": 0.81
+      "vintage_factor": 0.83
     },
     {
       "lot_id": "2500540",
@@ -126,7 +126,8 @@
       "bottles": 1,
       "rating_score": 4,
       "rating_reason": "Legendary old vintage, fragile now",
-      "vintage": 1955
+      "vintage": 1955,
+      "vintage_factor": 2.62
     },
     {
       "lot_id": "2497109",
@@ -140,9 +141,8 @@
       "rating_score": 2,
       "rating_reason": "Very old, fragile, risky",
       "vintage": 1962,
-      "vintage_factor": 1.24,
-      "expected_per_bottle": 1464,
-      "expected_basis": "Producer avg hammer/bt x 1.24 bordeaux vintage index (1962)"
+      "vintage_factor": 1.26,
+      "estimate_trend": 1
     },
     {
       "lot_id": "2484619",
@@ -155,7 +155,8 @@
       "bottles": 1,
       "rating_score": 3,
       "rating_reason": "Legendary but risky; provenance matters",
-      "vintage": 1945
+      "vintage": 1945,
+      "vintage_factor": 18.53
     },
     {
       "lot_id": "2497307",
@@ -169,9 +170,8 @@
       "rating_score": 2,
       "rating_reason": "Old vintage, fragile, risky",
       "vintage": 1966,
-      "vintage_factor": 1.59,
-      "expected_per_bottle": 1282,
-      "expected_basis": "Producer avg hammer/bt x 1.59 bordeaux vintage index (1966)"
+      "vintage_factor": 1.38,
+      "estimate_trend": 1
     },
     {
       "lot_id": "2502418",
@@ -187,9 +187,8 @@
       "rating_score": 3,
       "rating_reason": "Old 1966, fading, drink now",
       "vintage": 1966,
-      "vintage_factor": 1.59,
-      "expected_per_bottle": 1103,
-      "expected_basis": "Producer avg hammer/bt x 1.59 bordeaux vintage index (1966)"
+      "vintage_factor": 1.38,
+      "estimate_trend": 1
     },
     {
       "lot_id": "2494845",
@@ -203,9 +202,8 @@
       "rating_score": 3,
       "rating_reason": "Fragile old vintage, drink now",
       "vintage": 1966,
-      "vintage_factor": 1.59,
-      "expected_per_bottle": 8276,
-      "expected_basis": "Producer avg hammer/bt x 1.59 bordeaux vintage index (1966)"
+      "vintage_factor": 1.38,
+      "estimate_trend": -1
     },
     {
       "lot_id": "2494800",
@@ -218,7 +216,8 @@
       "bottles": 1,
       "rating_score": 3,
       "rating_reason": "Old vintage, fragile, variable",
-      "vintage": 1969
+      "vintage": 1969,
+      "vintage_factor": 0.62
     },
     {
       "lot_id": "2459983",
@@ -233,7 +232,7 @@
       "rating_score": 3,
       "rating_reason": "1970 risky; 2001 mature, drink now",
       "vintage": 1970,
-      "vintage_factor": 0.94
+      "vintage_factor": 0.95
     },
     {
       "lot_id": "2494830",
@@ -247,9 +246,7 @@
       "rating_score": 3,
       "rating_reason": "Weak year, past peak",
       "vintage": 1973,
-      "vintage_factor": 0.81,
-      "expected_per_bottle": 3267,
-      "expected_basis": "Producer's own 1973 avg hammer/bt (3 lots)"
+      "vintage_factor": 0.82
     },
     {
       "lot_id": "2459991",
@@ -263,9 +260,7 @@
       "rating_score": 4,
       "rating_reason": "Classic year, mature, drink now",
       "vintage": 1966,
-      "vintage_factor": 1.59,
-      "expected_per_bottle": 7756,
-      "expected_basis": "Producer avg hammer/bt x 1.59 bordeaux vintage index (1966)"
+      "vintage_factor": 1.38
     },
     {
       "lot_id": "2497108",
@@ -281,9 +276,8 @@
       "rating_score": 2,
       "rating_reason": "Past prime, drink now if sound",
       "vintage": 1966,
-      "vintage_factor": 1.59,
-      "expected_per_bottle": 1878,
-      "expected_basis": "Producer avg hammer/bt x 1.59 bordeaux vintage index (1966)"
+      "vintage_factor": 1.38,
+      "estimate_trend": 1
     },
     {
       "lot_id": "2490905",
@@ -313,9 +307,7 @@
       "rating_score": 2,
       "rating_reason": "Weak year, past peak",
       "vintage": 1971,
-      "vintage_factor": 0.8,
-      "expected_per_bottle": 3514,
-      "expected_basis": "Producer avg hammer/bt x 0.80 bordeaux vintage index (1971)"
+      "vintage_factor": 0.83
     },
     {
       "lot_id": "2498482",
@@ -329,9 +321,7 @@
       "rating_score": 3,
       "rating_reason": "Old vintage, provenance risk",
       "vintage": 1975,
-      "vintage_factor": 1.04,
-      "expected_per_bottle": 6682,
-      "expected_basis": "Producer's own 1975 avg hammer/bt (5 lots)"
+      "vintage_factor": 1.04
     },
     {
       "lot_id": "2486004",
@@ -346,8 +336,7 @@
       "rating_reason": "Variable bottles, drink soon",
       "vintage": 1975,
       "vintage_factor": 1.04,
-      "expected_per_bottle": 5413,
-      "expected_basis": "Producer avg hammer/bt x 1.04 bordeaux vintage index (1975)"
+      "estimate_trend": -1
     },
     {
       "lot_id": "2484999",
@@ -361,9 +350,7 @@
       "rating_score": 2,
       "rating_reason": "Weak year, past peak",
       "vintage": 1973,
-      "vintage_factor": 0.81,
-      "expected_per_bottle": 3416,
-      "expected_basis": "Producer avg hammer/bt x 0.81 bordeaux vintage index (1973)"
+      "vintage_factor": 0.82
     },
     {
       "lot_id": "2494833",
@@ -377,9 +364,7 @@
       "rating_score": 3,
       "rating_reason": "Firm vintage, fully mature now",
       "vintage": 1975,
-      "vintage_factor": 1.04,
-      "expected_per_bottle": 5073,
-      "expected_basis": "Producer avg hammer/bt x 1.04 bordeaux vintage index (1975)"
+      "vintage_factor": 1.04
     },
     {
       "lot_id": "2500532",
@@ -393,9 +378,7 @@
       "rating_score": 2,
       "rating_reason": "Poor vintage, fading, drink up",
       "vintage": 1973,
-      "vintage_factor": 0.81,
-      "expected_per_bottle": 4583,
-      "expected_basis": "Producer's own 1973 avg hammer/bt (5 lots)"
+      "vintage_factor": 0.82
     },
     {
       "lot_id": "2492622",
@@ -409,9 +392,7 @@
       "rating_score": 2,
       "rating_reason": "Fading, risky old vintage",
       "vintage": 1975,
-      "vintage_factor": 1.04,
-      "expected_per_bottle": 2148,
-      "expected_basis": "Producer avg hammer/bt x 1.04 bordeaux vintage index (1975)"
+      "vintage_factor": 1.04
     },
     {
       "lot_id": "2497094",
@@ -439,9 +420,7 @@
       "rating_score": 3,
       "rating_reason": "Hot year, fading, drink now",
       "vintage": 1976,
-      "vintage_factor": 0.86,
-      "expected_per_bottle": 3802,
-      "expected_basis": "Producer avg hammer/bt x 0.86 bordeaux vintage index (1976)"
+      "vintage_factor": 0.86
     },
     {
       "lot_id": "2486608",
@@ -455,9 +434,7 @@
       "rating_score": 2,
       "rating_reason": "Past peak, drink now",
       "vintage": 1976,
-      "vintage_factor": 0.86,
-      "expected_per_bottle": 1776,
-      "expected_basis": "Producer avg hammer/bt x 0.86 bordeaux vintage index (1976)"
+      "vintage_factor": 0.86
     },
     {
       "lot_id": "2494851",
@@ -485,9 +462,7 @@
       "rating_score": 3,
       "rating_reason": "Hot year, mature, drink now",
       "vintage": 1976,
-      "vintage_factor": 0.86,
-      "expected_per_bottle": 3667,
-      "expected_basis": "Producer's own 1976 avg hammer/bt (5 lots)"
+      "vintage_factor": 0.86
     },
     {
       "lot_id": "2500525",
@@ -503,9 +478,7 @@
       "rating_score": 2,
       "rating_reason": "Old, fragile, risky bottle",
       "vintage": 1978,
-      "vintage_factor": 0.81,
-      "expected_per_bottle": 810,
-      "expected_basis": "Producer avg hammer/bt x 0.81 bordeaux vintage index (1978)"
+      "vintage_factor": 0.82
     },
     {
       "lot_id": "2459928",
@@ -520,8 +493,7 @@
       "rating_reason": "Mature, fading; storage-dependent",
       "vintage": 1979,
       "vintage_factor": 0.72,
-      "expected_per_bottle": 15294,
-      "expected_basis": "Producer avg hammer/bt x 0.72 bordeaux vintage index (1979)"
+      "estimate_trend": -1
     },
     {
       "lot_id": "2459931",
@@ -536,8 +508,7 @@
       "rating_reason": "Mature, fading; storage-dependent",
       "vintage": 1979,
       "vintage_factor": 0.72,
-      "expected_per_bottle": 15294,
-      "expected_basis": "Producer avg hammer/bt x 0.72 bordeaux vintage index (1979)"
+      "estimate_trend": -1
     },
     {
       "lot_id": "2492985",
@@ -552,8 +523,7 @@
       "rating_reason": "Mature, fading; storage-dependent",
       "vintage": 1979,
       "vintage_factor": 0.72,
-      "expected_per_bottle": 15294,
-      "expected_basis": "Producer avg hammer/bt x 0.72 bordeaux vintage index (1979)"
+      "estimate_trend": -1
     },
     {
       "lot_id": "2498911",
@@ -569,9 +539,8 @@
       "rating_score": 3,
       "rating_reason": "Old vintage, fragile, drink now",
       "vintage": 1981,
-      "vintage_factor": 0.65,
-      "expected_per_bottle": 764,
-      "expected_basis": "Producer avg hammer/bt x 0.65 bordeaux vintage index (1981)"
+      "vintage_factor": 0.67,
+      "estimate_trend": 1
     },
     {
       "lot_id": "2499997",
@@ -587,9 +556,7 @@
       "rating_score": 3,
       "rating_reason": "Old vintage, fragile, drink now",
       "vintage": 1981,
-      "vintage_factor": 0.65,
-      "expected_per_bottle": 798,
-      "expected_basis": "Producer avg hammer/bt x 0.65 bordeaux vintage index (1981)"
+      "vintage_factor": 0.67
     },
     {
       "lot_id": "2500189",
@@ -605,9 +572,7 @@
       "rating_score": 3,
       "rating_reason": "Old vintage, fragile, drink now",
       "vintage": 1981,
-      "vintage_factor": 0.65,
-      "expected_per_bottle": 798,
-      "expected_basis": "Producer avg hammer/bt x 0.65 bordeaux vintage index (1981)"
+      "vintage_factor": 0.67
     },
     {
       "lot_id": "2500164",
@@ -622,9 +587,7 @@
       "rating_score": 2,
       "rating_reason": "Weak vintage, likely faded",
       "vintage": 1981,
-      "vintage_factor": 0.65,
-      "expected_per_bottle": 650,
-      "expected_basis": "Producer avg hammer/bt x 0.65 bordeaux vintage index (1981)"
+      "vintage_factor": 0.67
     },
     {
       "lot_id": "2492628",
@@ -638,9 +601,8 @@
       "rating_score": 2,
       "rating_reason": "Very old, fragile, risky",
       "vintage": 1982,
-      "vintage_factor": 1.76,
-      "expected_per_bottle": 1616,
-      "expected_basis": "Producer avg hammer/bt x 1.76 bordeaux vintage index (1982)"
+      "vintage_factor": 1.8,
+      "estimate_trend": 1
     },
     {
       "lot_id": "2497554",
@@ -654,9 +616,8 @@
       "rating_score": 3,
       "rating_reason": "Old vintage, provenance-dependent, drink now",
       "vintage": 1982,
-      "vintage_factor": 1.76,
-      "expected_per_bottle": 1616,
-      "expected_basis": "Producer avg hammer/bt x 1.76 bordeaux vintage index (1982)"
+      "vintage_factor": 1.8,
+      "estimate_trend": 1
     },
     {
       "lot_id": "2500165",
@@ -670,9 +631,7 @@
       "rating_score": 2,
       "rating_reason": "Modest year, past its best",
       "vintage": 1981,
-      "vintage_factor": 0.65,
-      "expected_per_bottle": 2547,
-      "expected_basis": "Producer's own 1981 avg hammer/bt (12 lots)"
+      "vintage_factor": 0.67
     },
     {
       "lot_id": "2500073",
@@ -688,7 +647,7 @@
       "rating_score": 3,
       "rating_reason": "Mature; 1982 risky, 1995 drinking well",
       "vintage": 1982,
-      "vintage_factor": 1.76
+      "vintage_factor": 1.8
     },
     {
       "lot_id": "2492626",
@@ -702,9 +661,7 @@
       "rating_score": 4,
       "rating_reason": "Legendary vintage, fully mature",
       "vintage": 1982,
-      "vintage_factor": 1.76,
-      "expected_per_bottle": 2267,
-      "expected_basis": "Producer's own 1982 avg hammer/bt (3 lots)"
+      "vintage_factor": 1.8
     },
     {
       "lot_id": "2492459",
@@ -718,9 +675,7 @@
       "rating_score": 4,
       "rating_reason": "Legendary year, drinking beautifully",
       "vintage": 1982,
-      "vintage_factor": 1.76,
-      "expected_per_bottle": 5875,
-      "expected_basis": "Producer's own 1982 avg hammer/bt (3 lots)"
+      "vintage_factor": 1.8
     },
     {
       "lot_id": "2493554",
@@ -734,9 +689,7 @@
       "rating_score": 4,
       "rating_reason": "Legendary year, still majestic",
       "vintage": 1982,
-      "vintage_factor": 1.76,
-      "expected_per_bottle": 7328,
-      "expected_basis": "Producer's own 1982 avg hammer/bt (17 lots)"
+      "vintage_factor": 1.8
     },
     {
       "lot_id": "2485002",
@@ -750,9 +703,7 @@
       "rating_score": 4,
       "rating_reason": "Mature, peaking now, drink soon",
       "vintage": 1983,
-      "vintage_factor": 0.88,
-      "expected_per_bottle": 3890,
-      "expected_basis": "Producer avg hammer/bt x 0.88 bordeaux vintage index (1983)"
+      "vintage_factor": 0.89
     },
     {
       "lot_id": "2489394",
@@ -766,9 +717,7 @@
       "rating_score": 4,
       "rating_reason": "Top year, mature, peaking now",
       "vintage": 1983,
-      "vintage_factor": 0.88,
-      "expected_per_bottle": 3538,
-      "expected_basis": "Producer's own 1983 avg hammer/bt (6 lots)"
+      "vintage_factor": 0.89
     },
     {
       "lot_id": "2492624",
@@ -784,9 +733,7 @@
       "rating_score": 4,
       "rating_reason": "Excellent year, mature, peaking",
       "vintage": 1983,
-      "vintage_factor": 0.88,
-      "expected_per_bottle": 1817,
-      "expected_basis": "Producer avg hammer/bt x 0.88 bordeaux vintage index (1983)"
+      "vintage_factor": 0.89
     },
     {
       "lot_id": "2489392",
@@ -800,9 +747,7 @@
       "rating_score": 3,
       "rating_reason": "Classic structure, mature, drink now",
       "vintage": 1983,
-      "vintage_factor": 0.88,
-      "expected_per_bottle": 2999,
-      "expected_basis": "Producer's own 1983 avg hammer/bt (16 lots)"
+      "vintage_factor": 0.89
     },
     {
       "lot_id": "2489363",
@@ -818,9 +763,7 @@
       "rating_score": 4,
       "rating_reason": "Classic year, mature, drink now",
       "vintage": 1983,
-      "vintage_factor": 0.88,
-      "expected_per_bottle": 4480,
-      "expected_basis": "Producer avg hammer/bt x 0.88 bordeaux vintage index (1983)"
+      "vintage_factor": 0.89
     },
     {
       "lot_id": "2489440",
@@ -834,9 +777,7 @@
       "rating_score": 3,
       "rating_reason": "Classic structure, mature, drink now",
       "vintage": 1983,
-      "vintage_factor": 0.88,
-      "expected_per_bottle": 2999,
-      "expected_basis": "Producer's own 1983 avg hammer/bt (16 lots)"
+      "vintage_factor": 0.89
     },
     {
       "lot_id": "2489365",
@@ -850,9 +791,7 @@
       "rating_score": 4,
       "rating_reason": "Great year, mature, drink now",
       "vintage": 1983,
-      "vintage_factor": 0.88,
-      "expected_per_bottle": 4158,
-      "expected_basis": "Producer's own 1983 avg hammer/bt (6 lots)"
+      "vintage_factor": 0.89
     },
     {
       "lot_id": "2492462",
@@ -866,9 +805,7 @@
       "rating_score": 4,
       "rating_reason": "Great year, mature, drink now",
       "vintage": 1983,
-      "vintage_factor": 0.88,
-      "expected_per_bottle": 4158,
-      "expected_basis": "Producer's own 1983 avg hammer/bt (6 lots)"
+      "vintage_factor": 0.89
     },
     {
       "lot_id": "2492467",
@@ -884,9 +821,7 @@
       "rating_score": 4,
       "rating_reason": "Legendary year, mature, drink now",
       "vintage": 1982,
-      "vintage_factor": 1.76,
-      "expected_per_bottle": 1316,
-      "expected_basis": "Producer's own 1982 avg hammer/bt (5 lots)"
+      "vintage_factor": 1.8
     },
     {
       "lot_id": "2490683",
@@ -900,9 +835,7 @@
       "rating_score": 3,
       "rating_reason": "Great year, fully mature now",
       "vintage": 1983,
-      "vintage_factor": 0.88,
-      "expected_per_bottle": 1312,
-      "expected_basis": "Producer avg hammer/bt x 0.88 bordeaux vintage index (1983)"
+      "vintage_factor": 0.89
     },
     {
       "lot_id": "2492987",
@@ -916,9 +849,8 @@
       "rating_score": 4,
       "rating_reason": "Good year, mature, drink now",
       "vintage": 1983,
-      "vintage_factor": 0.88,
-      "expected_per_bottle": 18693,
-      "expected_basis": "Producer avg hammer/bt x 0.88 bordeaux vintage index (1983)"
+      "vintage_factor": 0.89,
+      "estimate_trend": -1
     },
     {
       "lot_id": "2493630",
@@ -932,9 +864,8 @@
       "rating_score": 2,
       "rating_reason": "Weak year, past peak",
       "vintage": 1984,
-      "vintage_factor": 0.64,
-      "expected_per_bottle": 810,
-      "expected_basis": "Producer avg hammer/bt x 0.64 bordeaux vintage index (1984)"
+      "vintage_factor": 0.65,
+      "estimate_trend": 1
     },
     {
       "lot_id": "2484971",
@@ -948,9 +879,7 @@
       "rating_score": 4,
       "rating_reason": "Great year, mature, drink now",
       "vintage": 1985,
-      "vintage_factor": 0.95,
-      "expected_per_bottle": 1658,
-      "expected_basis": "Producer avg hammer/bt x 0.95 bordeaux vintage index (1985)"
+      "vintage_factor": 0.96
     },
     {
       "lot_id": "2497521",
@@ -966,9 +895,8 @@
       "rating_score": 4,
       "rating_reason": "Excellent year, mature, peaking",
       "vintage": 1985,
-      "vintage_factor": 0.95,
-      "expected_per_bottle": 4945,
-      "expected_basis": "Producer avg hammer/bt x 0.95 bordeaux vintage index (1985)"
+      "vintage_factor": 0.96,
+      "estimate_trend": -1
     },
     {
       "lot_id": "2459966",
@@ -982,9 +910,7 @@
       "rating_score": 3,
       "rating_reason": "Lesser year, drink soon",
       "vintage": 1984,
-      "vintage_factor": 0.64,
-      "expected_per_bottle": 2925,
-      "expected_basis": "Producer's own 1984 avg hammer/bt (3 lots)"
+      "vintage_factor": 0.65
     },
     {
       "lot_id": "2459925",
@@ -998,9 +924,7 @@
       "rating_score": 4,
       "rating_reason": "Great year, peaking, long life",
       "vintage": 1985,
-      "vintage_factor": 0.95,
-      "expected_per_bottle": 3104,
-      "expected_basis": "Producer's own 1985 avg hammer/bt (11 lots)"
+      "vintage_factor": 0.96
     },
     {
       "lot_id": "2492616",
@@ -1014,9 +938,7 @@
       "rating_score": 3,
       "rating_reason": "Weak vintage, likely faded",
       "vintage": 1984,
-      "vintage_factor": 0.64,
-      "expected_per_bottle": 1139,
-      "expected_basis": "Producer avg hammer/bt x 0.64 bordeaux vintage index (1984)"
+      "vintage_factor": 0.65
     },
     {
       "lot_id": "2500399",
@@ -1045,9 +967,7 @@
       "rating_score": 4,
       "rating_reason": "Structured, long-lived, mature now",
       "vintage": 1986,
-      "vintage_factor": 1.06,
-      "expected_per_bottle": 3450,
-      "expected_basis": "Producer's own 1986 avg hammer/bt (5 lots)"
+      "vintage_factor": 1.05
     },
     {
       "lot_id": "2497551",
@@ -1061,9 +981,7 @@
       "rating_score": 4,
       "rating_reason": "Same vintage, peak, drink soon",
       "vintage": 1986,
-      "vintage_factor": 1.06,
-      "expected_per_bottle": 3450,
-      "expected_basis": "Producer's own 1986 avg hammer/bt (5 lots)"
+      "vintage_factor": 1.05
     },
     {
       "lot_id": "2500068",
@@ -1079,9 +997,7 @@
       "rating_score": 3,
       "rating_reason": "Mature, drink soon",
       "vintage": 1985,
-      "vintage_factor": 0.95,
-      "expected_per_bottle": 1962,
-      "expected_basis": "Producer avg hammer/bt x 0.95 bordeaux vintage index (1985)"
+      "vintage_factor": 0.96
     },
     {
       "lot_id": "2489255",
@@ -1095,9 +1011,7 @@
       "rating_score": 4,
       "rating_reason": "Classic structure, mature, drinking well",
       "vintage": 1986,
-      "vintage_factor": 1.06,
-      "expected_per_bottle": 3880,
-      "expected_basis": "Producer's own 1986 avg hammer/bt (4 lots)"
+      "vintage_factor": 1.05
     },
     {
       "lot_id": "2492465",
@@ -1111,9 +1025,7 @@
       "rating_score": 4,
       "rating_reason": "Classic structure, mature, drinking well",
       "vintage": 1986,
-      "vintage_factor": 1.06,
-      "expected_per_bottle": 3880,
-      "expected_basis": "Producer's own 1986 avg hammer/bt (4 lots)"
+      "vintage_factor": 1.05
     },
     {
       "lot_id": "2497549",
@@ -1127,9 +1039,8 @@
       "rating_score": 3,
       "rating_reason": "Classic firm style, drink now",
       "vintage": 1986,
-      "vintage_factor": 1.06,
-      "expected_per_bottle": 5517,
-      "expected_basis": "Producer avg hammer/bt x 1.06 bordeaux vintage index (1986)"
+      "vintage_factor": 1.05,
+      "estimate_trend": -1
     },
     {
       "lot_id": "2498132",
@@ -1143,9 +1054,8 @@
       "rating_score": 3,
       "rating_reason": "Classic firm style, drink now",
       "vintage": 1986,
-      "vintage_factor": 1.06,
-      "expected_per_bottle": 5517,
-      "expected_basis": "Producer avg hammer/bt x 1.06 bordeaux vintage index (1986)"
+      "vintage_factor": 1.05,
+      "estimate_trend": -1
     },
     {
       "lot_id": "2492963",
@@ -1159,9 +1069,7 @@
       "rating_score": 3,
       "rating_reason": "Mature, drink now, some risk",
       "vintage": 1986,
-      "vintage_factor": 1.06,
-      "expected_per_bottle": 1776,
-      "expected_basis": "Producer avg hammer/bt x 1.06 bordeaux vintage index (1986)"
+      "vintage_factor": 1.05
     },
     {
       "lot_id": "2498882",
@@ -1177,9 +1085,7 @@
       "rating_score": 3,
       "rating_reason": "Mature, drink now",
       "vintage": 1986,
-      "vintage_factor": 1.06,
-      "expected_per_bottle": 2081,
-      "expected_basis": "Producer's own 1986 avg hammer/bt (7 lots)"
+      "vintage_factor": 1.05
     },
     {
       "lot_id": "2498886",
@@ -1195,9 +1101,7 @@
       "rating_score": 3,
       "rating_reason": "Mature, drink now",
       "vintage": 1986,
-      "vintage_factor": 1.06,
-      "expected_per_bottle": 2081,
-      "expected_basis": "Producer's own 1986 avg hammer/bt (7 lots)"
+      "vintage_factor": 1.05
     },
     {
       "lot_id": "2480899",
@@ -1213,9 +1117,7 @@
       "rating_score": 3,
       "rating_reason": "Classic vintage, mature, drink now",
       "vintage": 1986,
-      "vintage_factor": 1.06,
-      "expected_per_bottle": 1060,
-      "expected_basis": "Producer avg hammer/bt x 1.06 bordeaux vintage index (1986)"
+      "vintage_factor": 1.05
     },
     {
       "lot_id": "2495151",
@@ -1229,9 +1131,7 @@
       "rating_score": 2,
       "rating_reason": "Weak year, past peak",
       "vintage": 1987,
-      "vintage_factor": 0.77,
-      "expected_per_bottle": 4008,
-      "expected_basis": "Producer avg hammer/bt x 0.77 bordeaux vintage index (1987)"
+      "vintage_factor": 0.78
     },
     {
       "lot_id": "2492620",
@@ -1245,9 +1145,7 @@
       "rating_score": 3,
       "rating_reason": "Weak year, fading, drink now",
       "vintage": 1987,
-      "vintage_factor": 0.77,
-      "expected_per_bottle": 1119,
-      "expected_basis": "Producer avg hammer/bt x 0.77 bordeaux vintage index (1987)"
+      "vintage_factor": 0.78
     },
     {
       "lot_id": "2459923",
@@ -1261,9 +1159,7 @@
       "rating_score": 2,
       "rating_reason": "Light year, drink soon",
       "vintage": 1987,
-      "vintage_factor": 0.77,
-      "expected_per_bottle": 2782,
-      "expected_basis": "Producer's own 1987 avg hammer/bt (6 lots)"
+      "vintage_factor": 0.78
     },
     {
       "lot_id": "2497559",
@@ -1277,9 +1173,8 @@
       "rating_score": 4,
       "rating_reason": "Weak vintage, drink now",
       "vintage": 1987,
-      "vintage_factor": 0.77,
-      "expected_per_bottle": 11223,
-      "expected_basis": "Producer avg hammer/bt x 0.77 bordeaux vintage index (1987)"
+      "vintage_factor": 0.78,
+      "estimate_trend": -1
     },
     {
       "lot_id": "2492989",
@@ -1293,9 +1188,8 @@
       "rating_score": 4,
       "rating_reason": "Mature, variable; drink soon",
       "vintage": 1986,
-      "vintage_factor": 1.06,
-      "expected_per_bottle": 22517,
-      "expected_basis": "Producer avg hammer/bt x 1.06 bordeaux vintage index (1986)"
+      "vintage_factor": 1.05,
+      "estimate_trend": -1
     },
     {
       "lot_id": "2497557",
@@ -1309,9 +1203,8 @@
       "rating_score": 3,
       "rating_reason": "Weak year, past peak",
       "vintage": 1987,
-      "vintage_factor": 0.77,
-      "expected_per_bottle": 16356,
-      "expected_basis": "Producer avg hammer/bt x 0.77 bordeaux vintage index (1987)"
+      "vintage_factor": 0.78,
+      "estimate_trend": -1
     },
     {
       "lot_id": "2500400",
@@ -1327,7 +1220,7 @@
       "rating_score": 2,
       "rating_reason": "Mature, drink now, good year",
       "vintage": 1988,
-      "vintage_factor": 0.82
+      "vintage_factor": 0.83
     },
     {
       "lot_id": "2483905",
@@ -1341,9 +1234,7 @@
       "rating_score": 4,
       "rating_reason": "Classic year, mature, drink now",
       "vintage": 1988,
-      "vintage_factor": 0.82,
-      "expected_per_bottle": 1510,
-      "expected_basis": "Producer avg hammer/bt x 0.82 bordeaux vintage index (1988)"
+      "vintage_factor": 0.83
     },
     {
       "lot_id": "2492473",
@@ -1359,9 +1250,7 @@
       "rating_score": 4,
       "rating_reason": "Magnum, mature, drink now",
       "vintage": 1988,
-      "vintage_factor": 0.82,
-      "expected_per_bottle": 1510,
-      "expected_basis": "Producer avg hammer/bt x 0.82 bordeaux vintage index (1988)"
+      "vintage_factor": 0.83
     },
     {
       "lot_id": "2484963",
@@ -1375,9 +1264,7 @@
       "rating_score": 4,
       "rating_reason": "Classic year, mature, peaking now",
       "vintage": 1988,
-      "vintage_factor": 0.82,
-      "expected_per_bottle": 1007,
-      "expected_basis": "Producer avg hammer/bt x 0.82 bordeaux vintage index (1988)"
+      "vintage_factor": 0.83
     },
     {
       "lot_id": "2497107",
@@ -1393,7 +1280,7 @@
       "rating_score": 3,
       "rating_reason": "Mature, 1988 good; drink now",
       "vintage": 1988,
-      "vintage_factor": 0.82
+      "vintage_factor": 0.83
     },
     {
       "lot_id": "2488735",
@@ -1407,9 +1294,8 @@
       "rating_score": 4,
       "rating_reason": "Top year, drinking beautifully now",
       "vintage": 1988,
-      "vintage_factor": 0.82,
-      "expected_per_bottle": 3979,
-      "expected_basis": "Producer's own 1988 avg hammer/bt (4 lots)"
+      "vintage_factor": 0.83,
+      "estimate_trend": -1
     },
     {
       "lot_id": "2496009",
@@ -1423,7 +1309,7 @@
       "rating_score": 3,
       "rating_reason": "Strong year, magnum aging gracefully",
       "vintage": 1988,
-      "vintage_factor": 0.82
+      "vintage_factor": 0.83
     },
     {
       "lot_id": "2492461",
@@ -1437,9 +1323,7 @@
       "rating_score": 3,
       "rating_reason": "Classic year, peaking, drink soon",
       "vintage": 1988,
-      "vintage_factor": 0.82,
-      "expected_per_bottle": 2017,
-      "expected_basis": "Producer's own 1988 avg hammer/bt (3 lots)"
+      "vintage_factor": 0.83
     },
     {
       "lot_id": "2498098",
@@ -1454,9 +1338,8 @@
       "rating_score": 4,
       "rating_reason": "Strong year, mature, drink now",
       "vintage": 1988,
-      "vintage_factor": 0.82,
-      "expected_per_bottle": 871,
-      "expected_basis": "Producer avg hammer/bt x 0.82 bordeaux vintage index (1988)"
+      "vintage_factor": 0.83,
+      "estimate_trend": 1
     },
     {
       "lot_id": "2501267",
@@ -1472,9 +1355,7 @@
       "rating_score": 3,
       "rating_reason": "Strong year, mature, drinking well",
       "vintage": 1988,
-      "vintage_factor": 0.82,
-      "expected_per_bottle": 820,
-      "expected_basis": "Producer avg hammer/bt x 0.82 bordeaux vintage index (1988)"
+      "vintage_factor": 0.83
     },
     {
       "lot_id": "2492991",
@@ -1488,9 +1369,8 @@
       "rating_score": 4,
       "rating_reason": "Solid year, mature, peaking",
       "vintage": 1988,
-      "vintage_factor": 0.82,
-      "expected_per_bottle": 17418,
-      "expected_basis": "Producer avg hammer/bt x 0.82 bordeaux vintage index (1988)"
+      "vintage_factor": 0.83,
+      "estimate_trend": -1
     },
     {
       "lot_id": "2492468",
@@ -1504,9 +1384,7 @@
       "rating_score": 3,
       "rating_reason": "Strong year, drink through 2030",
       "vintage": 1989,
-      "vintage_factor": 1.21,
-      "expected_per_bottle": 943,
-      "expected_basis": "Producer avg hammer/bt x 1.21 bordeaux vintage index (1989)"
+      "vintage_factor": 1.23
     },
     {
       "lot_id": "2487295",
@@ -1520,9 +1398,7 @@
       "rating_score": 4,
       "rating_reason": "Superb vintage, at peak",
       "vintage": 1989,
-      "vintage_factor": 1.21,
-      "expected_per_bottle": 2111,
-      "expected_basis": "Producer avg hammer/bt x 1.21 bordeaux vintage index (1989)"
+      "vintage_factor": 1.23
     },
     {
       "lot_id": "2500176",
@@ -1538,9 +1414,8 @@
       "rating_score": 3,
       "rating_reason": "Great year, mature, drink now",
       "vintage": 1989,
-      "vintage_factor": 1.21,
-      "expected_per_bottle": 986,
-      "expected_basis": "Producer avg hammer/bt x 1.21 bordeaux vintage index (1989)"
+      "vintage_factor": 1.23,
+      "estimate_trend": 1
     },
     {
       "lot_id": "2502552",
@@ -1554,9 +1429,7 @@
       "rating_score": 4,
       "rating_reason": "Great year, fully mature now",
       "vintage": 1989,
-      "vintage_factor": 1.21,
-      "expected_per_bottle": 1301,
-      "expected_basis": "Producer avg hammer/bt x 1.21 bordeaux vintage index (1989)"
+      "vintage_factor": 1.23
     },
     {
       "lot_id": "2493673",
@@ -1570,9 +1443,7 @@
       "rating_score": 4,
       "rating_reason": "Great year, mature, superb now",
       "vintage": 1989,
-      "vintage_factor": 1.21,
-      "expected_per_bottle": 3658,
-      "expected_basis": "Producer's own 1989 avg hammer/bt (24 lots)"
+      "vintage_factor": 1.23
     },
     {
       "lot_id": "2497279",
@@ -1587,7 +1458,7 @@
       "rating_score": 4,
       "rating_reason": "Both top vintages, mature, drink now",
       "vintage": 1990,
-      "vintage_factor": 1.17
+      "vintage_factor": 1.19
     },
     {
       "lot_id": "2498525",
@@ -1601,9 +1472,7 @@
       "rating_score": 4,
       "rating_reason": "Excellent year, drink through 2035",
       "vintage": 1990,
-      "vintage_factor": 1.17,
-      "expected_per_bottle": 2042,
-      "expected_basis": "Producer avg hammer/bt x 1.17 bordeaux vintage index (1990)"
+      "vintage_factor": 1.19
     },
     {
       "lot_id": "2499731",
@@ -1619,9 +1488,7 @@
       "rating_score": 3,
       "rating_reason": "Great year, mature, drink now",
       "vintage": 1989,
-      "vintage_factor": 1.21,
-      "expected_per_bottle": 1119,
-      "expected_basis": "Producer avg hammer/bt x 1.21 bordeaux vintage index (1989)"
+      "vintage_factor": 1.23
     },
     {
       "lot_id": "2499241",
@@ -1637,9 +1504,7 @@
       "rating_score": 4,
       "rating_reason": "Legendary year, peak, drink through 2040",
       "vintage": 1990,
-      "vintage_factor": 1.17,
-      "expected_per_bottle": 5173,
-      "expected_basis": "Producer avg hammer/bt x 1.17 bordeaux vintage index (1990)"
+      "vintage_factor": 1.19
     },
     {
       "lot_id": "2498479",
@@ -1653,9 +1518,7 @@
       "rating_score": 4,
       "rating_reason": "Stellar year, drink through 2040",
       "vintage": 1990,
-      "vintage_factor": 1.17,
-      "expected_per_bottle": 7033,
-      "expected_basis": "Producer's own 1990 avg hammer/bt (3 lots)"
+      "vintage_factor": 1.19
     },
     {
       "lot_id": "2492630",
@@ -1669,9 +1532,7 @@
       "rating_score": 4,
       "rating_reason": "Superb year, peak through 2040",
       "vintage": 1990,
-      "vintage_factor": 1.17,
-      "expected_per_bottle": 3456,
-      "expected_basis": "Producer's own 1990 avg hammer/bt (8 lots)"
+      "vintage_factor": 1.19
     },
     {
       "lot_id": "2500131",
@@ -1685,9 +1546,7 @@
       "rating_score": 3,
       "rating_reason": "Great year, mature, drink now",
       "vintage": 1990,
-      "vintage_factor": 1.17,
-      "expected_per_bottle": 1798,
-      "expected_basis": "Producer avg hammer/bt x 1.17 bordeaux vintage index (1990)"
+      "vintage_factor": 1.19
     },
     {
       "lot_id": "2497550",
@@ -1701,9 +1560,7 @@
       "rating_score": 3,
       "rating_reason": "Excellent year, drink now-2030",
       "vintage": 1990,
-      "vintage_factor": 1.17,
-      "expected_per_bottle": 1744,
-      "expected_basis": "Producer avg hammer/bt x 1.17 bordeaux vintage index (1990)"
+      "vintage_factor": 1.19
     },
     {
       "lot_id": "2498449",
@@ -1717,9 +1574,7 @@
       "rating_score": 4,
       "rating_reason": "Stellar year, drink through 2040",
       "vintage": 1990,
-      "vintage_factor": 1.17,
-      "expected_per_bottle": 7033,
-      "expected_basis": "Producer's own 1990 avg hammer/bt (3 lots)"
+      "vintage_factor": 1.19
     },
     {
       "lot_id": "2501272",
@@ -1750,9 +1605,7 @@
       "rating_score": 2,
       "rating_reason": "Weak year, past peak",
       "vintage": 1992,
-      "vintage_factor": 0.72,
-      "expected_per_bottle": 561,
-      "expected_basis": "Producer avg hammer/bt x 0.72 bordeaux vintage index (1992)"
+      "vintage_factor": 0.75
     },
     {
       "lot_id": "2498153",
@@ -1766,9 +1619,7 @@
       "rating_score": 2,
       "rating_reason": "Weak year, drink up",
       "vintage": 1992,
-      "vintage_factor": 0.72,
-      "expected_per_bottle": 2967,
-      "expected_basis": "Producer's own 1992 avg hammer/bt (4 lots)"
+      "vintage_factor": 0.75
     },
     {
       "lot_id": "2492460",
@@ -1782,9 +1633,7 @@
       "rating_score": 3,
       "rating_reason": "Weaker year, drink soon",
       "vintage": 1992,
-      "vintage_factor": 0.72,
-      "expected_per_bottle": 1835,
-      "expected_basis": "Producer avg hammer/bt x 0.72 bordeaux vintage index (1992)"
+      "vintage_factor": 0.75
     },
     {
       "lot_id": "2496032",
@@ -1798,7 +1647,7 @@
       "rating_score": 3,
       "rating_reason": "Magnum, mature, past peak risk",
       "vintage": 1992,
-      "vintage_factor": 0.72
+      "vintage_factor": 0.75
     },
     {
       "lot_id": "2494814",
@@ -1813,9 +1662,7 @@
       "rating_score": 3,
       "rating_reason": "Old vintage, fading, risky",
       "vintage": 1992,
-      "vintage_factor": 0.72,
-      "expected_per_bottle": 749,
-      "expected_basis": "Producer avg hammer/bt x 0.72 bordeaux vintage index (1992)"
+      "vintage_factor": 0.75
     },
     {
       "lot_id": "2494809",
@@ -1831,9 +1678,7 @@
       "rating_score": 2,
       "rating_reason": "Modest year, past peak",
       "vintage": 1993,
-      "vintage_factor": 0.75,
-      "expected_per_bottle": 594,
-      "expected_basis": "Producer avg hammer/bt x 0.75 bordeaux vintage index (1993)"
+      "vintage_factor": 0.75
     },
     {
       "lot_id": "2498154",
@@ -1847,9 +1692,7 @@
       "rating_score": 2,
       "rating_reason": "Modest vintage, past peak",
       "vintage": 1993,
-      "vintage_factor": 0.75,
-      "expected_per_bottle": 3118,
-      "expected_basis": "Producer's own 1993 avg hammer/bt (12 lots)"
+      "vintage_factor": 0.75
     },
     {
       "lot_id": "2487432",
@@ -1894,9 +1737,7 @@
       "rating_score": 3,
       "rating_reason": "Modest year, mature now",
       "vintage": 1993,
-      "vintage_factor": 0.75,
-      "expected_per_bottle": 3296,
-      "expected_basis": "Producer avg hammer/bt x 0.75 bordeaux vintage index (1993)"
+      "vintage_factor": 0.75
     },
     {
       "lot_id": "2497301",
@@ -1912,9 +1753,7 @@
       "rating_score": 2,
       "rating_reason": "Mature, modest vintage, drink now",
       "vintage": 1994,
-      "vintage_factor": 0.71,
-      "expected_per_bottle": 373,
-      "expected_basis": "Producer avg hammer/bt x 0.71 bordeaux vintage index (1994)"
+      "vintage_factor": 0.71
     },
     {
       "lot_id": "2495264",
@@ -1928,9 +1767,7 @@
       "rating_score": 3,
       "rating_reason": "Modest year, mature, drink now",
       "vintage": 1994,
-      "vintage_factor": 0.71,
-      "expected_per_bottle": 1188,
-      "expected_basis": "Producer's own 1994 avg hammer/bt (3 lots)"
+      "vintage_factor": 0.71
     },
     {
       "lot_id": "2482581",
@@ -1944,9 +1781,7 @@
       "rating_score": 2,
       "rating_reason": "Lighter year, drink now",
       "vintage": 1994,
-      "vintage_factor": 0.71,
-      "expected_per_bottle": 3030,
-      "expected_basis": "Producer's own 1994 avg hammer/bt (10 lots)"
+      "vintage_factor": 0.71
     },
     {
       "lot_id": "2495255",
@@ -1960,9 +1795,7 @@
       "rating_score": 3,
       "rating_reason": "Lesser year, drink soon",
       "vintage": 1994,
-      "vintage_factor": 0.71,
-      "expected_per_bottle": 1239,
-      "expected_basis": "Producer avg hammer/bt x 0.71 bordeaux vintage index (1994)"
+      "vintage_factor": 0.71
     },
     {
       "lot_id": "2498101",
@@ -1978,9 +1811,7 @@
       "rating_score": 3,
       "rating_reason": "Modest year, mature, drink now",
       "vintage": 1994,
-      "vintage_factor": 0.71,
-      "expected_per_bottle": 1800,
-      "expected_basis": "Producer's own 1994 avg hammer/bt (3 lots)"
+      "vintage_factor": 0.71
     },
     {
       "lot_id": "2498161",
@@ -1996,9 +1827,7 @@
       "rating_score": 3,
       "rating_reason": "Lesser year, drink soon",
       "vintage": 1994,
-      "vintage_factor": 0.71,
-      "expected_per_bottle": 1239,
-      "expected_basis": "Producer avg hammer/bt x 0.71 bordeaux vintage index (1994)"
+      "vintage_factor": 0.71
     },
     {
       "lot_id": "2498519",
@@ -2012,9 +1841,7 @@
       "rating_score": 3,
       "rating_reason": "Modest year, mature, drink now",
       "vintage": 1994,
-      "vintage_factor": 0.71,
-      "expected_per_bottle": 1800,
-      "expected_basis": "Producer's own 1994 avg hammer/bt (3 lots)"
+      "vintage_factor": 0.71
     },
     {
       "lot_id": "2500043",
@@ -2030,9 +1857,7 @@
       "rating_score": 2,
       "rating_reason": "Weak year, past peak",
       "vintage": 1994,
-      "vintage_factor": 0.71,
-      "expected_per_bottle": 1059,
-      "expected_basis": "Producer avg hammer/bt x 0.71 bordeaux vintage index (1994)"
+      "vintage_factor": 0.71
     },
     {
       "lot_id": "2500303",
@@ -2048,9 +1873,7 @@
       "rating_score": 2,
       "rating_reason": "Light vintage, drink soon",
       "vintage": 1994,
-      "vintage_factor": 0.71,
-      "expected_per_bottle": 1059,
-      "expected_basis": "Producer avg hammer/bt x 0.71 bordeaux vintage index (1994)"
+      "vintage_factor": 0.71
     },
     {
       "lot_id": "2500521",
@@ -2081,9 +1904,7 @@
       "rating_score": 3,
       "rating_reason": "Mature, drink through 2030",
       "vintage": 1995,
-      "vintage_factor": 1.06,
-      "expected_per_bottle": 1302,
-      "expected_basis": "Producer avg hammer/bt x 1.06 bordeaux vintage index (1995)"
+      "vintage_factor": 1.07
     },
     {
       "lot_id": "2500408",
@@ -2099,9 +1920,8 @@
       "rating_score": 3,
       "rating_reason": "Top year, mature, drink now",
       "vintage": 1995,
-      "vintage_factor": 1.06,
-      "expected_per_bottle": 854,
-      "expected_basis": "Producer avg hammer/bt x 1.06 bordeaux vintage index (1995)"
+      "vintage_factor": 1.07,
+      "estimate_trend": 1
     },
     {
       "lot_id": "2492463",
@@ -2117,9 +1937,7 @@
       "rating_score": 3,
       "rating_reason": "Classic vintage, peaking, drink now",
       "vintage": 1995,
-      "vintage_factor": 1.06,
-      "expected_per_bottle": 980,
-      "expected_basis": "Producer avg hammer/bt x 1.06 bordeaux vintage index (1995)"
+      "vintage_factor": 1.07
     },
     {
       "lot_id": "2492618",
@@ -2133,9 +1951,7 @@
       "rating_score": 4,
       "rating_reason": "Great year, mature, drink now",
       "vintage": 1995,
-      "vintage_factor": 1.06,
-      "expected_per_bottle": 1540,
-      "expected_basis": "Producer avg hammer/bt x 1.06 bordeaux vintage index (1995)"
+      "vintage_factor": 1.07
     },
     {
       "lot_id": "2500023",
@@ -2150,9 +1966,7 @@
       "rating_score": 3,
       "rating_reason": "Mature, drink now",
       "vintage": 1995,
-      "vintage_factor": 1.06,
-      "expected_per_bottle": 529,
-      "expected_basis": "Producer avg hammer/bt x 1.06 bordeaux vintage index (1995)"
+      "vintage_factor": 1.07
     },
     {
       "lot_id": "2498160",
@@ -2166,9 +1980,7 @@
       "rating_score": 4,
       "rating_reason": "Classic structure, drink through 2035",
       "vintage": 1996,
-      "vintage_factor": 1.06,
-      "expected_per_bottle": 1850,
-      "expected_basis": "Producer avg hammer/bt x 1.06 bordeaux vintage index (1996)"
+      "vintage_factor": 1.07
     },
     {
       "lot_id": "2492627",
@@ -2184,9 +1996,7 @@
       "rating_score": 3,
       "rating_reason": "Strong year, mature, drink now",
       "vintage": 1996,
-      "vintage_factor": 1.06,
-      "expected_per_bottle": 734,
-      "expected_basis": "Producer avg hammer/bt x 1.06 bordeaux vintage index (1996)"
+      "vintage_factor": 1.07
     },
     {
       "lot_id": "2499735",
@@ -2202,7 +2012,7 @@
       "rating_score": 2,
       "rating_reason": "Good vintage, mature, drink now",
       "vintage": 1996,
-      "vintage_factor": 1.06
+      "vintage_factor": 1.07
     },
     {
       "lot_id": "2499698",
@@ -2218,9 +2028,7 @@
       "rating_score": 3,
       "rating_reason": "Classic structure, mature, drink now",
       "vintage": 1996,
-      "vintage_factor": 1.06,
-      "expected_per_bottle": 978,
-      "expected_basis": "Producer avg hammer/bt x 1.06 bordeaux vintage index (1996)"
+      "vintage_factor": 1.07
     },
     {
       "lot_id": "2492476",
@@ -2236,9 +2044,7 @@
       "rating_score": 4,
       "rating_reason": "Classic structure, peaking now",
       "vintage": 1996,
-      "vintage_factor": 1.06,
-      "expected_per_bottle": 1850,
-      "expected_basis": "Producer avg hammer/bt x 1.06 bordeaux vintage index (1996)"
+      "vintage_factor": 1.07
     },
     {
       "lot_id": "2500057",
@@ -2254,9 +2060,7 @@
       "rating_score": 4,
       "rating_reason": "Classic structure, mature, drink now",
       "vintage": 1996,
-      "vintage_factor": 1.06,
-      "expected_per_bottle": 1302,
-      "expected_basis": "Producer avg hammer/bt x 1.06 bordeaux vintage index (1996)"
+      "vintage_factor": 1.07
     },
     {
       "lot_id": "2495033",
@@ -2272,9 +2076,8 @@
       "rating_score": 4,
       "rating_reason": "Mature, drink now-2035",
       "vintage": 1996,
-      "vintage_factor": 1.06,
-      "expected_per_bottle": 1781,
-      "expected_basis": "Producer avg hammer/bt x 1.06 bordeaux vintage index (1996)"
+      "vintage_factor": 1.07,
+      "estimate_trend": 1
     },
     {
       "lot_id": "2498877",
@@ -2290,9 +2093,8 @@
       "rating_score": 4,
       "rating_reason": "Legendary year, drink through 2050",
       "vintage": 1996,
-      "vintage_factor": 1.06,
-      "expected_per_bottle": 6200,
-      "expected_basis": "Producer's own 1996 avg hammer/bt (3 lots)"
+      "vintage_factor": 1.07,
+      "estimate_trend": -1
     },
     {
       "lot_id": "2500508",
@@ -2306,9 +2108,7 @@
       "rating_score": 4,
       "rating_reason": "Great year, peaking, long life",
       "vintage": 1996,
-      "vintage_factor": 1.06,
-      "expected_per_bottle": 5433,
-      "expected_basis": "Producer's own 1996 avg hammer/bt (3 lots)"
+      "vintage_factor": 1.07
     },
     {
       "lot_id": "2500049",
@@ -2324,9 +2124,8 @@
       "rating_score": 3,
       "rating_reason": "Classic year, peaking, drink soon",
       "vintage": 1996,
-      "vintage_factor": 1.06,
-      "expected_per_bottle": 854,
-      "expected_basis": "Producer avg hammer/bt x 1.06 bordeaux vintage index (1996)"
+      "vintage_factor": 1.07,
+      "estimate_trend": 1
     },
     {
       "lot_id": "2498120",
@@ -2340,9 +2139,8 @@
       "rating_score": 4,
       "rating_reason": "Classic year, drinking beautifully now",
       "vintage": 1996,
-      "vintage_factor": 1.06,
-      "expected_per_bottle": 1341,
-      "expected_basis": "Producer avg hammer/bt x 1.06 bordeaux vintage index (1996)"
+      "vintage_factor": 1.07,
+      "estimate_trend": 1
     },
     {
       "lot_id": "2498336",
@@ -2358,9 +2156,8 @@
       "rating_score": 3,
       "rating_reason": "Classic claret, peaking, drink soon",
       "vintage": 1996,
-      "vintage_factor": 1.06,
-      "expected_per_bottle": 1126,
-      "expected_basis": "Producer avg hammer/bt x 1.06 bordeaux vintage index (1996)"
+      "vintage_factor": 1.07,
+      "estimate_trend": 1
     },
     {
       "lot_id": "2500045",
@@ -2376,9 +2173,7 @@
       "rating_score": 3,
       "rating_reason": "Mature, peaking, drink through 2035",
       "vintage": 1996,
-      "vintage_factor": 1.06,
-      "expected_per_bottle": 1060,
-      "expected_basis": "Producer avg hammer/bt x 1.06 bordeaux vintage index (1996)"
+      "vintage_factor": 1.07
     },
     {
       "lot_id": "2498164",
@@ -2394,9 +2189,7 @@
       "rating_score": 2,
       "rating_reason": "Lesser vintage, drink soon",
       "vintage": 1997,
-      "vintage_factor": 0.73,
-      "expected_per_bottle": 505,
-      "expected_basis": "Producer avg hammer/bt x 0.73 bordeaux vintage index (1997)"
+      "vintage_factor": 0.75
     },
     {
       "lot_id": "2499727",
@@ -2412,9 +2205,7 @@
       "rating_score": 2,
       "rating_reason": "Weak vintage, likely past peak",
       "vintage": 1997,
-      "vintage_factor": 0.73,
-      "expected_per_bottle": 304,
-      "expected_basis": "Producer avg hammer/bt x 0.73 bordeaux vintage index (1997)"
+      "vintage_factor": 0.75
     },
     {
       "lot_id": "2500310",
@@ -2430,9 +2221,8 @@
       "rating_score": 3,
       "rating_reason": "Classic year, peaking, drink soon",
       "vintage": 1996,
-      "vintage_factor": 1.06,
-      "expected_per_bottle": 854,
-      "expected_basis": "Producer avg hammer/bt x 1.06 bordeaux vintage index (1996)"
+      "vintage_factor": 1.07,
+      "estimate_trend": 1
     },
     {
       "lot_id": "2498878",
@@ -2448,9 +2238,8 @@
       "rating_score": 3,
       "rating_reason": "Lighter year, drink now",
       "vintage": 1997,
-      "vintage_factor": 0.73,
-      "expected_per_bottle": 4156,
-      "expected_basis": "Producer's own 1997 avg hammer/bt (4 lots)"
+      "vintage_factor": 0.75,
+      "estimate_trend": -1
     },
     {
       "lot_id": "2496278",
@@ -2466,9 +2255,7 @@
       "rating_score": 3,
       "rating_reason": "Mature, past prime, drink now",
       "vintage": 1997,
-      "vintage_factor": 0.73,
-      "expected_per_bottle": 525,
-      "expected_basis": "Producer avg hammer/bt x 0.73 bordeaux vintage index (1997)"
+      "vintage_factor": 0.75
     },
     {
       "lot_id": "2498124",
@@ -2482,9 +2269,7 @@
       "rating_score": 3,
       "rating_reason": "Light year, drink now",
       "vintage": 1997,
-      "vintage_factor": 0.73,
-      "expected_per_bottle": 3561,
-      "expected_basis": "Producer avg hammer/bt x 0.73 bordeaux vintage index (1997)"
+      "vintage_factor": 0.75
     },
     {
       "lot_id": "2498145",
@@ -2498,9 +2283,7 @@
       "rating_score": 3,
       "rating_reason": "Light year, drink now",
       "vintage": 1997,
-      "vintage_factor": 0.73,
-      "expected_per_bottle": 3078,
-      "expected_basis": "Producer avg hammer/bt x 0.73 bordeaux vintage index (1997)"
+      "vintage_factor": 0.75
     },
     {
       "lot_id": "2482635",
@@ -2516,9 +2299,7 @@
       "rating_score": 2,
       "rating_reason": "Soft vintage, drink now",
       "vintage": 1997,
-      "vintage_factor": 0.73,
-      "expected_per_bottle": 3300,
-      "expected_basis": "Producer's own 1997 avg hammer/bt (5 lots)"
+      "vintage_factor": 0.75
     },
     {
       "lot_id": "2482636",
@@ -2534,9 +2315,7 @@
       "rating_score": 2,
       "rating_reason": "Soft vintage, drink now",
       "vintage": 1997,
-      "vintage_factor": 0.73,
-      "expected_per_bottle": 3300,
-      "expected_basis": "Producer's own 1997 avg hammer/bt (5 lots)"
+      "vintage_factor": 0.75
     },
     {
       "lot_id": "2500065",
@@ -2551,9 +2330,7 @@
       "rating_score": 3,
       "rating_reason": "Light vintage, drink soon",
       "vintage": 1997,
-      "vintage_factor": 0.73,
-      "expected_per_bottle": 1299,
-      "expected_basis": "Producer avg hammer/bt x 0.73 bordeaux vintage index (1997)"
+      "vintage_factor": 0.75
     },
     {
       "lot_id": "2500313",
@@ -2569,9 +2346,7 @@
       "rating_score": 3,
       "rating_reason": "Light vintage, drink soon",
       "vintage": 1997,
-      "vintage_factor": 0.73,
-      "expected_per_bottle": 1299,
-      "expected_basis": "Producer avg hammer/bt x 0.73 bordeaux vintage index (1997)"
+      "vintage_factor": 0.75
     },
     {
       "lot_id": "2498167",
@@ -2587,9 +2362,7 @@
       "rating_score": 3,
       "rating_reason": "Weak vintage, drink now",
       "vintage": 1997,
-      "vintage_factor": 0.73,
-      "expected_per_bottle": 1759,
-      "expected_basis": "Producer avg hammer/bt x 0.73 bordeaux vintage index (1997)"
+      "vintage_factor": 0.75
     },
     {
       "lot_id": "2492480",
@@ -2605,9 +2378,7 @@
       "rating_score": 4,
       "rating_reason": "Stellar year, mature, age-worthy",
       "vintage": 1998,
-      "vintage_factor": 0.95,
-      "expected_per_bottle": 1658,
-      "expected_basis": "Producer avg hammer/bt x 0.95 bordeaux vintage index (1998)"
+      "vintage_factor": 0.96
     },
     {
       "lot_id": "2492472",
@@ -2623,9 +2394,7 @@
       "rating_score": 4,
       "rating_reason": "Magnum, strong year, peaking now",
       "vintage": 1998,
-      "vintage_factor": 0.95,
-      "expected_per_bottle": 1749,
-      "expected_basis": "Producer avg hammer/bt x 0.95 bordeaux vintage index (1998)"
+      "vintage_factor": 0.96
     },
     {
       "lot_id": "2498144",
@@ -2639,9 +2408,7 @@
       "rating_score": 4,
       "rating_reason": "Strong year, mature, peaking now",
       "vintage": 1998,
-      "vintage_factor": 0.95,
-      "expected_per_bottle": 3878,
-      "expected_basis": "Producer's own 1998 avg hammer/bt (3 lots)"
+      "vintage_factor": 0.96
     },
     {
       "lot_id": "2498879",
@@ -2657,9 +2424,7 @@
       "rating_score": 4,
       "rating_reason": "Strong year, large format ages slowly",
       "vintage": 1998,
-      "vintage_factor": 0.95,
-      "expected_per_bottle": 3878,
-      "expected_basis": "Producer's own 1998 avg hammer/bt (3 lots)"
+      "vintage_factor": 0.96
     },
     {
       "lot_id": "2493131",
@@ -2673,9 +2438,7 @@
       "rating_score": 4,
       "rating_reason": "Mature, drink now through 2035",
       "vintage": 1998,
-      "vintage_factor": 0.95,
-      "expected_per_bottle": 2878,
-      "expected_basis": "Producer avg hammer/bt x 0.95 bordeaux vintage index (1998)"
+      "vintage_factor": 0.96
     },
     {
       "lot_id": "2492613",
@@ -2691,9 +2454,7 @@
       "rating_score": 4,
       "rating_reason": "Great year, peak drinking",
       "vintage": 1998,
-      "vintage_factor": 0.95,
-      "expected_per_bottle": 1690,
-      "expected_basis": "Producer avg hammer/bt x 0.95 bordeaux vintage index (1998)"
+      "vintage_factor": 0.96
     },
     {
       "lot_id": "2495238",
@@ -2709,9 +2470,7 @@
       "rating_score": 4,
       "rating_reason": "Great year, peak drinking",
       "vintage": 1998,
-      "vintage_factor": 0.95,
-      "expected_per_bottle": 1690,
-      "expected_basis": "Producer avg hammer/bt x 0.95 bordeaux vintage index (1998)"
+      "vintage_factor": 0.96
     },
     {
       "lot_id": "2492470",
@@ -2727,9 +2486,7 @@
       "rating_score": 3,
       "rating_reason": "Lesser year, drink soon",
       "vintage": 1999,
-      "vintage_factor": 0.93,
-      "expected_per_bottle": 1712,
-      "expected_basis": "Producer avg hammer/bt x 0.93 bordeaux vintage index (1999)"
+      "vintage_factor": 0.93
     },
     {
       "lot_id": "2482652",
@@ -2745,9 +2502,7 @@
       "rating_score": 3,
       "rating_reason": "Mature, drinking well through 2035",
       "vintage": 1999,
-      "vintage_factor": 0.93,
-      "expected_per_bottle": 4089,
-      "expected_basis": "Producer's own 1999 avg hammer/bt (6 lots)"
+      "vintage_factor": 0.93
     },
     {
       "lot_id": "2482654",
@@ -2763,9 +2518,7 @@
       "rating_score": 3,
       "rating_reason": "Mature, drinking well through 2035",
       "vintage": 1999,
-      "vintage_factor": 0.93,
-      "expected_per_bottle": 4089,
-      "expected_basis": "Producer's own 1999 avg hammer/bt (6 lots)"
+      "vintage_factor": 0.93
     },
     {
       "lot_id": "2482655",
@@ -2781,9 +2534,7 @@
       "rating_score": 3,
       "rating_reason": "Mature, drinking well through 2035",
       "vintage": 1999,
-      "vintage_factor": 0.93,
-      "expected_per_bottle": 4089,
-      "expected_basis": "Producer's own 1999 avg hammer/bt (6 lots)"
+      "vintage_factor": 0.93
     },
     {
       "lot_id": "2496042",
@@ -2799,8 +2550,7 @@
       "rating_reason": "Classic vintage, fully mature now",
       "vintage": 1999,
       "vintage_factor": 0.93,
-      "expected_per_bottle": 1429,
-      "expected_basis": "Producer avg hammer/bt x 0.93 bordeaux vintage index (1999)"
+      "estimate_trend": 1
     },
     {
       "lot_id": "2499664",
@@ -2816,9 +2566,7 @@
       "rating_score": 2,
       "rating_reason": "Mature, drink now",
       "vintage": 1999,
-      "vintage_factor": 0.93,
-      "expected_per_bottle": 690,
-      "expected_basis": "Producer avg hammer/bt x 0.93 bordeaux vintage index (1999)"
+      "vintage_factor": 0.93
     },
     {
       "lot_id": "2498184",
@@ -2832,9 +2580,7 @@
       "rating_score": 4,
       "rating_reason": "Stellar year, mature, drink now",
       "vintage": 2000,
-      "vintage_factor": 1.31,
-      "expected_per_bottle": 1805,
-      "expected_basis": "Producer avg hammer/bt x 1.31 bordeaux vintage index (2000)"
+      "vintage_factor": 1.28
     },
     {
       "lot_id": "2499967",
@@ -2849,9 +2595,7 @@
       "rating_score": 2,
       "rating_reason": "Top year, mature, drink now",
       "vintage": 2000,
-      "vintage_factor": 1.31,
-      "expected_per_bottle": 743,
-      "expected_basis": "Producer avg hammer/bt x 1.31 bordeaux vintage index (2000)"
+      "vintage_factor": 1.28
     },
     {
       "lot_id": "2492471",
@@ -2867,9 +2611,7 @@
       "rating_score": 4,
       "rating_reason": "Stellar year, peak window opening",
       "vintage": 2000,
-      "vintage_factor": 1.31,
-      "expected_per_bottle": 2412,
-      "expected_basis": "Producer avg hammer/bt x 1.31 bordeaux vintage index (2000)"
+      "vintage_factor": 1.28
     },
     {
       "lot_id": "2500504",
@@ -2883,9 +2625,7 @@
       "rating_score": 3,
       "rating_reason": "Great year, peaking, drink now",
       "vintage": 2000,
-      "vintage_factor": 1.31,
-      "expected_per_bottle": 1100,
-      "expected_basis": "Producer's own 2000 avg hammer/bt (3 lots)"
+      "vintage_factor": 1.28
     },
     {
       "lot_id": "2499941",
@@ -2901,9 +2641,7 @@
       "rating_score": 3,
       "rating_reason": "Great vintage, mature, drink now",
       "vintage": 2000,
-      "vintage_factor": 1.31,
-      "expected_per_bottle": 934,
-      "expected_basis": "Producer avg hammer/bt x 1.31 bordeaux vintage index (2000)"
+      "vintage_factor": 1.28
     },
     {
       "lot_id": "2499944",
@@ -2919,9 +2657,7 @@
       "rating_score": 3,
       "rating_reason": "Top year, drinking beautifully now",
       "vintage": 2000,
-      "vintage_factor": 1.31,
-      "expected_per_bottle": 942,
-      "expected_basis": "Producer avg hammer/bt x 1.31 bordeaux vintage index (2000)"
+      "vintage_factor": 1.28
     },
     {
       "lot_id": "2501268",
@@ -2937,7 +2673,7 @@
       "rating_score": 3,
       "rating_reason": "Great year, mature, drink now",
       "vintage": 2000,
-      "vintage_factor": 1.31
+      "vintage_factor": 1.28
     },
     {
       "lot_id": "2491441",
@@ -2953,9 +2689,8 @@
       "rating_score": 3,
       "rating_reason": "Top vintage, mature, drink now",
       "vintage": 2000,
-      "vintage_factor": 1.31,
-      "expected_per_bottle": 1757,
-      "expected_basis": "Producer avg hammer/bt x 1.31 bordeaux vintage index (2000)"
+      "vintage_factor": 1.28,
+      "estimate_trend": 1
     },
     {
       "lot_id": "2492625",
@@ -2971,9 +2706,8 @@
       "rating_score": 4,
       "rating_reason": "Stellar year, peak drinking",
       "vintage": 2000,
-      "vintage_factor": 1.31,
-      "expected_per_bottle": 1579,
-      "expected_basis": "Producer's own 2000 avg hammer/bt (5 lots)"
+      "vintage_factor": 1.28,
+      "estimate_trend": 1
     },
     {
       "lot_id": "2492617",
@@ -2989,9 +2723,7 @@
       "rating_score": 4,
       "rating_reason": "Legendary year, peaking, drink now",
       "vintage": 2000,
-      "vintage_factor": 1.31,
-      "expected_per_bottle": 1903,
-      "expected_basis": "Producer avg hammer/bt x 1.31 bordeaux vintage index (2000)"
+      "vintage_factor": 1.28
     },
     {
       "lot_id": "2492457",
@@ -3007,9 +2739,7 @@
       "rating_score": 4,
       "rating_reason": "Classic year, drink now–2040",
       "vintage": 2000,
-      "vintage_factor": 1.31,
-      "expected_per_bottle": 1818,
-      "expected_basis": "Producer avg hammer/bt x 1.31 bordeaux vintage index (2000)"
+      "vintage_factor": 1.28
     },
     {
       "lot_id": "2501278",
@@ -3024,7 +2754,7 @@
       "rating_score": 3,
       "rating_reason": "Strong vintage, peaking through 2032",
       "vintage": 2000,
-      "vintage_factor": 1.31
+      "vintage_factor": 1.28
     },
     {
       "lot_id": "2499796",
@@ -3040,9 +2770,7 @@
       "rating_score": 3,
       "rating_reason": "Peaking now, drink through 2035",
       "vintage": 2000,
-      "vintage_factor": 1.31,
-      "expected_per_bottle": 654,
-      "expected_basis": "Producer avg hammer/bt x 1.31 bordeaux vintage index (2000)"
+      "vintage_factor": 1.28
     },
     {
       "lot_id": "2498258",
@@ -3058,9 +2786,8 @@
       "rating_score": 4,
       "rating_reason": "Great year, hold, drink 2030+",
       "vintage": 2000,
-      "vintage_factor": 1.31,
-      "expected_per_bottle": 7068,
-      "expected_basis": "Producer's own 2000 avg hammer/bt (3 lots)"
+      "vintage_factor": 1.28,
+      "estimate_trend": -1
     },
     {
       "lot_id": "2499966",
@@ -3076,9 +2803,7 @@
       "rating_score": 3,
       "rating_reason": "Excellent year, at peak now",
       "vintage": 2000,
-      "vintage_factor": 1.31,
-      "expected_per_bottle": 1310,
-      "expected_basis": "Producer avg hammer/bt x 1.31 bordeaux vintage index (2000)"
+      "vintage_factor": 1.28
     },
     {
       "lot_id": "2499260",
@@ -3094,9 +2819,7 @@
       "rating_score": 3,
       "rating_reason": "Strong year, drinking well now",
       "vintage": 2001,
-      "vintage_factor": 0.97,
-      "expected_per_bottle": 897,
-      "expected_basis": "Producer avg hammer/bt x 0.97 bordeaux vintage index (2001)"
+      "vintage_factor": 0.98
     },
     {
       "lot_id": "2492614",
@@ -3112,9 +2835,7 @@
       "rating_score": 4,
       "rating_reason": "Classic year, drinking beautifully",
       "vintage": 2001,
-      "vintage_factor": 0.97,
-      "expected_per_bottle": 1612,
-      "expected_basis": "Producer's own 2001 avg hammer/bt (4 lots)"
+      "vintage_factor": 0.98
     },
     {
       "lot_id": "2501279",
@@ -3129,9 +2850,7 @@
       "rating_score": 3,
       "rating_reason": "Mature, drink now–2035",
       "vintage": 2001,
-      "vintage_factor": 0.97,
-      "expected_per_bottle": 1346,
-      "expected_basis": "Producer avg hammer/bt x 0.97 bordeaux vintage index (2001)"
+      "vintage_factor": 0.98
     },
     {
       "lot_id": "2492993",
@@ -3145,9 +2864,8 @@
       "rating_score": 4,
       "rating_reason": "Excellent year, drink through 2040",
       "vintage": 2001,
-      "vintage_factor": 0.97,
-      "expected_per_bottle": 20605,
-      "expected_basis": "Producer avg hammer/bt x 0.97 bordeaux vintage index (2001)"
+      "vintage_factor": 0.98,
+      "estimate_trend": -1
     },
     {
       "lot_id": "2500410",
@@ -3179,9 +2897,7 @@
       "rating_score": 3,
       "rating_reason": "Mature, drink soon",
       "vintage": 2002,
-      "vintage_factor": 0.84,
-      "expected_per_bottle": 1429,
-      "expected_basis": "Producer's own 2002 avg hammer/bt (3 lots)"
+      "vintage_factor": 0.84
     },
     {
       "lot_id": "2487166",
@@ -3198,8 +2914,7 @@
       "rating_reason": "Firm structure, mature, drink now",
       "vintage": 2002,
       "vintage_factor": 0.84,
-      "expected_per_bottle": 1063,
-      "expected_basis": "Producer avg hammer/bt x 0.84 bordeaux vintage index (2002)"
+      "estimate_trend": 1
     },
     {
       "lot_id": "2486605",
@@ -3213,9 +2928,7 @@
       "rating_score": 3,
       "rating_reason": "Lean year, mature, drink soon",
       "vintage": 2002,
-      "vintage_factor": 0.84,
-      "expected_per_bottle": 1221,
-      "expected_basis": "Producer avg hammer/bt x 0.84 bordeaux vintage index (2002)"
+      "vintage_factor": 0.84
     },
     {
       "lot_id": "2487158",
@@ -3230,9 +2943,7 @@
       "rating_score": 3,
       "rating_reason": "Classic structure, drink through 2035",
       "vintage": 2002,
-      "vintage_factor": 0.84,
-      "expected_per_bottle": 3286,
-      "expected_basis": "Producer's own 2002 avg hammer/bt (5 lots)"
+      "vintage_factor": 0.84
     },
     {
       "lot_id": "2487165",
@@ -3248,9 +2959,7 @@
       "rating_score": 3,
       "rating_reason": "Lighter year, drink now",
       "vintage": 2002,
-      "vintage_factor": 0.84,
-      "expected_per_bottle": 1542,
-      "expected_basis": "Producer's own 2002 avg hammer/bt (3 lots)"
+      "vintage_factor": 0.84
     },
     {
       "lot_id": "2500524",
@@ -3282,9 +2991,7 @@
       "rating_score": 3,
       "rating_reason": "Mature, drink through 2035",
       "vintage": 2002,
-      "vintage_factor": 0.84,
-      "expected_per_bottle": 1735,
-      "expected_basis": "Producer avg hammer/bt x 0.84 bordeaux vintage index (2002)"
+      "vintage_factor": 0.84
     },
     {
       "lot_id": "2492994",
@@ -3299,8 +3006,7 @@
       "rating_reason": "Lighter year, drink now",
       "vintage": 2002,
       "vintage_factor": 0.84,
-      "expected_per_bottle": 18500,
-      "expected_basis": "Producer's own 2002 avg hammer/bt (4 lots)"
+      "estimate_trend": -1
     },
     {
       "lot_id": "2502110",
@@ -3316,9 +3022,7 @@
       "rating_score": 3,
       "rating_reason": "Hot vintage, mature, drink now",
       "vintage": 2003,
-      "vintage_factor": 1.01,
-      "expected_per_bottle": 552,
-      "expected_basis": "Producer avg hammer/bt x 1.01 bordeaux vintage index (2003)"
+      "vintage_factor": 0.98
     },
     {
       "lot_id": "2500039",
@@ -3334,9 +3038,7 @@
       "rating_score": 2,
       "rating_reason": "Hot vintage, drink soon",
       "vintage": 2003,
-      "vintage_factor": 1.01,
-      "expected_per_bottle": 932,
-      "expected_basis": "Producer avg hammer/bt x 1.01 bordeaux vintage index (2003)"
+      "vintage_factor": 0.98
     },
     {
       "lot_id": "2500307",
@@ -3352,9 +3054,7 @@
       "rating_score": 2,
       "rating_reason": "Ripe, fading, drink up",
       "vintage": 2003,
-      "vintage_factor": 1.01,
-      "expected_per_bottle": 932,
-      "expected_basis": "Producer avg hammer/bt x 1.01 bordeaux vintage index (2003)"
+      "vintage_factor": 0.98
     },
     {
       "lot_id": "2500177",
@@ -3370,9 +3070,8 @@
       "rating_score": 4,
       "rating_reason": "Hot vintage, mature, drink now",
       "vintage": 2003,
-      "vintage_factor": 1.01,
-      "expected_per_bottle": 1802,
-      "expected_basis": "Producer avg hammer/bt x 1.01 bordeaux vintage index (2003)"
+      "vintage_factor": 0.98,
+      "estimate_trend": 1
     },
     {
       "lot_id": "2498178",
@@ -3386,9 +3085,7 @@
       "rating_score": 3,
       "rating_reason": "Hot year, drink soon",
       "vintage": 2003,
-      "vintage_factor": 1.01,
-      "expected_per_bottle": 4438,
-      "expected_basis": "Producer avg hammer/bt x 1.01 bordeaux vintage index (2003)"
+      "vintage_factor": 0.98
     },
     {
       "lot_id": "2484974",
@@ -3402,9 +3099,7 @@
       "rating_score": 3,
       "rating_reason": "Decent year, mature, drink now",
       "vintage": 2004,
-      "vintage_factor": 0.81,
-      "expected_per_bottle": 1177,
-      "expected_basis": "Producer avg hammer/bt x 0.81 bordeaux vintage index (2004)"
+      "vintage_factor": 0.83
     },
     {
       "lot_id": "2500012",
@@ -3420,9 +3115,7 @@
       "rating_score": 4,
       "rating_reason": "Fine year, drink through 2035",
       "vintage": 2004,
-      "vintage_factor": 0.81,
-      "expected_per_bottle": 2064,
-      "expected_basis": "Producer avg hammer/bt x 0.81 bordeaux vintage index (2004)"
+      "vintage_factor": 0.83
     },
     {
       "lot_id": "2498190",
@@ -3438,7 +3131,7 @@
       "rating_score": 4,
       "rating_reason": "Great vintages, drink through 2040",
       "vintage": 2005,
-      "vintage_factor": 1.28
+      "vintage_factor": 1.27
     },
     {
       "lot_id": "2490713",
@@ -3454,7 +3147,7 @@
       "rating_score": 3,
       "rating_reason": "2005 peaking; 2012 drink now",
       "vintage": 2005,
-      "vintage_factor": 1.28
+      "vintage_factor": 1.27
     },
     {
       "lot_id": "2494789",
@@ -3469,9 +3162,7 @@
       "rating_score": 4,
       "rating_reason": "Great 2005, drink through 2040",
       "vintage": 2005,
-      "vintage_factor": 1.28,
-      "expected_per_bottle": 1024,
-      "expected_basis": "Producer avg hammer/bt x 1.28 bordeaux vintage index (2005)"
+      "vintage_factor": 1.27
     },
     {
       "lot_id": "2499965",
@@ -3487,9 +3178,8 @@
       "rating_score": 4,
       "rating_reason": "Stellar year, drink through 2040",
       "vintage": 2005,
-      "vintage_factor": 1.28,
-      "expected_per_bottle": 1504,
-      "expected_basis": "Producer avg hammer/bt x 1.28 bordeaux vintage index (2005)"
+      "vintage_factor": 1.27,
+      "estimate_trend": 1
     },
     {
       "lot_id": "2495058",
@@ -3505,9 +3195,8 @@
       "rating_score": 4,
       "rating_reason": "Stellar vintage, drink 2028-2050",
       "vintage": 2005,
-      "vintage_factor": 1.28,
-      "expected_per_bottle": 1601,
-      "expected_basis": "Producer avg hammer/bt x 1.28 bordeaux vintage index (2005)"
+      "vintage_factor": 1.27,
+      "estimate_trend": 1
     },
     {
       "lot_id": "2499788",
@@ -3523,9 +3212,7 @@
       "rating_score": 3,
       "rating_reason": "Stellar vintage, drink now–2035",
       "vintage": 2005,
-      "vintage_factor": 1.28,
-      "expected_per_bottle": 724,
-      "expected_basis": "Producer avg hammer/bt x 1.28 bordeaux vintage index (2005)"
+      "vintage_factor": 1.27
     },
     {
       "lot_id": "2497077",
@@ -3541,7 +3228,7 @@
       "rating_score": 3,
       "rating_reason": "Stellar 2005, drink now-2040",
       "vintage": 2005,
-      "vintage_factor": 1.28
+      "vintage_factor": 1.27
     },
     {
       "lot_id": "2496041",
@@ -3557,9 +3244,7 @@
       "rating_score": 4,
       "rating_reason": "Stellar year, still youthful",
       "vintage": 2005,
-      "vintage_factor": 1.28,
-      "expected_per_bottle": 1151,
-      "expected_basis": "Producer's own 2005 avg hammer/bt (5 lots)"
+      "vintage_factor": 1.27
     },
     {
       "lot_id": "2496334",
@@ -3573,9 +3258,7 @@
       "rating_score": 4,
       "rating_reason": "Classic year, drinking beautifully now",
       "vintage": 2005,
-      "vintage_factor": 1.28,
-      "expected_per_bottle": 1636,
-      "expected_basis": "Producer avg hammer/bt x 1.28 bordeaux vintage index (2005)"
+      "vintage_factor": 1.27
     },
     {
       "lot_id": "2499946",
@@ -3591,9 +3274,8 @@
       "rating_score": 3,
       "rating_reason": "Great vintage, mature, peaking now",
       "vintage": 2005,
-      "vintage_factor": 1.28,
-      "expected_per_bottle": 948,
-      "expected_basis": "Producer avg hammer/bt x 1.28 bordeaux vintage index (2005)"
+      "vintage_factor": 1.27,
+      "estimate_trend": 1
     },
     {
       "lot_id": "2498229",
@@ -3609,9 +3291,7 @@
       "rating_score": 4,
       "rating_reason": "Stellar year, age-worthy",
       "vintage": 2005,
-      "vintage_factor": 1.28,
-      "expected_per_bottle": 5624,
-      "expected_basis": "Producer avg hammer/bt x 1.28 bordeaux vintage index (2005)"
+      "vintage_factor": 1.27
     },
     {
       "lot_id": "2498230",
@@ -3625,9 +3305,7 @@
       "rating_score": 4,
       "rating_reason": "Stellar year, hold longer",
       "vintage": 2005,
-      "vintage_factor": 1.28,
-      "expected_per_bottle": 5624,
-      "expected_basis": "Producer avg hammer/bt x 1.28 bordeaux vintage index (2005)"
+      "vintage_factor": 1.27
     },
     {
       "lot_id": "2495317",
@@ -3643,9 +3321,7 @@
       "rating_score": 4,
       "rating_reason": "Legendary vintage, drink or hold",
       "vintage": 2005,
-      "vintage_factor": 1.28,
-      "expected_per_bottle": 1773,
-      "expected_basis": "Producer's own 2005 avg hammer/bt (5 lots)"
+      "vintage_factor": 1.27
     },
     {
       "lot_id": "2487363",
@@ -3659,9 +3335,7 @@
       "rating_score": 4,
       "rating_reason": "Stellar year, drink or hold",
       "vintage": 2005,
-      "vintage_factor": 1.28,
-      "expected_per_bottle": 2236,
-      "expected_basis": "Producer's own 2005 avg hammer/bt (12 lots)"
+      "vintage_factor": 1.27
     },
     {
       "lot_id": "2499800",
@@ -3677,9 +3351,7 @@
       "rating_score": 3,
       "rating_reason": "Great vintage, drink now–2035",
       "vintage": 2005,
-      "vintage_factor": 1.28,
-      "expected_per_bottle": 795,
-      "expected_basis": "Producer avg hammer/bt x 1.28 bordeaux vintage index (2005)"
+      "vintage_factor": 1.27
     },
     {
       "lot_id": "2495019",
@@ -3693,9 +3365,7 @@
       "rating_score": 4,
       "rating_reason": "Stellar year, peak 2030s",
       "vintage": 2005,
-      "vintage_factor": 1.28,
-      "expected_per_bottle": 6244,
-      "expected_basis": "Producer avg hammer/bt x 1.28 bordeaux vintage index (2005)"
+      "vintage_factor": 1.27
     },
     {
       "lot_id": "2489335",
@@ -3709,9 +3379,7 @@
       "rating_score": 4,
       "rating_reason": "Stellar year, still age-worthy",
       "vintage": 2005,
-      "vintage_factor": 1.28,
-      "expected_per_bottle": 2277,
-      "expected_basis": "Producer avg hammer/bt x 1.28 bordeaux vintage index (2005)"
+      "vintage_factor": 1.27
     },
     {
       "lot_id": "2495057",
@@ -3726,9 +3394,7 @@
       "rating_score": 4,
       "rating_reason": "Legendary year, hold or drink",
       "vintage": 2005,
-      "vintage_factor": 1.28,
-      "expected_per_bottle": 1819,
-      "expected_basis": "Producer's own 2005 avg hammer/bt (13 lots)"
+      "vintage_factor": 1.27
     },
     {
       "lot_id": "2499940",
@@ -3744,7 +3410,7 @@
       "rating_score": 3,
       "rating_reason": "Great vintage, mature, drink now-2035",
       "vintage": 2005,
-      "vintage_factor": 1.28
+      "vintage_factor": 1.27
     },
     {
       "lot_id": "2498181",
@@ -3758,9 +3424,7 @@
       "rating_score": 4,
       "rating_reason": "Stellar year, peaking now",
       "vintage": 2005,
-      "vintage_factor": 1.28,
-      "expected_per_bottle": 998,
-      "expected_basis": "Producer avg hammer/bt x 1.28 bordeaux vintage index (2005)"
+      "vintage_factor": 1.27
     },
     {
       "lot_id": "2484954",
@@ -3774,9 +3438,7 @@
       "rating_score": 4,
       "rating_reason": "Great year, mature, peaking now",
       "vintage": 2005,
-      "vintage_factor": 1.28,
-      "expected_per_bottle": 1331,
-      "expected_basis": "Producer avg hammer/bt x 1.28 bordeaux vintage index (2005)"
+      "vintage_factor": 1.27
     },
     {
       "lot_id": "2489714",
@@ -3790,9 +3452,7 @@
       "rating_score": 4,
       "rating_reason": "Great year, drink through 2040",
       "vintage": 2006,
-      "vintage_factor": 0.86,
-      "expected_per_bottle": 4378,
-      "expected_basis": "Producer avg hammer/bt x 0.86 bordeaux vintage index (2006)"
+      "vintage_factor": 0.86
     },
     {
       "lot_id": "2499943",
@@ -3808,9 +3468,7 @@
       "rating_score": 3,
       "rating_reason": "Top vintage, mature, peaking now",
       "vintage": 2006,
-      "vintage_factor": 0.86,
-      "expected_per_bottle": 826,
-      "expected_basis": "Producer avg hammer/bt x 0.86 bordeaux vintage index (2006)"
+      "vintage_factor": 0.86
     },
     {
       "lot_id": "2500862",
@@ -3826,9 +3484,7 @@
       "rating_score": 4,
       "rating_reason": "Top year, mature, drink now",
       "vintage": 2005,
-      "vintage_factor": 1.28,
-      "expected_per_bottle": 2223,
-      "expected_basis": "Producer avg hammer/bt x 1.28 bordeaux vintage index (2005)"
+      "vintage_factor": 1.27
     },
     {
       "lot_id": "2499936",
@@ -3844,9 +3500,7 @@
       "rating_score": 3,
       "rating_reason": "Mature, drink through 2035",
       "vintage": 2006,
-      "vintage_factor": 0.86,
-      "expected_per_bottle": 1056,
-      "expected_basis": "Producer avg hammer/bt x 0.86 bordeaux vintage index (2006)"
+      "vintage_factor": 0.86
     },
     {
       "lot_id": "2499949",
@@ -3861,9 +3515,7 @@
       "rating_score": 3,
       "rating_reason": "Mature, drink now through 2030",
       "vintage": 2006,
-      "vintage_factor": 0.86,
-      "expected_per_bottle": 744,
-      "expected_basis": "Producer avg hammer/bt x 0.86 bordeaux vintage index (2006)"
+      "vintage_factor": 0.86
     },
     {
       "lot_id": "2496353",
@@ -3879,9 +3531,7 @@
       "rating_score": 4,
       "rating_reason": "Top vintage, drink now-2036",
       "vintage": 2006,
-      "vintage_factor": 0.86,
-      "expected_per_bottle": 1470,
-      "expected_basis": "Producer avg hammer/bt x 0.86 bordeaux vintage index (2006)"
+      "vintage_factor": 0.86
     },
     {
       "lot_id": "2495237",
@@ -3897,9 +3547,7 @@
       "rating_score": 4,
       "rating_reason": "Classic vintage, peaking now",
       "vintage": 2006,
-      "vintage_factor": 0.86,
-      "expected_per_bottle": 1333,
-      "expected_basis": "Producer's own 2006 avg hammer/bt (14 lots)"
+      "vintage_factor": 0.86
     },
     {
       "lot_id": "2499938",
@@ -3914,9 +3562,7 @@
       "rating_score": 3,
       "rating_reason": "Top year, drinking well now",
       "vintage": 2006,
-      "vintage_factor": 0.86,
-      "expected_per_bottle": 826,
-      "expected_basis": "Producer avg hammer/bt x 0.86 bordeaux vintage index (2006)"
+      "vintage_factor": 0.86
     },
     {
       "lot_id": "2498194",
@@ -3930,9 +3576,7 @@
       "rating_score": 4,
       "rating_reason": "Classic vintage, peaking now",
       "vintage": 2006,
-      "vintage_factor": 0.86,
-      "expected_per_bottle": 1333,
-      "expected_basis": "Producer's own 2006 avg hammer/bt (14 lots)"
+      "vintage_factor": 0.86
     },
     {
       "lot_id": "2499792",
@@ -3947,9 +3591,7 @@
       "rating_score": 4,
       "rating_reason": "Classic vintage, peaking now",
       "vintage": 2006,
-      "vintage_factor": 0.86,
-      "expected_per_bottle": 1333,
-      "expected_basis": "Producer's own 2006 avg hammer/bt (14 lots)"
+      "vintage_factor": 0.86
     },
     {
       "lot_id": "2490721",
@@ -3963,9 +3605,7 @@
       "rating_score": 4,
       "rating_reason": "Approaching peak, drink through 2040",
       "vintage": 2006,
-      "vintage_factor": 0.86,
-      "expected_per_bottle": 2606,
-      "expected_basis": "Producer avg hammer/bt x 0.86 bordeaux vintage index (2006)"
+      "vintage_factor": 0.86
     },
     {
       "lot_id": "2498514",
@@ -3979,9 +3619,7 @@
       "rating_score": 2,
       "rating_reason": "Lighter year, drink now",
       "vintage": 2007,
-      "vintage_factor": 0.78,
-      "expected_per_bottle": 1083,
-      "expected_basis": "Producer avg hammer/bt x 0.78 bordeaux vintage index (2007)"
+      "vintage_factor": 0.79
     },
     {
       "lot_id": "2494785",
@@ -3996,9 +3634,7 @@
       "rating_score": 2,
       "rating_reason": "Good year, mature, drink now",
       "vintage": 2008,
-      "vintage_factor": 0.9,
-      "expected_per_bottle": 499,
-      "expected_basis": "Producer avg hammer/bt x 0.90 bordeaux vintage index (2008)"
+      "vintage_factor": 0.89
     },
     {
       "lot_id": "2499037",
@@ -4012,9 +3648,7 @@
       "rating_score": 4,
       "rating_reason": "Strong year, drink through 2038",
       "vintage": 2008,
-      "vintage_factor": 0.9,
-      "expected_per_bottle": 1377,
-      "expected_basis": "Producer's own 2008 avg hammer/bt (3 lots)"
+      "vintage_factor": 0.89
     },
     {
       "lot_id": "2499948",
@@ -4029,9 +3663,7 @@
       "rating_score": 4,
       "rating_reason": "Classic vintage, peaking now",
       "vintage": 2006,
-      "vintage_factor": 0.86,
-      "expected_per_bottle": 1333,
-      "expected_basis": "Producer's own 2006 avg hammer/bt (14 lots)"
+      "vintage_factor": 0.86
     },
     {
       "lot_id": "2499712",
@@ -4047,9 +3679,7 @@
       "rating_score": 4,
       "rating_reason": "Classic year, drinking beautifully now",
       "vintage": 2008,
-      "vintage_factor": 0.9,
-      "expected_per_bottle": 1736,
-      "expected_basis": "Producer avg hammer/bt x 0.90 bordeaux vintage index (2008)"
+      "vintage_factor": 0.89
     },
     {
       "lot_id": "2499752",
@@ -4065,7 +3695,7 @@
       "rating_score": 3,
       "rating_reason": "Magnum ages slowly, peak window",
       "vintage": 2008,
-      "vintage_factor": 0.9
+      "vintage_factor": 0.89
     },
     {
       "lot_id": "2499714",
@@ -4081,7 +3711,7 @@
       "rating_score": 4,
       "rating_reason": "Magnum, slow aging, drink 2030s",
       "vintage": 2008,
-      "vintage_factor": 0.9
+      "vintage_factor": 0.89
     },
     {
       "lot_id": "2490757",
@@ -4095,9 +3725,7 @@
       "rating_score": 4,
       "rating_reason": "Top vintage, drink now-2035",
       "vintage": 2008,
-      "vintage_factor": 0.9,
-      "expected_per_bottle": 1004,
-      "expected_basis": "Producer avg hammer/bt x 0.90 bordeaux vintage index (2008)"
+      "vintage_factor": 0.89
     },
     {
       "lot_id": "2487110",
@@ -4113,9 +3741,8 @@
       "rating_score": 4,
       "rating_reason": "Drinking well, peaking soon",
       "vintage": 2008,
-      "vintage_factor": 0.9,
-      "expected_per_bottle": 1512,
-      "expected_basis": "Producer avg hammer/bt x 0.90 bordeaux vintage index (2008)"
+      "vintage_factor": 0.89,
+      "estimate_trend": 1
     },
     {
       "lot_id": "2497186",
@@ -4131,9 +3758,7 @@
       "rating_score": 4,
       "rating_reason": "Strong year, mature, drink now",
       "vintage": 2008,
-      "vintage_factor": 0.9,
-      "expected_per_bottle": 1308,
-      "expected_basis": "Producer avg hammer/bt x 0.90 bordeaux vintage index (2008)"
+      "vintage_factor": 0.89
     },
     {
       "lot_id": "2499754",
@@ -4149,7 +3774,7 @@
       "rating_score": 3,
       "rating_reason": "Magnum, drink through 2035",
       "vintage": 2008,
-      "vintage_factor": 0.9
+      "vintage_factor": 0.89
     },
     {
       "lot_id": "2499933",
@@ -4165,9 +3790,7 @@
       "rating_score": 4,
       "rating_reason": "Mature, drinking well now",
       "vintage": 2008,
-      "vintage_factor": 0.9,
-      "expected_per_bottle": 1308,
-      "expected_basis": "Producer avg hammer/bt x 0.90 bordeaux vintage index (2008)"
+      "vintage_factor": 0.89
     },
     {
       "lot_id": "2499789",
@@ -4183,9 +3806,7 @@
       "rating_score": 4,
       "rating_reason": "Fresh, structured, drink through 2040",
       "vintage": 2008,
-      "vintage_factor": 0.9,
-      "expected_per_bottle": 1242,
-      "expected_basis": "Producer's own 2008 avg hammer/bt (3 lots)"
+      "vintage_factor": 0.89
     },
     {
       "lot_id": "2499709",
@@ -4201,9 +3822,8 @@
       "rating_score": 4,
       "rating_reason": "Top year, drinking well, holds",
       "vintage": 2008,
-      "vintage_factor": 0.9,
-      "expected_per_bottle": 1383,
-      "expected_basis": "Producer avg hammer/bt x 0.90 bordeaux vintage index (2008)"
+      "vintage_factor": 0.89,
+      "estimate_trend": 1
     },
     {
       "lot_id": "2499692",
@@ -4218,7 +3838,7 @@
       "rating_score": 4,
       "rating_reason": "Double magnum ages slower, hold",
       "vintage": 2008,
-      "vintage_factor": 0.9
+      "vintage_factor": 0.89
     },
     {
       "lot_id": "2499699",
@@ -4233,7 +3853,7 @@
       "rating_score": 4,
       "rating_reason": "Large format, peak approaching",
       "vintage": 2008,
-      "vintage_factor": 0.9
+      "vintage_factor": 0.89
     },
     {
       "lot_id": "2499700",
@@ -4248,7 +3868,7 @@
       "rating_score": 4,
       "rating_reason": "Double magnum, long runway ahead",
       "vintage": 2008,
-      "vintage_factor": 0.9
+      "vintage_factor": 0.89
     },
     {
       "lot_id": "2489691",
@@ -4264,9 +3884,8 @@
       "rating_score": 4,
       "rating_reason": "Drink 2025-2045, structured",
       "vintage": 2008,
-      "vintage_factor": 0.9,
-      "expected_per_bottle": 2586,
-      "expected_basis": "Producer avg hammer/bt x 0.90 bordeaux vintage index (2008)"
+      "vintage_factor": 0.89,
+      "estimate_trend": 1
     },
     {
       "lot_id": "2495866",
@@ -4282,9 +3901,8 @@
       "rating_score": 3,
       "rating_reason": "Strong year, drinking well now",
       "vintage": 2009,
-      "vintage_factor": 1.35,
-      "expected_per_bottle": 1239,
-      "expected_basis": "Producer avg hammer/bt x 1.35 bordeaux vintage index (2009)"
+      "vintage_factor": 1.36,
+      "estimate_trend": 1
     },
     {
       "lot_id": "2489713",
@@ -4298,9 +3916,7 @@
       "rating_score": 3,
       "rating_reason": "Great vintage, drink through 2035",
       "vintage": 2009,
-      "vintage_factor": 1.35,
-      "expected_per_bottle": 1300,
-      "expected_basis": "Producer avg hammer/bt x 1.35 bordeaux vintage index (2009)"
+      "vintage_factor": 1.36
     },
     {
       "lot_id": "2497039",
@@ -4316,7 +3932,7 @@
       "rating_score": 3,
       "rating_reason": "Two stellar years, drink now-2035",
       "vintage": 2009,
-      "vintage_factor": 1.35
+      "vintage_factor": 1.36
     },
     {
       "lot_id": "2496217",
@@ -4332,9 +3948,7 @@
       "rating_score": 4,
       "rating_reason": "Ripe year, peaking, drink through 2040",
       "vintage": 2009,
-      "vintage_factor": 1.35,
-      "expected_per_bottle": 1962,
-      "expected_basis": "Producer avg hammer/bt x 1.35 bordeaux vintage index (2009)"
+      "vintage_factor": 1.36
     },
     {
       "lot_id": "2489606",
@@ -4348,9 +3962,7 @@
       "rating_score": 4,
       "rating_reason": "Ripe and powerful, hold further",
       "vintage": 2009,
-      "vintage_factor": 1.35,
-      "expected_per_bottle": 2261,
-      "expected_basis": "Producer avg hammer/bt x 1.35 bordeaux vintage index (2009)"
+      "vintage_factor": 1.36
     },
     {
       "lot_id": "2497036",
@@ -4364,7 +3976,7 @@
       "rating_score": 3,
       "rating_reason": "Magnum, drink through 2035",
       "vintage": 2009,
-      "vintage_factor": 1.35
+      "vintage_factor": 1.36
     },
     {
       "lot_id": "2498047",
@@ -4380,9 +3992,7 @@
       "rating_score": 4,
       "rating_reason": "Ripe powerful year, hold to 2045",
       "vintage": 2009,
-      "vintage_factor": 1.35,
-      "expected_per_bottle": 4091,
-      "expected_basis": "Producer avg hammer/bt x 1.35 bordeaux vintage index (2009)"
+      "vintage_factor": 1.36
     },
     {
       "lot_id": "2496215",
@@ -4398,9 +4008,8 @@
       "rating_score": 4,
       "rating_reason": "Top vintage, peaking, drink now",
       "vintage": 2009,
-      "vintage_factor": 1.35,
-      "expected_per_bottle": 1100,
-      "expected_basis": "Producer avg hammer/bt x 1.35 bordeaux vintage index (2009)"
+      "vintage_factor": 1.36,
+      "estimate_trend": 1
     },
     {
       "lot_id": "2490760",
@@ -4414,7 +4023,7 @@
       "rating_score": 2,
       "rating_reason": "Great vintage, drink now-2030",
       "vintage": 2009,
-      "vintage_factor": 1.35
+      "vintage_factor": 1.36
     },
     {
       "lot_id": "2497035",
@@ -4445,9 +4054,7 @@
       "rating_score": 4,
       "rating_reason": "Legendary vintage, large format, hold",
       "vintage": 2010,
-      "vintage_factor": 1.25,
-      "expected_per_bottle": 2181,
-      "expected_basis": "Producer avg hammer/bt x 1.25 bordeaux vintage index (2010)"
+      "vintage_factor": 1.25
     },
     {
       "lot_id": "2498281",
@@ -4463,9 +4070,7 @@
       "rating_score": 4,
       "rating_reason": "Legendary year, hold 5+ years",
       "vintage": 2010,
-      "vintage_factor": 1.25,
-      "expected_per_bottle": 2181,
-      "expected_basis": "Producer avg hammer/bt x 1.25 bordeaux vintage index (2010)"
+      "vintage_factor": 1.25
     },
     {
       "lot_id": "2496253",
@@ -4481,9 +4086,7 @@
       "rating_score": 3,
       "rating_reason": "Great 2009, drinking beautifully now",
       "vintage": 2009,
-      "vintage_factor": 1.35,
-      "expected_per_bottle": 640,
-      "expected_basis": "Producer avg hammer/bt x 1.35 bordeaux vintage index (2009)"
+      "vintage_factor": 1.36
     },
     {
       "lot_id": "2498276",
@@ -4499,9 +4102,7 @@
       "rating_score": 3,
       "rating_reason": "Great year, drinking well now",
       "vintage": 2010,
-      "vintage_factor": 1.25,
-      "expected_per_bottle": 876,
-      "expected_basis": "Producer avg hammer/bt x 1.25 bordeaux vintage index (2010)"
+      "vintage_factor": 1.25
     },
     {
       "lot_id": "2495946",
@@ -4517,9 +4118,7 @@
       "rating_score": 4,
       "rating_reason": "Powerful year, hold or drink",
       "vintage": 2010,
-      "vintage_factor": 1.25,
-      "expected_per_bottle": 1167,
-      "expected_basis": "Producer's own 2010 avg hammer/bt (4 lots)"
+      "vintage_factor": 1.25
     },
     {
       "lot_id": "2497635",
@@ -4535,9 +4134,7 @@
       "rating_score": 4,
       "rating_reason": "Powerful year, hold or drink",
       "vintage": 2010,
-      "vintage_factor": 1.25,
-      "expected_per_bottle": 1167,
-      "expected_basis": "Producer's own 2010 avg hammer/bt (4 lots)"
+      "vintage_factor": 1.25
     },
     {
       "lot_id": "2498049",
@@ -4553,9 +4150,7 @@
       "rating_score": 4,
       "rating_reason": "Stellar year, still needs time",
       "vintage": 2010,
-      "vintage_factor": 1.25,
-      "expected_per_bottle": 1598,
-      "expected_basis": "Producer avg hammer/bt x 1.25 bordeaux vintage index (2010)"
+      "vintage_factor": 1.25
     },
     {
       "lot_id": "2486641",
@@ -4571,9 +4166,7 @@
       "rating_score": 4,
       "rating_reason": "Great year, hold 5+ years",
       "vintage": 2010,
-      "vintage_factor": 1.25,
-      "expected_per_bottle": 2750,
-      "expected_basis": "Producer's own 2010 avg hammer/bt (3 lots)"
+      "vintage_factor": 1.25
     },
     {
       "lot_id": "2497106",
@@ -4589,9 +4182,7 @@
       "rating_score": 2,
       "rating_reason": "Great vintage, drink now–2030",
       "vintage": 2010,
-      "vintage_factor": 1.25,
-      "expected_per_bottle": 708,
-      "expected_basis": "Producer avg hammer/bt x 1.25 bordeaux vintage index (2010)"
+      "vintage_factor": 1.25
     },
     {
       "lot_id": "2497180",
@@ -4608,8 +4199,7 @@
       "rating_reason": "Great year, drink through 2040",
       "vintage": 2010,
       "vintage_factor": 1.25,
-      "expected_per_bottle": 1941,
-      "expected_basis": "Producer's own 2010 avg hammer/bt (4 lots)"
+      "estimate_trend": 1
     },
     {
       "lot_id": "2498278",
@@ -4625,9 +4215,7 @@
       "rating_score": 4,
       "rating_reason": "Iconic year, needs more cellaring",
       "vintage": 2010,
-      "vintage_factor": 1.25,
-      "expected_per_bottle": 2464,
-      "expected_basis": "Producer's own 2010 avg hammer/bt (4 lots)"
+      "vintage_factor": 1.25
     },
     {
       "lot_id": "2495361",
@@ -4643,9 +4231,7 @@
       "rating_score": 4,
       "rating_reason": "Legendary year, hold to 2040",
       "vintage": 2010,
-      "vintage_factor": 1.25,
-      "expected_per_bottle": 2132,
-      "expected_basis": "Producer's own 2010 avg hammer/bt (4 lots)"
+      "vintage_factor": 1.25
     },
     {
       "lot_id": "2497267",
@@ -4659,9 +4245,7 @@
       "rating_score": 4,
       "rating_reason": "Stellar year, age-worthy",
       "vintage": 2010,
-      "vintage_factor": 1.25,
-      "expected_per_bottle": 2074,
-      "expected_basis": "Producer's own 2010 avg hammer/bt (9 lots)"
+      "vintage_factor": 1.25
     },
     {
       "lot_id": "2495363",
@@ -4677,9 +4261,7 @@
       "rating_score": 4,
       "rating_reason": "Iconic year, needs more cellaring",
       "vintage": 2010,
-      "vintage_factor": 1.25,
-      "expected_per_bottle": 2464,
-      "expected_basis": "Producer's own 2010 avg hammer/bt (4 lots)"
+      "vintage_factor": 1.25
     },
     {
       "lot_id": "2497653",
@@ -4695,9 +4277,7 @@
       "rating_score": 3,
       "rating_reason": "Top vintage, drink through 2040",
       "vintage": 2010,
-      "vintage_factor": 1.25,
-      "expected_per_bottle": 1250,
-      "expected_basis": "Producer avg hammer/bt x 1.25 bordeaux vintage index (2010)"
+      "vintage_factor": 1.25
     },
     {
       "lot_id": "2493105",
@@ -4713,9 +4293,7 @@
       "rating_score": 3,
       "rating_reason": "Great year, drinking well now",
       "vintage": 2010,
-      "vintage_factor": 1.25,
-      "expected_per_bottle": 1420,
-      "expected_basis": "Producer avg hammer/bt x 1.25 bordeaux vintage index (2010)"
+      "vintage_factor": 1.25
     },
     {
       "lot_id": "2495335",
@@ -4731,9 +4309,7 @@
       "rating_score": 3,
       "rating_reason": "Powerful vintage, peak through 2040",
       "vintage": 2010,
-      "vintage_factor": 1.25,
-      "expected_per_bottle": 1420,
-      "expected_basis": "Producer avg hammer/bt x 1.25 bordeaux vintage index (2010)"
+      "vintage_factor": 1.25
     },
     {
       "lot_id": "2498273",
@@ -4749,9 +4325,7 @@
       "rating_score": 3,
       "rating_reason": "Great 2010 vintage, drink now-2040",
       "vintage": 2010,
-      "vintage_factor": 1.25,
-      "expected_per_bottle": 2352,
-      "expected_basis": "Producer avg hammer/bt x 1.25 bordeaux vintage index (2010)"
+      "vintage_factor": 1.25
     },
     {
       "lot_id": "2496205",
@@ -4767,9 +4341,7 @@
       "rating_score": 3,
       "rating_reason": "Top vintage, drink through 2040",
       "vintage": 2010,
-      "vintage_factor": 1.25,
-      "expected_per_bottle": 1250,
-      "expected_basis": "Producer avg hammer/bt x 1.25 bordeaux vintage index (2010)"
+      "vintage_factor": 1.25
     },
     {
       "lot_id": "2500860",
@@ -4785,9 +4357,7 @@
       "rating_score": 3,
       "rating_reason": "Modest year, drink 2028 onward",
       "vintage": 2012,
-      "vintage_factor": 0.96,
-      "expected_per_bottle": 4511,
-      "expected_basis": "Producer's own 2012 avg hammer/bt (3 lots)"
+      "vintage_factor": 0.97
     },
     {
       "lot_id": "2478754",
@@ -4802,9 +4372,7 @@
       "rating_score": 3,
       "rating_reason": "Difficult year, approachable soon",
       "vintage": 2013,
-      "vintage_factor": 0.81,
-      "expected_per_bottle": 3951,
-      "expected_basis": "Producer avg hammer/bt x 0.81 bordeaux vintage index (2013)"
+      "vintage_factor": 0.84
     },
     {
       "lot_id": "2494796",
@@ -4819,7 +4387,7 @@
       "rating_score": 3,
       "rating_reason": "Weaker vintage, drink now",
       "vintage": 2013,
-      "vintage_factor": 0.81
+      "vintage_factor": 0.84
     },
     {
       "lot_id": "2492995",
@@ -4833,9 +4401,8 @@
       "rating_score": 4,
       "rating_reason": "Strong year, drink 2026-2045",
       "vintage": 2011,
-      "vintage_factor": 0.8,
-      "expected_per_bottle": 17875,
-      "expected_basis": "Producer's own 2011 avg hammer/bt (4 lots)"
+      "vintage_factor": 0.82,
+      "estimate_trend": -1
     },
     {
       "lot_id": "2497303",
@@ -4851,7 +4418,7 @@
       "rating_score": 3,
       "rating_reason": "Both vintages drinking well now",
       "vintage": 2014,
-      "vintage_factor": 0.86
+      "vintage_factor": 0.87
     },
     {
       "lot_id": "2498771",
@@ -4867,9 +4434,8 @@
       "rating_score": 3,
       "rating_reason": "Top year, drinking well now",
       "vintage": 2014,
-      "vintage_factor": 0.86,
-      "expected_per_bottle": 672,
-      "expected_basis": "Producer avg hammer/bt x 0.86 bordeaux vintage index (2014)"
+      "vintage_factor": 0.87,
+      "estimate_trend": 1
     },
     {
       "lot_id": "2496256",
@@ -4885,9 +4451,7 @@
       "rating_score": 3,
       "rating_reason": "Classic style, drink through 2035",
       "vintage": 2014,
-      "vintage_factor": 0.86,
-      "expected_per_bottle": 1085,
-      "expected_basis": "Producer's own 2014 avg hammer/bt (3 lots)"
+      "vintage_factor": 0.87
     },
     {
       "lot_id": "2499063",
@@ -4903,9 +4467,8 @@
       "rating_score": 4,
       "rating_reason": "Excellent year, drink through 2040",
       "vintage": 2014,
-      "vintage_factor": 0.86,
-      "expected_per_bottle": 913,
-      "expected_basis": "Producer avg hammer/bt x 0.86 bordeaux vintage index (2014)"
+      "vintage_factor": 0.87,
+      "estimate_trend": 1
     },
     {
       "lot_id": "2492996",
@@ -4919,9 +4482,8 @@
       "rating_score": 3,
       "rating_reason": "Difficult year, drink soon",
       "vintage": 2013,
-      "vintage_factor": 0.81,
-      "expected_per_bottle": 17206,
-      "expected_basis": "Producer avg hammer/bt x 0.81 bordeaux vintage index (2013)"
+      "vintage_factor": 0.84,
+      "estimate_trend": -1
     },
     {
       "lot_id": "2497297",
@@ -4937,7 +4499,7 @@
       "rating_score": 2,
       "rating_reason": "Second wine, 2014 drinking now",
       "vintage": 2014,
-      "vintage_factor": 0.86
+      "vintage_factor": 0.87
     },
     {
       "lot_id": "2487198",
@@ -4951,9 +4513,7 @@
       "rating_score": 4,
       "rating_reason": "Excellent year, peaking soon",
       "vintage": 2014,
-      "vintage_factor": 0.86,
-      "expected_per_bottle": 1494,
-      "expected_basis": "Producer avg hammer/bt x 0.86 bordeaux vintage index (2014)"
+      "vintage_factor": 0.87
     },
     {
       "lot_id": "2495999",
@@ -4969,9 +4529,7 @@
       "rating_score": 3,
       "rating_reason": "Peaking soon, drink through 2035",
       "vintage": 2015,
-      "vintage_factor": 1.11,
-      "expected_per_bottle": 960,
-      "expected_basis": "Producer avg hammer/bt x 1.11 bordeaux vintage index (2015)"
+      "vintage_factor": 1.11
     },
     {
       "lot_id": "2498765",
@@ -4987,9 +4545,7 @@
       "rating_score": 3,
       "rating_reason": "Excellent year, drink 2028-2045",
       "vintage": 2015,
-      "vintage_factor": 1.11,
-      "expected_per_bottle": 1355,
-      "expected_basis": "Producer avg hammer/bt x 1.11 bordeaux vintage index (2015)"
+      "vintage_factor": 1.11
     },
     {
       "lot_id": "2496001",
@@ -5006,8 +4562,7 @@
       "rating_reason": "Stellar year, drink 2028-2045",
       "vintage": 2015,
       "vintage_factor": 1.11,
-      "expected_per_bottle": 1161,
-      "expected_basis": "Producer avg hammer/bt x 1.11 bordeaux vintage index (2015)"
+      "estimate_trend": 1
     },
     {
       "lot_id": "2488788",
@@ -5054,8 +4609,7 @@
       "rating_reason": "Superb year, drink 2028-2045",
       "vintage": 2015,
       "vintage_factor": 1.11,
-      "expected_per_bottle": 905,
-      "expected_basis": "Producer avg hammer/bt x 1.11 bordeaux vintage index (2015)"
+      "estimate_trend": 1
     },
     {
       "lot_id": "2488773",
@@ -5071,9 +4625,7 @@
       "rating_score": 2,
       "rating_reason": "Excellent year, drink now-2035",
       "vintage": 2015,
-      "vintage_factor": 1.11,
-      "expected_per_bottle": 674,
-      "expected_basis": "Producer avg hammer/bt x 1.11 bordeaux vintage index (2015)"
+      "vintage_factor": 1.11
     },
     {
       "lot_id": "2498775",
@@ -5089,9 +4641,7 @@
       "rating_score": 3,
       "rating_reason": "Excellent year, drink 2027-2040",
       "vintage": 2015,
-      "vintage_factor": 1.11,
-      "expected_per_bottle": 1025,
-      "expected_basis": "Producer avg hammer/bt x 1.11 bordeaux vintage index (2015)"
+      "vintage_factor": 1.11
     },
     {
       "lot_id": "2495235",
@@ -5107,9 +4657,7 @@
       "rating_score": 4,
       "rating_reason": "Stellar year, hold 5+ years",
       "vintage": 2016,
-      "vintage_factor": 1.14,
-      "expected_per_bottle": 1571,
-      "expected_basis": "Producer avg hammer/bt x 1.14 bordeaux vintage index (2016)"
+      "vintage_factor": 1.13
     },
     {
       "lot_id": "2497652",
@@ -5124,9 +4672,7 @@
       "rating_score": 3,
       "rating_reason": "Excellent year, hold to 2035",
       "vintage": 2016,
-      "vintage_factor": 1.14,
-      "expected_per_bottle": 903,
-      "expected_basis": "Producer avg hammer/bt x 1.14 bordeaux vintage index (2016)"
+      "vintage_factor": 1.13
     },
     {
       "lot_id": "2499568",
@@ -5140,9 +4686,7 @@
       "rating_score": 4,
       "rating_reason": "Great year, hold 5+ years",
       "vintage": 2015,
-      "vintage_factor": 1.11,
-      "expected_per_bottle": 1859,
-      "expected_basis": "Producer avg hammer/bt x 1.11 bordeaux vintage index (2015)"
+      "vintage_factor": 1.11
     },
     {
       "lot_id": "2498763",
@@ -5158,9 +4702,7 @@
       "rating_score": 3,
       "rating_reason": "Classic year, hold few years",
       "vintage": 2016,
-      "vintage_factor": 1.14,
-      "expected_per_bottle": 914,
-      "expected_basis": "Producer's own 2016 avg hammer/bt (4 lots)"
+      "vintage_factor": 1.13
     },
     {
       "lot_id": "2495980",
@@ -5176,9 +4718,7 @@
       "rating_score": 3,
       "rating_reason": "Classic year, hold a few years",
       "vintage": 2016,
-      "vintage_factor": 1.14,
-      "expected_per_bottle": 986,
-      "expected_basis": "Producer avg hammer/bt x 1.14 bordeaux vintage index (2016)"
+      "vintage_factor": 1.13
     },
     {
       "lot_id": "2498845",
@@ -5194,9 +4734,8 @@
       "rating_score": 4,
       "rating_reason": "Stellar year, hold to 2040",
       "vintage": 2016,
-      "vintage_factor": 1.14,
-      "expected_per_bottle": 1915,
-      "expected_basis": "Producer avg hammer/bt x 1.14 bordeaux vintage index (2016)"
+      "vintage_factor": 1.13,
+      "estimate_trend": 1
     },
     {
       "lot_id": "2498840",
@@ -5212,9 +4751,8 @@
       "rating_score": 4,
       "rating_reason": "Stellar year, hold 5+ years",
       "vintage": 2016,
-      "vintage_factor": 1.14,
-      "expected_per_bottle": 1235,
-      "expected_basis": "Producer's own 2016 avg hammer/bt (5 lots)"
+      "vintage_factor": 1.13,
+      "estimate_trend": 1
     },
     {
       "lot_id": "2498767",
@@ -5230,9 +4768,8 @@
       "rating_score": 3,
       "rating_reason": "Excellent year, hold to 2035",
       "vintage": 2016,
-      "vintage_factor": 1.14,
-      "expected_per_bottle": 890,
-      "expected_basis": "Producer avg hammer/bt x 1.14 bordeaux vintage index (2016)"
+      "vintage_factor": 1.13,
+      "estimate_trend": 1
     },
     {
       "lot_id": "2495900",
@@ -5248,9 +4785,8 @@
       "rating_score": 4,
       "rating_reason": "Excellent, hold until 2028+",
       "vintage": 2016,
-      "vintage_factor": 1.14,
-      "expected_per_bottle": 858,
-      "expected_basis": "Producer's own 2016 avg hammer/bt (3 lots)"
+      "vintage_factor": 1.13,
+      "estimate_trend": 1
     },
     {
       "lot_id": "2498839",
@@ -5266,9 +4802,8 @@
       "rating_score": 4,
       "rating_reason": "Stellar year, age-worthy, hold",
       "vintage": 2016,
-      "vintage_factor": 1.14,
-      "expected_per_bottle": 1752,
-      "expected_basis": "Producer avg hammer/bt x 1.14 bordeaux vintage index (2016)"
+      "vintage_factor": 1.13,
+      "estimate_trend": 1
     },
     {
       "lot_id": "2499565",
@@ -5284,7 +4819,7 @@
       "rating_score": 4,
       "rating_reason": "Stellar year, hold to 2035+",
       "vintage": 2016,
-      "vintage_factor": 1.14
+      "vintage_factor": 1.13
     },
     {
       "lot_id": "2495114",
@@ -5300,9 +4835,7 @@
       "rating_score": 4,
       "rating_reason": "Superb, still needs time",
       "vintage": 2016,
-      "vintage_factor": 1.14,
-      "expected_per_bottle": 1800,
-      "expected_basis": "Producer's own 2016 avg hammer/bt (6 lots)"
+      "vintage_factor": 1.13
     },
     {
       "lot_id": "2495901",
@@ -5318,9 +4851,7 @@
       "rating_score": 4,
       "rating_reason": "Magnum, stellar year, age-worthy",
       "vintage": 2016,
-      "vintage_factor": 1.14,
-      "expected_per_bottle": 1656,
-      "expected_basis": "Producer avg hammer/bt x 1.14 bordeaux vintage index (2016)"
+      "vintage_factor": 1.13
     },
     {
       "lot_id": "2499570",
@@ -5336,9 +4867,7 @@
       "rating_score": 4,
       "rating_reason": "Stellar year, drink through 2040",
       "vintage": 2016,
-      "vintage_factor": 1.14,
-      "expected_per_bottle": 1130,
-      "expected_basis": "Producer's own 2016 avg hammer/bt (3 lots)"
+      "vintage_factor": 1.13
     },
     {
       "lot_id": "2498838",
@@ -5354,9 +4883,7 @@
       "rating_score": 4,
       "rating_reason": "Stellar year, hold to peak",
       "vintage": 2016,
-      "vintage_factor": 1.14,
-      "expected_per_bottle": 1656,
-      "expected_basis": "Producer avg hammer/bt x 1.14 bordeaux vintage index (2016)"
+      "vintage_factor": 1.13
     },
     {
       "lot_id": "2495978",
@@ -5372,9 +4899,7 @@
       "rating_score": 2,
       "rating_reason": "Ripe, approachable, drink through 2032",
       "vintage": 2017,
-      "vintage_factor": 0.8,
-      "expected_per_bottle": 692,
-      "expected_basis": "Producer avg hammer/bt x 0.80 bordeaux vintage index (2017)"
+      "vintage_factor": 0.8
     },
     {
       "lot_id": "2498843",
@@ -5390,9 +4915,7 @@
       "rating_score": 4,
       "rating_reason": "Great year, hold 5+ years",
       "vintage": 2016,
-      "vintage_factor": 1.14,
-      "expected_per_bottle": 889,
-      "expected_basis": "Producer avg hammer/bt x 1.14 bordeaux vintage index (2016)"
+      "vintage_factor": 1.13
     },
     {
       "lot_id": "2495902",
@@ -5408,8 +4931,7 @@
       "rating_reason": "Frost year, drink through 2038",
       "vintage": 2017,
       "vintage_factor": 0.8,
-      "expected_per_bottle": 652,
-      "expected_basis": "Producer avg hammer/bt x 0.80 bordeaux vintage index (2017)"
+      "estimate_trend": 1
     },
     {
       "lot_id": "2495892",
@@ -5426,8 +4948,7 @@
       "rating_reason": "Classic vintage, drink through 2035",
       "vintage": 2017,
       "vintage_factor": 0.8,
-      "expected_per_bottle": 837,
-      "expected_basis": "Producer avg hammer/bt x 0.80 bordeaux vintage index (2017)"
+      "estimate_trend": 1
     },
     {
       "lot_id": "2495995",
@@ -5442,9 +4963,7 @@
       "rating_score": 4,
       "rating_reason": "Classic year, drink through 2040",
       "vintage": 2017,
-      "vintage_factor": 0.8,
-      "expected_per_bottle": 1162,
-      "expected_basis": "Producer avg hammer/bt x 0.80 bordeaux vintage index (2017)"
+      "vintage_factor": 0.8
     },
     {
       "lot_id": "2495898",
@@ -5460,9 +4979,7 @@
       "rating_score": 3,
       "rating_reason": "Fresh style, drink 2030s",
       "vintage": 2017,
-      "vintage_factor": 0.8,
-      "expected_per_bottle": 1427,
-      "expected_basis": "Producer's own 2017 avg hammer/bt (4 lots)"
+      "vintage_factor": 0.8
     },
     {
       "lot_id": "2495936",
@@ -5478,9 +4995,8 @@
       "rating_score": 3,
       "rating_reason": "Ripe style, drink 2027-2040",
       "vintage": 2018,
-      "vintage_factor": 0.98,
-      "expected_per_bottle": 799,
-      "expected_basis": "Producer avg hammer/bt x 0.98 bordeaux vintage index (2018)"
+      "vintage_factor": 0.96,
+      "estimate_trend": 1
     },
     {
       "lot_id": "2495998",
@@ -5496,9 +5012,8 @@
       "rating_score": 3,
       "rating_reason": "Excellent year, hold 5+ years",
       "vintage": 2018,
-      "vintage_factor": 0.98,
-      "expected_per_bottle": 1025,
-      "expected_basis": "Producer avg hammer/bt x 0.98 bordeaux vintage index (2018)"
+      "vintage_factor": 0.96,
+      "estimate_trend": 1
     },
     {
       "lot_id": "2495112",
@@ -5513,9 +5028,7 @@
       "rating_score": 4,
       "rating_reason": "Excellent year, hold 5+ years",
       "vintage": 2018,
-      "vintage_factor": 0.98,
-      "expected_per_bottle": 1203,
-      "expected_basis": "Producer avg hammer/bt x 0.98 bordeaux vintage index (2018)"
+      "vintage_factor": 0.96
     },
     {
       "lot_id": "2495887",
@@ -5531,9 +5044,7 @@
       "rating_score": 3,
       "rating_reason": "Excellent year, hold through 2040",
       "vintage": 2018,
-      "vintage_factor": 0.98,
-      "expected_per_bottle": 625,
-      "expected_basis": "Producer avg hammer/bt x 0.98 bordeaux vintage index (2018)"
+      "vintage_factor": 0.96
     },
     {
       "lot_id": "2496010",
@@ -5549,9 +5060,8 @@
       "rating_score": 3,
       "rating_reason": "Stellar year, hold to 2040",
       "vintage": 2018,
-      "vintage_factor": 0.98,
-      "expected_per_bottle": 790,
-      "expected_basis": "Producer avg hammer/bt x 0.98 bordeaux vintage index (2018)"
+      "vintage_factor": 0.96,
+      "estimate_trend": 1
     },
     {
       "lot_id": "2496257",
@@ -5567,9 +5077,7 @@
       "rating_score": 4,
       "rating_reason": "Powerful, hold 5+ years",
       "vintage": 2018,
-      "vintage_factor": 0.98,
-      "expected_per_bottle": 1515,
-      "expected_basis": "Producer's own 2018 avg hammer/bt (3 lots)"
+      "vintage_factor": 0.96
     },
     {
       "lot_id": "2495903",
@@ -5585,9 +5093,7 @@
       "rating_score": 3,
       "rating_reason": "Ripe vintage, drink through 2035",
       "vintage": 2018,
-      "vintage_factor": 0.98,
-      "expected_per_bottle": 392,
-      "expected_basis": "Producer avg hammer/bt x 0.98 bordeaux vintage index (2018)"
+      "vintage_factor": 0.96
     },
     {
       "lot_id": "2488775",
@@ -5603,9 +5109,7 @@
       "rating_score": 3,
       "rating_reason": "Great vintage, hold to 2040",
       "vintage": 2018,
-      "vintage_factor": 0.98,
-      "expected_per_bottle": 595,
-      "expected_basis": "Producer avg hammer/bt x 0.98 bordeaux vintage index (2018)"
+      "vintage_factor": 0.96
     },
     {
       "lot_id": "2500992",
@@ -5621,9 +5125,7 @@
       "rating_score": 3,
       "rating_reason": "Top vintage, hold until 2030s",
       "vintage": 2018,
-      "vintage_factor": 0.98,
-      "expected_per_bottle": 1048,
-      "expected_basis": "Producer avg hammer/bt x 0.98 bordeaux vintage index (2018)"
+      "vintage_factor": 0.96
     },
     {
       "lot_id": "2495871",
@@ -5639,9 +5141,8 @@
       "rating_score": 4,
       "rating_reason": "Outstanding, hold 5+ more years",
       "vintage": 2019,
-      "vintage_factor": 0.93,
-      "expected_per_bottle": 758,
-      "expected_basis": "Producer avg hammer/bt x 0.93 bordeaux vintage index (2019)"
+      "vintage_factor": 0.92,
+      "estimate_trend": 1
     },
     {
       "lot_id": "2495733",
@@ -5657,9 +5158,7 @@
       "rating_score": 3,
       "rating_reason": "Excellent vintage, hold to 2035",
       "vintage": 2019,
-      "vintage_factor": 0.93,
-      "expected_per_bottle": 652,
-      "expected_basis": "Producer avg hammer/bt x 0.93 bordeaux vintage index (2019)"
+      "vintage_factor": 0.92
     },
     {
       "lot_id": "2495646",
@@ -5675,9 +5174,7 @@
       "rating_score": 4,
       "rating_reason": "Stellar year, hold 5+ years",
       "vintage": 2019,
-      "vintage_factor": 0.93,
-      "expected_per_bottle": 1794,
-      "expected_basis": "Producer avg hammer/bt x 0.93 bordeaux vintage index (2019)"
+      "vintage_factor": 0.92
     },
     {
       "lot_id": "2495676",
@@ -5693,9 +5190,7 @@
       "rating_score": 4,
       "rating_reason": "Great vintage, needs more cellaring",
       "vintage": 2019,
-      "vintage_factor": 0.93,
-      "expected_per_bottle": 1794,
-      "expected_basis": "Producer avg hammer/bt x 0.93 bordeaux vintage index (2019)"
+      "vintage_factor": 0.92
     },
     {
       "lot_id": "2488786",
@@ -5711,9 +5206,7 @@
       "rating_score": 3,
       "rating_reason": "Hold 3+ years, long-lived",
       "vintage": 2019,
-      "vintage_factor": 0.93,
-      "expected_per_bottle": 804,
-      "expected_basis": "Producer avg hammer/bt x 0.93 bordeaux vintage index (2019)"
+      "vintage_factor": 0.92
     },
     {
       "lot_id": "2495739",
@@ -5729,9 +5222,8 @@
       "rating_score": 3,
       "rating_reason": "Superb vintage, needs more cellaring",
       "vintage": 2019,
-      "vintage_factor": 0.93,
-      "expected_per_bottle": 973,
-      "expected_basis": "Producer avg hammer/bt x 0.93 bordeaux vintage index (2019)"
+      "vintage_factor": 0.92,
+      "estimate_trend": 1
     },
     {
       "lot_id": "2498516",
@@ -5747,9 +5239,7 @@
       "rating_score": 3,
       "rating_reason": "Stellar year, needs cellaring",
       "vintage": 2019,
-      "vintage_factor": 0.93,
-      "expected_per_bottle": 858,
-      "expected_basis": "Producer avg hammer/bt x 0.93 bordeaux vintage index (2019)"
+      "vintage_factor": 0.92
     },
     {
       "lot_id": "2498517",
@@ -5765,9 +5255,7 @@
       "rating_score": 3,
       "rating_reason": "Stellar year, hold 5+ years",
       "vintage": 2019,
-      "vintage_factor": 0.93,
-      "expected_per_bottle": 858,
-      "expected_basis": "Producer avg hammer/bt x 0.93 bordeaux vintage index (2019)"
+      "vintage_factor": 0.92
     },
     {
       "lot_id": "2494783",
@@ -5783,9 +5271,8 @@
       "rating_score": 4,
       "rating_reason": "Ripe and rich, hold longer",
       "vintage": 2019,
-      "vintage_factor": 0.93,
-      "expected_per_bottle": 1176,
-      "expected_basis": "Producer avg hammer/bt x 0.93 bordeaux vintage index (2019)"
+      "vintage_factor": 0.92,
+      "estimate_trend": 1
     },
     {
       "lot_id": "2488691",
@@ -5799,9 +5286,8 @@
       "rating_score": 4,
       "rating_reason": "Superb year, needs more cellaring",
       "vintage": 2019,
-      "vintage_factor": 0.93,
-      "expected_per_bottle": 1429,
-      "expected_basis": "Producer avg hammer/bt x 0.93 bordeaux vintage index (2019)"
+      "vintage_factor": 0.92,
+      "estimate_trend": 1
     },
     {
       "lot_id": "2488687",
@@ -5815,9 +5301,7 @@
       "rating_score": 4,
       "rating_reason": "Great year, cellar longer",
       "vintage": 2019,
-      "vintage_factor": 0.93,
-      "expected_per_bottle": 1156,
-      "expected_basis": "Producer's own 2019 avg hammer/bt (4 lots)"
+      "vintage_factor": 0.92
     },
     {
       "lot_id": "2495883",
@@ -5833,9 +5317,7 @@
       "rating_score": 4,
       "rating_reason": "Great year, cellar longer",
       "vintage": 2019,
-      "vintage_factor": 0.93,
-      "expected_per_bottle": 1156,
-      "expected_basis": "Producer's own 2019 avg hammer/bt (4 lots)"
+      "vintage_factor": 0.92
     },
     {
       "lot_id": "2488699",
@@ -5849,9 +5331,7 @@
       "rating_score": 4,
       "rating_reason": "Stellar year, hold 10+ years",
       "vintage": 2018,
-      "vintage_factor": 0.98,
-      "expected_per_bottle": 4333,
-      "expected_basis": "Producer avg hammer/bt x 0.98 bordeaux vintage index (2018)"
+      "vintage_factor": 0.96
     },
     {
       "lot_id": "2498424",
@@ -5867,9 +5347,7 @@
       "rating_score": 4,
       "rating_reason": "Great year, cellar longer",
       "vintage": 2019,
-      "vintage_factor": 0.93,
-      "expected_per_bottle": 1156,
-      "expected_basis": "Producer's own 2019 avg hammer/bt (4 lots)"
+      "vintage_factor": 0.92
     },
     {
       "lot_id": "2495245",
@@ -5885,9 +5363,7 @@
       "rating_score": 3,
       "rating_reason": "Fresher style, peak 2027-2040",
       "vintage": 2019,
-      "vintage_factor": 0.93,
-      "expected_per_bottle": 372,
-      "expected_basis": "Producer avg hammer/bt x 0.93 bordeaux vintage index (2019)"
+      "vintage_factor": 0.92
     },
     {
       "lot_id": "2488771",
@@ -5903,9 +5379,7 @@
       "rating_score": 3,
       "rating_reason": "Superb year, drink 2026-2040",
       "vintage": 2019,
-      "vintage_factor": 0.93,
-      "expected_per_bottle": 565,
-      "expected_basis": "Producer avg hammer/bt x 0.93 bordeaux vintage index (2019)"
+      "vintage_factor": 0.92
     },
     {
       "lot_id": "2495241",
@@ -5920,9 +5394,8 @@
       "rating_score": 2,
       "rating_reason": "Strong year, hold until 2030+",
       "vintage": 2020,
-      "vintage_factor": 0.91,
-      "expected_per_bottle": 528,
-      "expected_basis": "Producer avg hammer/bt x 0.91 bordeaux vintage index (2020)"
+      "vintage_factor": 0.9,
+      "estimate_trend": 1
     },
     {
       "lot_id": "2495834",
@@ -5938,9 +5411,7 @@
       "rating_score": 3,
       "rating_reason": "Ripe year, hold a few more",
       "vintage": 2019,
-      "vintage_factor": 0.93,
-      "expected_per_bottle": 930,
-      "expected_basis": "Producer avg hammer/bt x 0.93 bordeaux vintage index (2019)"
+      "vintage_factor": 0.92
     },
     {
       "lot_id": "2495732",
@@ -5956,9 +5427,7 @@
       "rating_score": 3,
       "rating_reason": "Powerful year, needs cellaring",
       "vintage": 2020,
-      "vintage_factor": 0.91,
-      "expected_per_bottle": 638,
-      "expected_basis": "Producer avg hammer/bt x 0.91 bordeaux vintage index (2020)"
+      "vintage_factor": 0.9
     },
     {
       "lot_id": "2495827",
@@ -5974,9 +5443,8 @@
       "rating_score": 3,
       "rating_reason": "Great year, age-worthy, hold",
       "vintage": 2020,
-      "vintage_factor": 0.91,
-      "expected_per_bottle": 952,
-      "expected_basis": "Producer avg hammer/bt x 0.91 bordeaux vintage index (2020)"
+      "vintage_factor": 0.9,
+      "estimate_trend": 1
     },
     {
       "lot_id": "2495832",
@@ -5992,9 +5460,7 @@
       "rating_score": 4,
       "rating_reason": "Excellent, hold 10+ years",
       "vintage": 2020,
-      "vintage_factor": 0.91,
-      "expected_per_bottle": 1701,
-      "expected_basis": "Producer's own 2020 avg hammer/bt (7 lots)"
+      "vintage_factor": 0.9
     },
     {
       "lot_id": "2494788",
@@ -6010,9 +5476,7 @@
       "rating_score": 3,
       "rating_reason": "Top vintage, drink 2028-2045",
       "vintage": 2020,
-      "vintage_factor": 0.91,
-      "expected_per_bottle": 565,
-      "expected_basis": "Producer avg hammer/bt x 0.91 bordeaux vintage index (2020)"
+      "vintage_factor": 0.9
     },
     {
       "lot_id": "2493905",
@@ -6027,9 +5491,7 @@
       "rating_score": 4,
       "rating_reason": "Concentrated, hold until 2030s",
       "vintage": 2020,
-      "vintage_factor": 0.91,
-      "expected_per_bottle": 1164,
-      "expected_basis": "Producer's own 2020 avg hammer/bt (4 lots)"
+      "vintage_factor": 0.9
     },
     {
       "lot_id": "2495896",
@@ -6044,9 +5506,7 @@
       "rating_score": 4,
       "rating_reason": "Concentrated, hold until 2030s",
       "vintage": 2020,
-      "vintage_factor": 0.91,
-      "expected_per_bottle": 1164,
-      "expected_basis": "Producer's own 2020 avg hammer/bt (4 lots)"
+      "vintage_factor": 0.9
     },
     {
       "lot_id": "2495862",
@@ -6062,9 +5522,7 @@
       "rating_score": 3,
       "rating_reason": "Structured, hold 5+ more years",
       "vintage": 2020,
-      "vintage_factor": 0.91,
-      "expected_per_bottle": 910,
-      "expected_basis": "Producer avg hammer/bt x 0.91 bordeaux vintage index (2020)"
+      "vintage_factor": 0.9
     },
     {
       "lot_id": "2495855",
@@ -6080,9 +5538,8 @@
       "rating_score": 3,
       "rating_reason": "Powerful, needs cellaring to 2030",
       "vintage": 2020,
-      "vintage_factor": 0.91,
-      "expected_per_bottle": 742,
-      "expected_basis": "Producer avg hammer/bt x 0.91 bordeaux vintage index (2020)"
+      "vintage_factor": 0.9,
+      "estimate_trend": 1
     },
     {
       "lot_id": "2495850",
@@ -6098,9 +5555,8 @@
       "rating_score": 3,
       "rating_reason": "Classic style, drink 2029-2042",
       "vintage": 2021,
-      "vintage_factor": 0.75,
-      "expected_per_bottle": 611,
-      "expected_basis": "Producer avg hammer/bt x 0.75 bordeaux vintage index (2021)"
+      "vintage_factor": 0.72,
+      "estimate_trend": 1
     },
     {
       "lot_id": "2495734",
@@ -6116,9 +5572,7 @@
       "rating_score": 2,
       "rating_reason": "Lighter year, drink by 2035",
       "vintage": 2021,
-      "vintage_factor": 0.75,
-      "expected_per_bottle": 526,
-      "expected_basis": "Producer avg hammer/bt x 0.75 bordeaux vintage index (2021)"
+      "vintage_factor": 0.72
     },
     {
       "lot_id": "2495836",
@@ -6134,9 +5588,8 @@
       "rating_score": 2,
       "rating_reason": "Lighter year, drink through 2032",
       "vintage": 2021,
-      "vintage_factor": 0.75,
-      "expected_per_bottle": 784,
-      "expected_basis": "Producer avg hammer/bt x 0.75 bordeaux vintage index (2021)"
+      "vintage_factor": 0.72,
+      "estimate_trend": 1
     },
     {
       "lot_id": "2494782",
@@ -6152,9 +5605,8 @@
       "rating_score": 3,
       "rating_reason": "Lighter year, drink through 2035",
       "vintage": 2021,
-      "vintage_factor": 0.75,
-      "expected_per_bottle": 949,
-      "expected_basis": "Producer avg hammer/bt x 0.75 bordeaux vintage index (2021)"
+      "vintage_factor": 0.72,
+      "estimate_trend": 1
     },
     {
       "lot_id": "2477565",
@@ -6170,9 +5622,7 @@
       "rating_score": 3,
       "rating_reason": "Modest year, hold 5+ years",
       "vintage": 2021,
-      "vintage_factor": 0.75,
-      "expected_per_bottle": 1116,
-      "expected_basis": "Producer's own 2021 avg hammer/bt (3 lots)"
+      "vintage_factor": 0.72
     },
     {
       "lot_id": "2495731",
@@ -6188,9 +5638,7 @@
       "rating_score": 3,
       "rating_reason": "Lighter year, earlier drinking",
       "vintage": 2021,
-      "vintage_factor": 0.75,
-      "expected_per_bottle": 1222,
-      "expected_basis": "Producer's own 2021 avg hammer/bt (3 lots)"
+      "vintage_factor": 0.72
     },
     {
       "lot_id": "2495889",
@@ -6206,9 +5654,7 @@
       "rating_score": 3,
       "rating_reason": "Cooler year, drink 2028–2040",
       "vintage": 2021,
-      "vintage_factor": 0.75,
-      "expected_per_bottle": 1041,
-      "expected_basis": "Producer avg hammer/bt x 0.75 bordeaux vintage index (2021)"
+      "vintage_factor": 0.72
     },
     {
       "lot_id": "2495852",
@@ -6224,9 +5670,7 @@
       "rating_score": 2,
       "rating_reason": "Lighter year, approachable earlier",
       "vintage": 2021,
-      "vintage_factor": 0.75,
-      "expected_per_bottle": 750,
-      "expected_basis": "Producer avg hammer/bt x 0.75 bordeaux vintage index (2021)"
+      "vintage_factor": 0.72
     },
     {
       "lot_id": "2495659",
@@ -6242,7 +5686,7 @@
       "rating_score": 4,
       "rating_reason": "Drink 2028-2040, ageworthy white",
       "vintage": 2021,
-      "vintage_factor": 0.75
+      "vintage_factor": 0.72
     },
     {
       "lot_id": "2495129",
@@ -6258,9 +5702,8 @@
       "rating_score": 3,
       "rating_reason": "Top vintage, hold 8+ years",
       "vintage": 2022,
-      "vintage_factor": 0.95,
-      "expected_per_bottle": 593,
-      "expected_basis": "Producer avg hammer/bt x 0.95 bordeaux vintage index (2022)"
+      "vintage_factor": 0.91,
+      "estimate_trend": 1
     },
     {
       "lot_id": "2495843",
@@ -6276,9 +5719,8 @@
       "rating_score": 3,
       "rating_reason": "Rich, hold until 2030",
       "vintage": 2022,
-      "vintage_factor": 0.95,
-      "expected_per_bottle": 774,
-      "expected_basis": "Producer avg hammer/bt x 0.95 bordeaux vintage index (2022)"
+      "vintage_factor": 0.91,
+      "estimate_trend": 1
     },
     {
       "lot_id": "2495728",
@@ -6294,9 +5736,7 @@
       "rating_score": 3,
       "rating_reason": "Strong vintage, long-term cellaring",
       "vintage": 2022,
-      "vintage_factor": 0.95,
-      "expected_per_bottle": 666,
-      "expected_basis": "Producer avg hammer/bt x 0.95 bordeaux vintage index (2022)"
+      "vintage_factor": 0.91
     },
     {
       "lot_id": "2495726",
@@ -6312,9 +5752,7 @@
       "rating_score": 3,
       "rating_reason": "Young, hold 8+ years",
       "vintage": 2022,
-      "vintage_factor": 0.95,
-      "expected_per_bottle": 877,
-      "expected_basis": "Producer avg hammer/bt x 0.95 bordeaux vintage index (2022)"
+      "vintage_factor": 0.91
     },
     {
       "lot_id": "2488784",
@@ -6330,9 +5768,7 @@
       "rating_score": 3,
       "rating_reason": "Stellar year, hold to 2035+",
       "vintage": 2022,
-      "vintage_factor": 0.95,
-      "expected_per_bottle": 706,
-      "expected_basis": "Producer avg hammer/bt x 0.95 bordeaux vintage index (2022)"
+      "vintage_factor": 0.91
     },
     {
       "lot_id": "2495134",
@@ -6347,9 +5783,7 @@
       "rating_score": 4,
       "rating_reason": "Top year, hold 10+ years",
       "vintage": 2022,
-      "vintage_factor": 0.95,
-      "expected_per_bottle": 1021,
-      "expected_basis": "Producer avg hammer/bt x 0.95 bordeaux vintage index (2022)"
+      "vintage_factor": 0.91
     },
     {
       "lot_id": "2495136",
@@ -6365,9 +5799,7 @@
       "rating_score": 4,
       "rating_reason": "Top year, hold 10+ years",
       "vintage": 2022,
-      "vintage_factor": 0.95,
-      "expected_per_bottle": 1021,
-      "expected_basis": "Producer avg hammer/bt x 0.95 bordeaux vintage index (2022)"
+      "vintage_factor": 0.91
     },
     {
       "lot_id": "2495825",
@@ -6383,9 +5815,8 @@
       "rating_score": 3,
       "rating_reason": "Stellar year, long cellaring ahead",
       "vintage": 2022,
-      "vintage_factor": 0.95,
-      "expected_per_bottle": 994,
-      "expected_basis": "Producer avg hammer/bt x 0.95 bordeaux vintage index (2022)"
+      "vintage_factor": 0.91,
+      "estimate_trend": 1
     },
     {
       "lot_id": "2477566",
@@ -6401,9 +5832,7 @@
       "rating_score": 4,
       "rating_reason": "Excellent year, hold 8+ years",
       "vintage": 2022,
-      "vintage_factor": 0.95,
-      "expected_per_bottle": 1380,
-      "expected_basis": "Producer avg hammer/bt x 0.95 bordeaux vintage index (2022)"
+      "vintage_factor": 0.91
     },
     {
       "lot_id": "2495722",
@@ -6419,9 +5848,7 @@
       "rating_score": 4,
       "rating_reason": "Excellent year, needs long cellaring",
       "vintage": 2022,
-      "vintage_factor": 0.95,
-      "expected_per_bottle": 1380,
-      "expected_basis": "Producer avg hammer/bt x 0.95 bordeaux vintage index (2022)"
+      "vintage_factor": 0.91
     },
     {
       "lot_id": "2488753",
@@ -6435,9 +5862,7 @@
       "rating_score": 4,
       "rating_reason": "Superb year, long cellaring ahead",
       "vintage": 2022,
-      "vintage_factor": 0.95,
-      "expected_per_bottle": 1872,
-      "expected_basis": "Producer's own 2022 avg hammer/bt (6 lots)"
+      "vintage_factor": 0.91
     },
     {
       "lot_id": "2488769",
@@ -6453,9 +5878,7 @@
       "rating_score": 4,
       "rating_reason": "Excellent year, long cellaring",
       "vintage": 2022,
-      "vintage_factor": 0.95,
-      "expected_per_bottle": 1090,
-      "expected_basis": "Producer's own 2022 avg hammer/bt (3 lots)"
+      "vintage_factor": 0.91
     },
     {
       "lot_id": "2495880",
@@ -6471,9 +5894,7 @@
       "rating_score": 4,
       "rating_reason": "Excellent year, long cellaring",
       "vintage": 2022,
-      "vintage_factor": 0.95,
-      "expected_per_bottle": 1090,
-      "expected_basis": "Producer's own 2022 avg hammer/bt (3 lots)"
+      "vintage_factor": 0.91
     },
     {
       "lot_id": "2489609",
@@ -6489,9 +5910,7 @@
       "rating_score": 4,
       "rating_reason": "Top vintage, hold 8+ years",
       "vintage": 2022,
-      "vintage_factor": 0.95,
-      "expected_per_bottle": 933,
-      "expected_basis": "Producer avg hammer/bt x 0.95 bordeaux vintage index (2022)"
+      "vintage_factor": 0.91
     },
     {
       "lot_id": "2495746",
@@ -6507,9 +5926,7 @@
       "rating_score": 3,
       "rating_reason": "Strong year, hold 8+ years",
       "vintage": 2022,
-      "vintage_factor": 0.95,
-      "expected_per_bottle": 950,
-      "expected_basis": "Producer avg hammer/bt x 0.95 bordeaux vintage index (2022)"
+      "vintage_factor": 0.91
     },
     {
       "lot_id": "2495877",
@@ -6525,9 +5942,7 @@
       "rating_score": 4,
       "rating_reason": "Superb year, long cellaring ahead",
       "vintage": 2022,
-      "vintage_factor": 0.95,
-      "expected_per_bottle": 1872,
-      "expected_basis": "Producer's own 2022 avg hammer/bt (6 lots)"
+      "vintage_factor": 0.91
     },
     {
       "lot_id": "2489708",
@@ -6543,9 +5958,7 @@
       "rating_score": 3,
       "rating_reason": "Excellent year, hold 5+ years",
       "vintage": 2022,
-      "vintage_factor": 0.95,
-      "expected_per_bottle": 1079,
-      "expected_basis": "Producer avg hammer/bt x 0.95 bordeaux vintage index (2022)"
+      "vintage_factor": 0.91
     },
     {
       "lot_id": "2495127",
@@ -6561,9 +5974,7 @@
       "rating_score": 3,
       "rating_reason": "Young, hold 8+ years",
       "vintage": 2022,
-      "vintage_factor": 0.95,
-      "expected_per_bottle": 988,
-      "expected_basis": "Producer avg hammer/bt x 0.95 bordeaux vintage index (2022)"
+      "vintage_factor": 0.91
     },
     {
       "lot_id": "2494811",
@@ -6579,9 +5990,7 @@
       "rating_score": 3,
       "rating_reason": "Young, hold 8+ more years",
       "vintage": 2023,
-      "vintage_factor": 0.66,
-      "expected_per_bottle": 806,
-      "expected_basis": "Producer avg hammer/bt x 0.66 bordeaux vintage index (2023)"
+      "vintage_factor": 0.66
     },
     {
       "lot_id": "2495874",
@@ -6598,8 +6007,7 @@
       "rating_reason": "Young, cellar 6+ more years",
       "vintage": 2023,
       "vintage_factor": 0.66,
-      "expected_per_bottle": 538,
-      "expected_basis": "Producer avg hammer/bt x 0.66 bordeaux vintage index (2023)"
+      "estimate_trend": 1
     },
     {
       "lot_id": "2495822",
@@ -6616,8 +6024,7 @@
       "rating_reason": "Young, hold 8+ more years",
       "vintage": 2023,
       "vintage_factor": 0.66,
-      "expected_per_bottle": 690,
-      "expected_basis": "Producer avg hammer/bt x 0.66 bordeaux vintage index (2023)"
+      "estimate_trend": 1
     },
     {
       "lot_id": "2494835",
@@ -6634,8 +6041,7 @@
       "rating_reason": "Young, needs 8+ years",
       "vintage": 2023,
       "vintage_factor": 0.66,
-      "expected_per_bottle": 606,
-      "expected_basis": "Producer avg hammer/bt x 0.66 bordeaux vintage index (2023)"
+      "estimate_trend": 1
     },
     {
       "lot_id": "2494798",
@@ -6651,7 +6057,7 @@
       "rating_score": 3,
       "rating_reason": "Mature, drink now",
       "vintage": 1983,
-      "vintage_factor": 0.88
+      "vintage_factor": 0.89
     },
     {
       "lot_id": "2460754",
@@ -6667,9 +6073,7 @@
       "rating_score": 3,
       "rating_reason": "Young, hold 8+ years",
       "vintage": 2023,
-      "vintage_factor": 0.66,
-      "expected_per_bottle": 1106,
-      "expected_basis": "Producer avg hammer/bt x 0.66 bordeaux vintage index (2023)"
+      "vintage_factor": 0.66
     },
     {
       "lot_id": "2495847",
@@ -6685,9 +6089,7 @@
       "rating_score": 3,
       "rating_reason": "Young, hold 8+ years",
       "vintage": 2023,
-      "vintage_factor": 0.66,
-      "expected_per_bottle": 1106,
-      "expected_basis": "Producer avg hammer/bt x 0.66 bordeaux vintage index (2023)"
+      "vintage_factor": 0.66
     },
     {
       "lot_id": "2498183",
@@ -6703,7 +6105,7 @@
       "rating_score": 3,
       "rating_reason": "Mature, drink now through 2030",
       "vintage": 2004,
-      "vintage_factor": 0.81
+      "vintage_factor": 0.83
     },
     {
       "lot_id": "2499453",
@@ -6756,7 +6158,7 @@
       "rating_score": 3,
       "rating_reason": "Great year, now fully mature",
       "vintage": 1989,
-      "vintage_factor": 1.38
+      "vintage_factor": 1.36
     },
     {
       "lot_id": "2496795",
@@ -6771,9 +6173,7 @@
       "rating_score": 4,
       "rating_reason": "Top vintage, mature, peaking now",
       "vintage": 1990,
-      "vintage_factor": 1.35,
-      "expected_per_bottle": 24862,
-      "expected_basis": "Producer avg hammer/bt x 1.35 burgundy vintage index (1990)"
+      "vintage_factor": 1.26
     },
     {
       "lot_id": "2496797",
@@ -6788,9 +6188,7 @@
       "rating_score": 4,
       "rating_reason": "Top vintage, mature, peaking now",
       "vintage": 1990,
-      "vintage_factor": 1.35,
-      "expected_per_bottle": 24862,
-      "expected_basis": "Producer avg hammer/bt x 1.35 burgundy vintage index (1990)"
+      "vintage_factor": 1.26
     },
     {
       "lot_id": "2500354",
@@ -6805,7 +6203,7 @@
       "rating_score": 3,
       "rating_reason": "Top 1990 vintage, mature now",
       "vintage": 1990,
-      "vintage_factor": 1.35
+      "vintage_factor": 1.26
     },
     {
       "lot_id": "2493553",
@@ -6820,7 +6218,7 @@
       "rating_score": 3,
       "rating_reason": "Great 1990, mature, drink now",
       "vintage": 1990,
-      "vintage_factor": 1.35
+      "vintage_factor": 1.26
     },
     {
       "lot_id": "2493005",
@@ -6834,9 +6232,7 @@
       "rating_score": 3,
       "rating_reason": "Lighter year, drink soon",
       "vintage": 1992,
-      "vintage_factor": 0.76,
-      "expected_per_bottle": 15303,
-      "expected_basis": "Producer avg hammer/bt x 0.76 burgundy vintage index (1992)"
+      "vintage_factor": 0.76
     },
     {
       "lot_id": "2490188",
@@ -6849,7 +6245,8 @@
       "bottles": 1,
       "rating_score": 3,
       "rating_reason": "Lesser year, drink soon",
-      "vintage": 1998
+      "vintage": 1998,
+      "vintage_factor": 0.88
     },
     {
       "lot_id": "2482694",
@@ -6863,9 +6260,7 @@
       "rating_score": 4,
       "rating_reason": "Mature, fragile; drink now",
       "vintage": 1991,
-      "vintage_factor": 0.91,
-      "expected_per_bottle": 18323,
-      "expected_basis": "Producer avg hammer/bt x 0.91 burgundy vintage index (1991)"
+      "vintage_factor": 1.05
     },
     {
       "lot_id": "2498202",
@@ -6879,9 +6274,7 @@
       "rating_score": 3,
       "rating_reason": "Mature, drink now",
       "vintage": 2001,
-      "vintage_factor": 1.06,
-      "expected_per_bottle": 1802,
-      "expected_basis": "Producer avg hammer/bt x 1.06 burgundy vintage index (2001)"
+      "vintage_factor": 1.07
     },
     {
       "lot_id": "2482698",
@@ -6895,9 +6288,7 @@
       "rating_score": 4,
       "rating_reason": "Mature, bottle variation likely",
       "vintage": 1991,
-      "vintage_factor": 0.91,
-      "expected_per_bottle": 18323,
-      "expected_basis": "Producer avg hammer/bt x 0.91 burgundy vintage index (1991)"
+      "vintage_factor": 1.05
     },
     {
       "lot_id": "2496190",
@@ -6913,9 +6304,7 @@
       "rating_score": 3,
       "rating_reason": "Hot vintage, drink now",
       "vintage": 2003,
-      "vintage_factor": 0.99,
-      "expected_per_bottle": 1962,
-      "expected_basis": "Producer avg hammer/bt x 0.99 burgundy vintage index (2003)"
+      "vintage_factor": 0.98
     },
     {
       "lot_id": "2498707",
@@ -6929,9 +6318,7 @@
       "rating_score": 4,
       "rating_reason": "Mature, drink now through 2035",
       "vintage": 2004,
-      "vintage_factor": 0.87,
-      "expected_per_bottle": 2607,
-      "expected_basis": "Producer avg hammer/bt x 0.87 burgundy vintage index (2004)"
+      "vintage_factor": 0.86
     },
     {
       "lot_id": "2490662",
@@ -6944,7 +6331,9 @@
       "bottles": 1,
       "rating_score": 4,
       "rating_reason": "Mature, drink now through 2035",
-      "vintage": 1998
+      "vintage": 1998,
+      "vintage_factor": 0.88,
+      "estimate_trend": -1
     },
     {
       "lot_id": "2493011",
@@ -6958,9 +6347,8 @@
       "rating_score": 4,
       "rating_reason": "Mature, drinking well now",
       "vintage": 2004,
-      "vintage_factor": 0.87,
-      "expected_per_bottle": 21584,
-      "expected_basis": "Producer's own 2004 avg hammer/bt (6 lots)"
+      "vintage_factor": 0.86,
+      "estimate_trend": -1
     },
     {
       "lot_id": "2498545",
@@ -6974,7 +6362,7 @@
       "rating_score": 3,
       "rating_reason": "Mature, drink now through 2030",
       "vintage": 2004,
-      "vintage_factor": 0.87
+      "vintage_factor": 0.86
     },
     {
       "lot_id": "2501276",
@@ -7006,7 +6394,7 @@
       "rating_score": 3,
       "rating_reason": "2005 stellar; drink now–2035",
       "vintage": 2005,
-      "vintage_factor": 1.36
+      "vintage_factor": 1.35
     },
     {
       "lot_id": "2486894",
@@ -7020,7 +6408,8 @@
       "rating_score": 3,
       "rating_reason": "Stellar 2005, drinking now, long-lived",
       "vintage": 2005,
-      "vintage_factor": 1.36
+      "vintage_factor": 1.35,
+      "estimate_trend": 1
     },
     {
       "lot_id": "2482713",
@@ -7034,9 +6423,7 @@
       "rating_score": 4,
       "rating_reason": "Stellar year, drinking window opening",
       "vintage": 2005,
-      "vintage_factor": 1.36,
-      "expected_per_bottle": 45043,
-      "expected_basis": "Producer avg hammer/bt x 1.36 burgundy vintage index (2005)"
+      "vintage_factor": 1.35
     },
     {
       "lot_id": "2490191",
@@ -7050,7 +6437,7 @@
       "rating_score": 4,
       "rating_reason": "Top year, drinking now-2035",
       "vintage": 2005,
-      "vintage_factor": 1.36
+      "vintage_factor": 1.35
     },
     {
       "lot_id": "2498198",
@@ -7064,7 +6451,7 @@
       "rating_score": 4,
       "rating_reason": "Great vintage, mature, peaking now",
       "vintage": 2005,
-      "vintage_factor": 1.36
+      "vintage_factor": 1.35
     },
     {
       "lot_id": "2499934",
@@ -7080,9 +6467,7 @@
       "rating_score": 3,
       "rating_reason": "Stellar 2005, drink through 2035",
       "vintage": 2005,
-      "vintage_factor": 1.36,
-      "expected_per_bottle": 910,
-      "expected_basis": "Producer avg hammer/bt x 1.36 burgundy vintage index (2005)"
+      "vintage_factor": 1.35
     },
     {
       "lot_id": "2498200",
@@ -7096,9 +6481,7 @@
       "rating_score": 4,
       "rating_reason": "Mature, peaking now, drink through 2035",
       "vintage": 2006,
-      "vintage_factor": 0.95,
-      "expected_per_bottle": 3230,
-      "expected_basis": "Producer avg hammer/bt x 0.95 burgundy vintage index (2006)"
+      "vintage_factor": 0.95
     },
     {
       "lot_id": "2498731",
@@ -7112,9 +6495,7 @@
       "rating_score": 3,
       "rating_reason": "Mature, drink now through 2030",
       "vintage": 2006,
-      "vintage_factor": 0.95,
-      "expected_per_bottle": 2755,
-      "expected_basis": "Producer avg hammer/bt x 0.95 burgundy vintage index (2006)"
+      "vintage_factor": 0.95
     },
     {
       "lot_id": "2493041",
@@ -7128,9 +6509,7 @@
       "rating_score": 4,
       "rating_reason": "Mature, peaking now, hold-worthy",
       "vintage": 2006,
-      "vintage_factor": 0.95,
-      "expected_per_bottle": 4615,
-      "expected_basis": "Producer avg hammer/bt x 0.95 burgundy vintage index (2006)"
+      "vintage_factor": 0.95
     },
     {
       "lot_id": "2498185",
@@ -7144,9 +6523,7 @@
       "rating_score": 4,
       "rating_reason": "Mature, drink now through 2035",
       "vintage": 2006,
-      "vintage_factor": 0.95,
-      "expected_per_bottle": 4370,
-      "expected_basis": "Producer avg hammer/bt x 0.95 burgundy vintage index (2006)"
+      "vintage_factor": 0.95
     },
     {
       "lot_id": "2498187",
@@ -7176,7 +6553,7 @@
       "rating_score": 2,
       "rating_reason": "2007 fading, drink up now",
       "vintage": 2007,
-      "vintage_factor": 0.91
+      "vintage_factor": 0.9
     },
     {
       "lot_id": "2498209",
@@ -7190,9 +6567,7 @@
       "rating_score": 3,
       "rating_reason": "Drink now through 2032",
       "vintage": 2007,
-      "vintage_factor": 0.91,
-      "expected_per_bottle": 2548,
-      "expected_basis": "Producer avg hammer/bt x 0.91 burgundy vintage index (2007)"
+      "vintage_factor": 0.9
     },
     {
       "lot_id": "2482719",
@@ -7206,9 +6581,7 @@
       "rating_score": 3,
       "rating_reason": "Lighter vintage, drink now",
       "vintage": 2007,
-      "vintage_factor": 0.91,
-      "expected_per_bottle": 30750,
-      "expected_basis": "Producer's own 2007 avg hammer/bt (3 lots)"
+      "vintage_factor": 0.9
     },
     {
       "lot_id": "2498323",
@@ -7222,9 +6595,7 @@
       "rating_score": 4,
       "rating_reason": "Mature, peaking now, drink soon",
       "vintage": 2006,
-      "vintage_factor": 0.95,
-      "expected_per_bottle": 16256,
-      "expected_basis": "Producer's own 2006 avg hammer/bt (4 lots)"
+      "vintage_factor": 0.95
     },
     {
       "lot_id": "2498316",
@@ -7238,9 +6609,7 @@
       "rating_score": 3,
       "rating_reason": "Lighter year, drink soon",
       "vintage": 2007,
-      "vintage_factor": 0.91,
-      "expected_per_bottle": 30750,
-      "expected_basis": "Producer's own 2007 avg hammer/bt (3 lots)"
+      "vintage_factor": 0.9
     },
     {
       "lot_id": "2482716",
@@ -7254,9 +6623,7 @@
       "rating_score": 4,
       "rating_reason": "Classic structure, mature, peaking soon",
       "vintage": 2006,
-      "vintage_factor": 0.95,
-      "expected_per_bottle": 33000,
-      "expected_basis": "Producer's own 2006 avg hammer/bt (3 lots)"
+      "vintage_factor": 0.95
     },
     {
       "lot_id": "2498317",
@@ -7270,9 +6637,7 @@
       "rating_score": 3,
       "rating_reason": "Softer vintage, ready to drink",
       "vintage": 2007,
-      "vintage_factor": 0.91,
-      "expected_per_bottle": 30750,
-      "expected_basis": "Producer's own 2007 avg hammer/bt (3 lots)"
+      "vintage_factor": 0.9
     },
     {
       "lot_id": "2482685",
@@ -7286,9 +6651,8 @@
       "rating_score": 3,
       "rating_reason": "Lighter year, drink soon",
       "vintage": 2007,
-      "vintage_factor": 0.91,
-      "expected_per_bottle": 23500,
-      "expected_basis": "Producer's own 2007 avg hammer/bt (3 lots)"
+      "vintage_factor": 0.9,
+      "estimate_trend": -1
     },
     {
       "lot_id": "2489913",
@@ -7317,9 +6681,7 @@
       "rating_score": 4,
       "rating_reason": "Great vintage, peaking now",
       "vintage": 2009,
-      "vintage_factor": 1.16,
-      "expected_per_bottle": 1759,
-      "expected_basis": "Producer avg hammer/bt x 1.16 burgundy vintage index (2009)"
+      "vintage_factor": 1.18
     },
     {
       "lot_id": "2489906",
@@ -7334,7 +6696,7 @@
       "rating_score": 3,
       "rating_reason": "Ripe vintage, drinking now",
       "vintage": 2009,
-      "vintage_factor": 1.16
+      "vintage_factor": 1.18
     },
     {
       "lot_id": "2489666",
@@ -7348,9 +6710,7 @@
       "rating_score": 4,
       "rating_reason": "Top vintage, peaking now-2035",
       "vintage": 2009,
-      "vintage_factor": 1.16,
-      "expected_per_bottle": 1470,
-      "expected_basis": "Producer avg hammer/bt x 1.16 burgundy vintage index (2009)"
+      "vintage_factor": 1.18
     },
     {
       "lot_id": "2463040",
@@ -7364,9 +6724,7 @@
       "rating_score": 4,
       "rating_reason": "Stellar year, drink now-2040",
       "vintage": 2009,
-      "vintage_factor": 1.16,
-      "expected_per_bottle": 37416,
-      "expected_basis": "Producer avg hammer/bt x 1.16 burgundy vintage index (2009)"
+      "vintage_factor": 1.18
     },
     {
       "lot_id": "2482723",
@@ -7380,9 +6738,7 @@
       "rating_score": 4,
       "rating_reason": "Ripe, generous, drinking beautifully now",
       "vintage": 2009,
-      "vintage_factor": 1.16,
-      "expected_per_bottle": 38419,
-      "expected_basis": "Producer avg hammer/bt x 1.16 burgundy vintage index (2009)"
+      "vintage_factor": 1.18
     },
     {
       "lot_id": "2482680",
@@ -7396,9 +6752,7 @@
       "rating_score": 4,
       "rating_reason": "Excellent year, drink through 2040",
       "vintage": 2009,
-      "vintage_factor": 1.16,
-      "expected_per_bottle": 21363,
-      "expected_basis": "Producer avg hammer/bt x 1.16 burgundy vintage index (2009)"
+      "vintage_factor": 1.18
     },
     {
       "lot_id": "2482708",
@@ -7414,9 +6768,8 @@
       "rating_score": 4,
       "rating_reason": "Stellar year, peaking soon",
       "vintage": 2009,
-      "vintage_factor": 1.16,
-      "expected_per_bottle": 27694,
-      "expected_basis": "Producer avg hammer/bt x 1.16 burgundy vintage index (2009)"
+      "vintage_factor": 1.18,
+      "estimate_trend": -1
     },
     {
       "lot_id": "2498313",
@@ -7430,9 +6783,7 @@
       "rating_score": 4,
       "rating_reason": "Great year, drinking well now",
       "vintage": 2009,
-      "vintage_factor": 1.16,
-      "expected_per_bottle": 141446,
-      "expected_basis": "Producer avg hammer/bt x 1.16 burgundy vintage index (2009)"
+      "vintage_factor": 1.18
     },
     {
       "lot_id": "2498454",
@@ -7446,9 +6797,8 @@
       "rating_score": 4,
       "rating_reason": "Stellar year, peaking now",
       "vintage": 2009,
-      "vintage_factor": 1.16,
-      "expected_per_bottle": 21735,
-      "expected_basis": "Producer avg hammer/bt x 1.16 burgundy vintage index (2009)"
+      "vintage_factor": 1.18,
+      "estimate_trend": -1
     },
     {
       "lot_id": "2497500",
@@ -7462,7 +6812,7 @@
       "rating_score": 3,
       "rating_reason": "Mature 2009, drink now-2030",
       "vintage": 2009,
-      "vintage_factor": 1.16
+      "vintage_factor": 1.18
     },
     {
       "lot_id": "2489670",
@@ -7476,9 +6826,7 @@
       "rating_score": 4,
       "rating_reason": "Top year, peaking now",
       "vintage": 2009,
-      "vintage_factor": 1.16,
-      "expected_per_bottle": 5336,
-      "expected_basis": "Producer avg hammer/bt x 1.16 burgundy vintage index (2009)"
+      "vintage_factor": 1.18
     },
     {
       "lot_id": "2490102",
@@ -7494,7 +6842,7 @@
       "rating_score": 4,
       "rating_reason": "Great vintage, peaking now",
       "vintage": 2010,
-      "vintage_factor": 1.15
+      "vintage_factor": 1.16
     },
     {
       "lot_id": "2498727",
@@ -7508,9 +6856,7 @@
       "rating_score": 4,
       "rating_reason": "Stellar 2010, drink now-2040",
       "vintage": 2010,
-      "vintage_factor": 1.15,
-      "expected_per_bottle": 2530,
-      "expected_basis": "Producer avg hammer/bt x 1.15 burgundy vintage index (2010)"
+      "vintage_factor": 1.16
     },
     {
       "lot_id": "2487277",
@@ -7524,9 +6870,7 @@
       "rating_score": 4,
       "rating_reason": "Great year, entering peak",
       "vintage": 2010,
-      "vintage_factor": 1.15,
-      "expected_per_bottle": 12650,
-      "expected_basis": "Producer avg hammer/bt x 1.15 burgundy vintage index (2010)"
+      "vintage_factor": 1.16
     },
     {
       "lot_id": "2490175",
@@ -7540,9 +6884,7 @@
       "rating_score": 4,
       "rating_reason": "Top vintage, drink now through 2035",
       "vintage": 2010,
-      "vintage_factor": 1.15,
-      "expected_per_bottle": 2588,
-      "expected_basis": "Producer avg hammer/bt x 1.15 burgundy vintage index (2010)"
+      "vintage_factor": 1.16
     },
     {
       "lot_id": "2482724",
@@ -7556,9 +6898,7 @@
       "rating_score": 4,
       "rating_reason": "Opulent year, drink through 2040",
       "vintage": 2009,
-      "vintage_factor": 1.16,
-      "expected_per_bottle": 38419,
-      "expected_basis": "Producer avg hammer/bt x 1.16 burgundy vintage index (2009)"
+      "vintage_factor": 1.18
     },
     {
       "lot_id": "2490015",
@@ -7572,9 +6912,7 @@
       "rating_score": 4,
       "rating_reason": "Top vintage, drink now-2035",
       "vintage": 2010,
-      "vintage_factor": 1.15,
-      "expected_per_bottle": 1667,
-      "expected_basis": "Producer avg hammer/bt x 1.15 burgundy vintage index (2010)"
+      "vintage_factor": 1.16
     },
     {
       "lot_id": "2497189",
@@ -7590,9 +6928,8 @@
       "rating_score": 4,
       "rating_reason": "Stellar 2010, peaking now",
       "vintage": 2010,
-      "vintage_factor": 1.15,
-      "expected_per_bottle": 1380,
-      "expected_basis": "Producer avg hammer/bt x 1.15 burgundy vintage index (2010)"
+      "vintage_factor": 1.16,
+      "estimate_trend": 1
     },
     {
       "lot_id": "2494438",
@@ -7606,7 +6943,7 @@
       "rating_score": 4,
       "rating_reason": "Magnum, slow-aging, hold 5+ years",
       "vintage": 2011,
-      "vintage_factor": 0.9
+      "vintage_factor": 0.91
     },
     {
       "lot_id": "2482744",
@@ -7620,9 +6957,7 @@
       "rating_score": 3,
       "rating_reason": "Uneven year, drink now",
       "vintage": 2011,
-      "vintage_factor": 0.9,
-      "expected_per_bottle": 29808,
-      "expected_basis": "Producer avg hammer/bt x 0.90 burgundy vintage index (2011)"
+      "vintage_factor": 0.91
     },
     {
       "lot_id": "2498320",
@@ -7636,9 +6971,8 @@
       "rating_score": 3,
       "rating_reason": "Uneven vintage, drink now",
       "vintage": 2011,
-      "vintage_factor": 0.9,
-      "expected_per_bottle": 21487,
-      "expected_basis": "Producer avg hammer/bt x 0.90 burgundy vintage index (2011)"
+      "vintage_factor": 0.91,
+      "estimate_trend": -1
     },
     {
       "lot_id": "2489925",
@@ -7654,7 +6988,8 @@
       "rating_score": 4,
       "rating_reason": "Great year, drinking well now",
       "vintage": 2012,
-      "vintage_factor": 1.06
+      "vintage_factor": 1.05,
+      "estimate_trend": -1
     },
     {
       "lot_id": "2489682",
@@ -7668,9 +7003,8 @@
       "rating_score": 4,
       "rating_reason": "Top vintage, entering prime window",
       "vintage": 2012,
-      "vintage_factor": 1.06,
-      "expected_per_bottle": 3381,
-      "expected_basis": "Producer avg hammer/bt x 1.06 burgundy vintage index (2012)"
+      "vintage_factor": 1.05,
+      "estimate_trend": -1
     },
     {
       "lot_id": "2489911",
@@ -7686,7 +7020,7 @@
       "rating_score": 4,
       "rating_reason": "Top vintage, peak approaching",
       "vintage": 2012,
-      "vintage_factor": 1.06
+      "vintage_factor": 1.05
     },
     {
       "lot_id": "2482710",
@@ -7700,9 +7034,8 @@
       "rating_score": 3,
       "rating_reason": "Uneven vintage, drink now",
       "vintage": 2011,
-      "vintage_factor": 0.9,
-      "expected_per_bottle": 21487,
-      "expected_basis": "Producer avg hammer/bt x 0.90 burgundy vintage index (2011)"
+      "vintage_factor": 0.91,
+      "estimate_trend": -1
     },
     {
       "lot_id": "2490181",
@@ -7716,9 +7049,7 @@
       "rating_score": 4,
       "rating_reason": "Top 2012, drink now–2035",
       "vintage": 2012,
-      "vintage_factor": 1.06,
-      "expected_per_bottle": 2403,
-      "expected_basis": "Producer avg hammer/bt x 1.06 burgundy vintage index (2012)"
+      "vintage_factor": 1.05
     },
     {
       "lot_id": "2489921",
@@ -7732,7 +7063,8 @@
       "rating_score": 3,
       "rating_reason": "Excellent year, peaking now",
       "vintage": 2012,
-      "vintage_factor": 1.06
+      "vintage_factor": 1.05,
+      "estimate_trend": 1
     },
     {
       "lot_id": "2490016",
@@ -7746,7 +7078,7 @@
       "rating_score": 4,
       "rating_reason": "Strong year, peaking now",
       "vintage": 2012,
-      "vintage_factor": 1.06
+      "vintage_factor": 1.05
     },
     {
       "lot_id": "2490193",
@@ -7760,9 +7092,7 @@
       "rating_score": 4,
       "rating_reason": "Top vintage, drink 2026-2036",
       "vintage": 2012,
-      "vintage_factor": 1.06,
-      "expected_per_bottle": 2599,
-      "expected_basis": "Producer avg hammer/bt x 1.06 burgundy vintage index (2012)"
+      "vintage_factor": 1.05
     },
     {
       "lot_id": "2499685",
@@ -7777,9 +7107,7 @@
       "rating_score": 4,
       "rating_reason": "Great year, entering peak window",
       "vintage": 2012,
-      "vintage_factor": 1.06,
-      "expected_per_bottle": 2599,
-      "expected_basis": "Producer avg hammer/bt x 1.06 burgundy vintage index (2012)"
+      "vintage_factor": 1.05
     },
     {
       "lot_id": "2489668",
@@ -7793,9 +7121,7 @@
       "rating_score": 3,
       "rating_reason": "Top 2012, drinking well now",
       "vintage": 2012,
-      "vintage_factor": 1.06,
-      "expected_per_bottle": 1153,
-      "expected_basis": "Producer avg hammer/bt x 1.06 burgundy vintage index (2012)"
+      "vintage_factor": 1.05
     },
     {
       "lot_id": "2490086",
@@ -7854,9 +7180,7 @@
       "rating_score": 3,
       "rating_reason": "Lighter year, drink now",
       "vintage": 2013,
-      "vintage_factor": 0.9,
-      "expected_per_bottle": 2083,
-      "expected_basis": "Producer avg hammer/bt x 0.90 burgundy vintage index (2013)"
+      "vintage_factor": 0.9
     },
     {
       "lot_id": "2491818",
@@ -7884,9 +7208,7 @@
       "rating_score": 3,
       "rating_reason": "Mature 2013, drink now-2030",
       "vintage": 2013,
-      "vintage_factor": 0.9,
-      "expected_per_bottle": 864,
-      "expected_basis": "Producer avg hammer/bt x 0.90 burgundy vintage index (2013)"
+      "vintage_factor": 0.9
     },
     {
       "lot_id": "2487275",
@@ -7915,8 +7237,7 @@
       "rating_reason": "Cool year, drink now-2032",
       "vintage": 2013,
       "vintage_factor": 0.9,
-      "expected_per_bottle": 1980,
-      "expected_basis": "Producer avg hammer/bt x 0.90 burgundy vintage index (2013)"
+      "estimate_trend": 1
     },
     {
       "lot_id": "2494784",
@@ -7932,9 +7253,7 @@
       "rating_score": 4,
       "rating_reason": "Drinking well now, peak ahead",
       "vintage": 2013,
-      "vintage_factor": 0.9,
-      "expected_per_bottle": 1294,
-      "expected_basis": "Producer avg hammer/bt x 0.90 burgundy vintage index (2013)"
+      "vintage_factor": 0.9
     },
     {
       "lot_id": "2499744",
@@ -7948,7 +7267,8 @@
       "rating_score": 4,
       "rating_reason": "Great vintage, hold 5+ years",
       "vintage": 2014,
-      "vintage_factor": 0.98
+      "vintage_factor": 0.98,
+      "estimate_trend": 1
     },
     {
       "lot_id": "2487278",
@@ -7962,9 +7282,7 @@
       "rating_score": 3,
       "rating_reason": "Fresh, mid-weight, drink now-2035",
       "vintage": 2014,
-      "vintage_factor": 0.98,
-      "expected_per_bottle": 10780,
-      "expected_basis": "Producer avg hammer/bt x 0.98 burgundy vintage index (2014)"
+      "vintage_factor": 0.98
     },
     {
       "lot_id": "2496482",
@@ -7980,9 +7298,7 @@
       "rating_score": 4,
       "rating_reason": "Great year, drink 2026-2036",
       "vintage": 2014,
-      "vintage_factor": 0.98,
-      "expected_per_bottle": 3139,
-      "expected_basis": "Producer avg hammer/bt x 0.98 burgundy vintage index (2014)"
+      "vintage_factor": 0.98
     },
     {
       "lot_id": "2491054",
@@ -7997,8 +7313,7 @@
       "rating_reason": "Classic year, peak 2028-2040",
       "vintage": 2014,
       "vintage_factor": 0.98,
-      "expected_per_bottle": 2156,
-      "expected_basis": "Producer avg hammer/bt x 0.98 burgundy vintage index (2014)"
+      "estimate_trend": 1
     },
     {
       "lot_id": "2498221",
@@ -8012,9 +7327,7 @@
       "rating_score": 3,
       "rating_reason": "Classic vintage, drink through 2032",
       "vintage": 2014,
-      "vintage_factor": 0.98,
-      "expected_per_bottle": 2268,
-      "expected_basis": "Producer avg hammer/bt x 0.98 burgundy vintage index (2014)"
+      "vintage_factor": 0.98
     },
     {
       "lot_id": "2487290",
@@ -8028,9 +7341,7 @@
       "rating_score": 3,
       "rating_reason": "Strong vintage, drink now-2032",
       "vintage": 2014,
-      "vintage_factor": 0.98,
-      "expected_per_bottle": 1421,
-      "expected_basis": "Producer avg hammer/bt x 0.98 burgundy vintage index (2014)"
+      "vintage_factor": 0.98
     },
     {
       "lot_id": "2489330",
@@ -8061,8 +7372,7 @@
       "rating_reason": "Classic year, hold to 2035",
       "vintage": 2014,
       "vintage_factor": 0.98,
-      "expected_per_bottle": 18362,
-      "expected_basis": "Producer avg hammer/bt x 0.98 burgundy vintage index (2014)"
+      "estimate_trend": -1
     },
     {
       "lot_id": "2494108",
@@ -8077,8 +7387,7 @@
       "rating_reason": "Strong vintage, drink 2026-2038",
       "vintage": 2014,
       "vintage_factor": 0.98,
-      "expected_per_bottle": 2268,
-      "expected_basis": "Producer avg hammer/bt x 0.98 burgundy vintage index (2014)"
+      "estimate_trend": 1
     },
     {
       "lot_id": "2487288",
@@ -8092,9 +7401,7 @@
       "rating_score": 3,
       "rating_reason": "Classic year, drinking well now",
       "vintage": 2014,
-      "vintage_factor": 0.98,
-      "expected_per_bottle": 1274,
-      "expected_basis": "Producer avg hammer/bt x 0.98 burgundy vintage index (2014)"
+      "vintage_factor": 0.98
     },
     {
       "lot_id": "2497043",
@@ -8110,9 +7417,7 @@
       "rating_score": 3,
       "rating_reason": "Strong year, drinking well now",
       "vintage": 2014,
-      "vintage_factor": 0.98,
-      "expected_per_bottle": 552,
-      "expected_basis": "Producer avg hammer/bt x 0.98 burgundy vintage index (2014)"
+      "vintage_factor": 0.98
     },
     {
       "lot_id": "2482747",
@@ -8126,9 +7431,7 @@
       "rating_score": 4,
       "rating_reason": "Fresh, elegant, hold to 2035",
       "vintage": 2014,
-      "vintage_factor": 0.98,
-      "expected_per_bottle": 32458,
-      "expected_basis": "Producer avg hammer/bt x 0.98 burgundy vintage index (2014)"
+      "vintage_factor": 0.98
     },
     {
       "lot_id": "2489673",
@@ -8143,8 +7446,7 @@
       "rating_reason": "Mature, drink now through 2030",
       "vintage": 2014,
       "vintage_factor": 0.98,
-      "expected_per_bottle": 1721,
-      "expected_basis": "Producer avg hammer/bt x 0.98 burgundy vintage index (2014)"
+      "estimate_trend": 1
     },
     {
       "lot_id": "2498456",
@@ -8158,9 +7460,7 @@
       "rating_score": 4,
       "rating_reason": "Classic year, age-worthy, peaking later",
       "vintage": 2014,
-      "vintage_factor": 0.98,
-      "expected_per_bottle": 32458,
-      "expected_basis": "Producer avg hammer/bt x 0.98 burgundy vintage index (2014)"
+      "vintage_factor": 0.98
     },
     {
       "lot_id": "2482678",
@@ -8174,9 +7474,7 @@
       "rating_score": 4,
       "rating_reason": "Great vintage, drink 2026-2045",
       "vintage": 2014,
-      "vintage_factor": 0.98,
-      "expected_per_bottle": 20580,
-      "expected_basis": "Producer avg hammer/bt x 0.98 burgundy vintage index (2014)"
+      "vintage_factor": 0.98
     },
     {
       "lot_id": "2498068",
@@ -8218,9 +7516,7 @@
       "rating_score": 4,
       "rating_reason": "Stellar year, drink 2028-2045",
       "vintage": 2015,
-      "vintage_factor": 1.13,
-      "expected_per_bottle": 4266,
-      "expected_basis": "Producer avg hammer/bt x 1.13 burgundy vintage index (2015)"
+      "vintage_factor": 1.13
     },
     {
       "lot_id": "2491828",
@@ -8250,9 +7546,7 @@
       "rating_score": 4,
       "rating_reason": "Stellar 2015, peaking now",
       "vintage": 2015,
-      "vintage_factor": 1.13,
-      "expected_per_bottle": 2375,
-      "expected_basis": "Producer avg hammer/bt x 1.13 burgundy vintage index (2015)"
+      "vintage_factor": 1.13
     },
     {
       "lot_id": "2487286",
@@ -8268,7 +7562,8 @@
       "rating_score": 3,
       "rating_reason": "Stellar 2015, drink now-2035",
       "vintage": 2015,
-      "vintage_factor": 1.13
+      "vintage_factor": 1.13,
+      "estimate_trend": 1
     },
     {
       "lot_id": "2487287",
@@ -8284,9 +7579,7 @@
       "rating_score": 4,
       "rating_reason": "Stellar 2015, drink 2028-2045",
       "vintage": 2015,
-      "vintage_factor": 1.13,
-      "expected_per_bottle": 1849,
-      "expected_basis": "Producer avg hammer/bt x 1.13 burgundy vintage index (2015)"
+      "vintage_factor": 1.13
     },
     {
       "lot_id": "2498222",
@@ -8300,9 +7593,7 @@
       "rating_score": 4,
       "rating_reason": "Great year, hold to 2040",
       "vintage": 2015,
-      "vintage_factor": 1.13,
-      "expected_per_bottle": 2615,
-      "expected_basis": "Producer avg hammer/bt x 1.13 burgundy vintage index (2015)"
+      "vintage_factor": 1.13
     },
     {
       "lot_id": "2495942",
@@ -8318,7 +7609,8 @@
       "rating_score": 4,
       "rating_reason": "Top vintage, drink through 2035",
       "vintage": 2014,
-      "vintage_factor": 0.98
+      "vintage_factor": 0.98,
+      "estimate_trend": 1
     },
     {
       "lot_id": "2498412",
@@ -8334,9 +7626,7 @@
       "rating_score": 3,
       "rating_reason": "Top vintage, drink now–2035",
       "vintage": 2015,
-      "vintage_factor": 1.13,
-      "expected_per_bottle": 565,
-      "expected_basis": "Producer avg hammer/bt x 1.13 burgundy vintage index (2015)"
+      "vintage_factor": 1.13
     },
     {
       "lot_id": "2489567",
@@ -8365,9 +7655,7 @@
       "rating_score": 4,
       "rating_reason": "Stellar year, hold to 2035",
       "vintage": 2015,
-      "vintage_factor": 1.13,
-      "expected_per_bottle": 3305,
-      "expected_basis": "Producer avg hammer/bt x 1.13 burgundy vintage index (2015)"
+      "vintage_factor": 1.13
     },
     {
       "lot_id": "2489573",
@@ -8382,9 +7670,7 @@
       "rating_score": 4,
       "rating_reason": "Great year, drinking now",
       "vintage": 2015,
-      "vintage_factor": 1.13,
-      "expected_per_bottle": 2260,
-      "expected_basis": "Producer avg hammer/bt x 1.13 burgundy vintage index (2015)"
+      "vintage_factor": 1.13
     },
     {
       "lot_id": "2490082",
@@ -8416,7 +7702,8 @@
       "rating_score": 3,
       "rating_reason": "Strong vintage, drink now-2032",
       "vintage": 2015,
-      "vintage_factor": 1.13
+      "vintage_factor": 1.13,
+      "estimate_trend": 1
     },
     {
       "lot_id": "2486889",
@@ -8446,9 +7733,7 @@
       "rating_score": 4,
       "rating_reason": "Classic vintage, hold 5+ years",
       "vintage": 2016,
-      "vintage_factor": 1.02,
-      "expected_per_bottle": 11220,
-      "expected_basis": "Producer avg hammer/bt x 1.02 burgundy vintage index (2016)"
+      "vintage_factor": 1.0
     },
     {
       "lot_id": "2496479",
@@ -8462,9 +7747,7 @@
       "rating_score": 4,
       "rating_reason": "Classic vintage, needs more cellaring",
       "vintage": 2016,
-      "vintage_factor": 1.02,
-      "expected_per_bottle": 3850,
-      "expected_basis": "Producer avg hammer/bt x 1.02 burgundy vintage index (2016)"
+      "vintage_factor": 1.0
     },
     {
       "lot_id": "2498729",
@@ -8478,9 +7761,7 @@
       "rating_score": 4,
       "rating_reason": "Stellar year, age-worthy",
       "vintage": 2016,
-      "vintage_factor": 1.02,
-      "expected_per_bottle": 2360,
-      "expected_basis": "Producer avg hammer/bt x 1.02 burgundy vintage index (2016)"
+      "vintage_factor": 1.0
     },
     {
       "lot_id": "2487291",
@@ -8496,9 +7777,7 @@
       "rating_score": 3,
       "rating_reason": "Ripe, structured, hold through 2035",
       "vintage": 2015,
-      "vintage_factor": 1.13,
-      "expected_per_bottle": 1469,
-      "expected_basis": "Producer avg hammer/bt x 1.13 burgundy vintage index (2015)"
+      "vintage_factor": 1.13
     },
     {
       "lot_id": "2486855",
@@ -8512,9 +7791,7 @@
       "rating_score": 4,
       "rating_reason": "Stellar year, hold 5+ years",
       "vintage": 2016,
-      "vintage_factor": 1.02,
-      "expected_per_bottle": 2348,
-      "expected_basis": "Producer avg hammer/bt x 1.02 burgundy vintage index (2016)"
+      "vintage_factor": 1.0
     },
     {
       "lot_id": "2488765",
@@ -8530,7 +7807,7 @@
       "rating_score": 4,
       "rating_reason": "Great year, hold to 2035",
       "vintage": 2016,
-      "vintage_factor": 1.02
+      "vintage_factor": 1.0
     },
     {
       "lot_id": "2499532",
@@ -8546,7 +7823,7 @@
       "rating_score": 4,
       "rating_reason": "Both young; hold until 2030s",
       "vintage": 2016,
-      "vintage_factor": 1.02
+      "vintage_factor": 1.0
     },
     {
       "lot_id": "2497544",
@@ -8560,9 +7837,7 @@
       "rating_score": 3,
       "rating_reason": "Excellent vintage, drink through 2035",
       "vintage": 2016,
-      "vintage_factor": 1.02,
-      "expected_per_bottle": 1989,
-      "expected_basis": "Producer avg hammer/bt x 1.02 burgundy vintage index (2016)"
+      "vintage_factor": 1.0
     },
     {
       "lot_id": "2487269",
@@ -8578,7 +7853,8 @@
       "rating_score": 3,
       "rating_reason": "Drink now through 2032",
       "vintage": 2016,
-      "vintage_factor": 1.02
+      "vintage_factor": 1.0,
+      "estimate_trend": 1
     },
     {
       "lot_id": "2497004",
@@ -8592,9 +7868,7 @@
       "rating_score": 4,
       "rating_reason": "Classic vintage, drink 2030 onward",
       "vintage": 2016,
-      "vintage_factor": 1.02,
-      "expected_per_bottle": 2984,
-      "expected_basis": "Producer avg hammer/bt x 1.02 burgundy vintage index (2016)"
+      "vintage_factor": 1.0
     },
     {
       "lot_id": "2489689",
@@ -8608,7 +7882,7 @@
       "rating_score": 4,
       "rating_reason": "Top vintage, peaking now",
       "vintage": 2016,
-      "vintage_factor": 1.02
+      "vintage_factor": 1.0
     },
     {
       "lot_id": "2487283",
@@ -8622,9 +7896,7 @@
       "rating_score": 3,
       "rating_reason": "Stellar year, peaking from 2028",
       "vintage": 2016,
-      "vintage_factor": 1.02,
-      "expected_per_bottle": 1791,
-      "expected_basis": "Producer avg hammer/bt x 1.02 burgundy vintage index (2016)"
+      "vintage_factor": 1.0
     },
     {
       "lot_id": "2497083",
@@ -8640,7 +7912,7 @@
       "rating_score": 3,
       "rating_reason": "Strong vintage, drink now–2034",
       "vintage": 2016,
-      "vintage_factor": 1.02
+      "vintage_factor": 1.0
     },
     {
       "lot_id": "2486457",
@@ -8654,9 +7926,7 @@
       "rating_score": 4,
       "rating_reason": "Stellar year, hold 5+ years",
       "vintage": 2016,
-      "vintage_factor": 1.02,
-      "expected_per_bottle": 5644,
-      "expected_basis": "Producer avg hammer/bt x 1.02 burgundy vintage index (2016)"
+      "vintage_factor": 1.0
     },
     {
       "lot_id": "2498064",
@@ -8670,9 +7940,8 @@
       "rating_score": 3,
       "rating_reason": "Drink now through 2035",
       "vintage": 2016,
-      "vintage_factor": 1.02,
-      "expected_per_bottle": 1428,
-      "expected_basis": "Producer avg hammer/bt x 1.02 burgundy vintage index (2016)"
+      "vintage_factor": 1.0,
+      "estimate_trend": 1
     },
     {
       "lot_id": "2490503",
@@ -8688,9 +7957,8 @@
       "rating_score": 3,
       "rating_reason": "Great 2016, drink now-2032",
       "vintage": 2016,
-      "vintage_factor": 1.02,
-      "expected_per_bottle": 759,
-      "expected_basis": "Producer's own 2016 avg hammer/bt (8 lots)"
+      "vintage_factor": 1.0,
+      "estimate_trend": 1
     },
     {
       "lot_id": "2497005",
@@ -8704,9 +7972,8 @@
       "rating_score": 4,
       "rating_reason": "Top vintage, hold 5+ years",
       "vintage": 2016,
-      "vintage_factor": 1.02,
-      "expected_per_bottle": 3468,
-      "expected_basis": "Producer avg hammer/bt x 1.02 burgundy vintage index (2016)"
+      "vintage_factor": 1.0,
+      "estimate_trend": -1
     },
     {
       "lot_id": "2490161",
@@ -8720,7 +7987,7 @@
       "rating_score": 3,
       "rating_reason": "Great vintage, drink 2026-2036",
       "vintage": 2016,
-      "vintage_factor": 1.02
+      "vintage_factor": 1.0
     },
     {
       "lot_id": "2486851",
@@ -8734,9 +8001,7 @@
       "rating_score": 4,
       "rating_reason": "Good vintage, hold 5+ years",
       "vintage": 2017,
-      "vintage_factor": 0.97,
-      "expected_per_bottle": 2199,
-      "expected_basis": "Producer avg hammer/bt x 0.97 burgundy vintage index (2017)"
+      "vintage_factor": 0.97
     },
     {
       "lot_id": "2489685",
@@ -8764,9 +8029,7 @@
       "rating_score": 4,
       "rating_reason": "Hold 5+ more years",
       "vintage": 2017,
-      "vintage_factor": 0.97,
-      "expected_per_bottle": 2157,
-      "expected_basis": "Producer avg hammer/bt x 0.97 burgundy vintage index (2017)"
+      "vintage_factor": 0.97
     },
     {
       "lot_id": "2489880",
@@ -8780,7 +8043,7 @@
       "rating_score": 4,
       "rating_reason": "Stellar 2016, drink 2026-2040",
       "vintage": 2016,
-      "vintage_factor": 1.02
+      "vintage_factor": 1.0
     },
     {
       "lot_id": "2487272",
@@ -8794,9 +8057,7 @@
       "rating_score": 4,
       "rating_reason": "Good vintage, drink 2027-2040",
       "vintage": 2017,
-      "vintage_factor": 0.97,
-      "expected_per_bottle": 3492,
-      "expected_basis": "Producer avg hammer/bt x 0.97 burgundy vintage index (2017)"
+      "vintage_factor": 0.97
     },
     {
       "lot_id": "2486893",
@@ -8839,7 +8100,8 @@
       "rating_score": 3,
       "rating_reason": "Classic vintage, drink through 2035",
       "vintage": 2017,
-      "vintage_factor": 0.97
+      "vintage_factor": 0.97,
+      "estimate_trend": 1
     },
     {
       "lot_id": "2486891",
@@ -8869,9 +8131,7 @@
       "rating_score": 3,
       "rating_reason": "Drink now through 2032",
       "vintage": 2017,
-      "vintage_factor": 0.97,
-      "expected_per_bottle": 1585,
-      "expected_basis": "Producer avg hammer/bt x 0.97 burgundy vintage index (2017)"
+      "vintage_factor": 0.97
     },
     {
       "lot_id": "2496038",
@@ -8887,9 +8147,7 @@
       "rating_score": 3,
       "rating_reason": "Drinking well now, through 2035",
       "vintage": 2017,
-      "vintage_factor": 0.97,
-      "expected_per_bottle": 1050,
-      "expected_basis": "Producer avg hammer/bt x 0.97 burgundy vintage index (2017)"
+      "vintage_factor": 0.97
     },
     {
       "lot_id": "2496427",
@@ -8906,8 +8164,7 @@
       "rating_reason": "Great year, hold 10+ years",
       "vintage": 2017,
       "vintage_factor": 0.97,
-      "expected_per_bottle": 6984,
-      "expected_basis": "Producer avg hammer/bt x 0.97 burgundy vintage index (2017)"
+      "estimate_trend": -1
     },
     {
       "lot_id": "2487271",
@@ -8921,9 +8178,7 @@
       "rating_score": 4,
       "rating_reason": "Hold 5+ more years",
       "vintage": 2017,
-      "vintage_factor": 0.97,
-      "expected_per_bottle": 5335,
-      "expected_basis": "Producer avg hammer/bt x 0.97 burgundy vintage index (2017)"
+      "vintage_factor": 0.97
     },
     {
       "lot_id": "2496514",
@@ -8954,8 +8209,7 @@
       "rating_reason": "Excellent vintage, drink through 2032",
       "vintage": 2018,
       "vintage_factor": 0.99,
-      "expected_per_bottle": 699,
-      "expected_basis": "Producer avg hammer/bt x 0.99 burgundy vintage index (2018)"
+      "estimate_trend": 1
     },
     {
       "lot_id": "2489922",
@@ -8969,7 +8223,8 @@
       "rating_score": 4,
       "rating_reason": "Ripe vintage, hold to 2035",
       "vintage": 2018,
-      "vintage_factor": 0.99
+      "vintage_factor": 0.99,
+      "estimate_trend": -1
     },
     {
       "lot_id": "2489909",
@@ -9011,9 +8266,7 @@
       "rating_score": 4,
       "rating_reason": "Stellar year, drink 2028-2040",
       "vintage": 2018,
-      "vintage_factor": 0.99,
-      "expected_per_bottle": 1584,
-      "expected_basis": "Producer avg hammer/bt x 0.99 burgundy vintage index (2018)"
+      "vintage_factor": 0.99
     },
     {
       "lot_id": "2499527",
@@ -9027,9 +8280,7 @@
       "rating_score": 3,
       "rating_reason": "Strong vintage, drink now-2032",
       "vintage": 2018,
-      "vintage_factor": 0.99,
-      "expected_per_bottle": 1901,
-      "expected_basis": "Producer avg hammer/bt x 0.99 burgundy vintage index (2018)"
+      "vintage_factor": 0.99
     },
     {
       "lot_id": "2487270",
@@ -9060,8 +8311,7 @@
       "rating_reason": "Strong vintage, drink through 2035",
       "vintage": 2018,
       "vintage_factor": 0.99,
-      "expected_per_bottle": 885,
-      "expected_basis": "Producer's own 2018 avg hammer/bt (3 lots)"
+      "estimate_trend": 1
     },
     {
       "lot_id": "2496037",
@@ -9077,9 +8327,7 @@
       "rating_score": 3,
       "rating_reason": "Ripe year, hold to 2038",
       "vintage": 2018,
-      "vintage_factor": 0.99,
-      "expected_per_bottle": 1071,
-      "expected_basis": "Producer avg hammer/bt x 0.99 burgundy vintage index (2018)"
+      "vintage_factor": 0.99
     },
     {
       "lot_id": "2490472",
@@ -9096,8 +8344,7 @@
       "rating_reason": "Ripe year, drink through 2034",
       "vintage": 2018,
       "vintage_factor": 0.99,
-      "expected_per_bottle": 1025,
-      "expected_basis": "Producer's own 2018 avg hammer/bt (10 lots)"
+      "estimate_trend": 1
     },
     {
       "lot_id": "2497085",
@@ -9127,9 +8374,7 @@
       "rating_score": 4,
       "rating_reason": "Superb year, hold 8+ years",
       "vintage": 2018,
-      "vintage_factor": 0.99,
-      "expected_per_bottle": 32789,
-      "expected_basis": "Producer avg hammer/bt x 0.99 burgundy vintage index (2018)"
+      "vintage_factor": 0.99
     },
     {
       "lot_id": "2493039",
@@ -9146,8 +8391,7 @@
       "rating_reason": "Ripe vintage, needs 10+ years",
       "vintage": 2018,
       "vintage_factor": 0.99,
-      "expected_per_bottle": 7128,
-      "expected_basis": "Producer avg hammer/bt x 0.99 burgundy vintage index (2018)"
+      "estimate_trend": -1
     },
     {
       "lot_id": "2490449",
@@ -9163,9 +8407,7 @@
       "rating_score": 3,
       "rating_reason": "Great year, hold until 2030+",
       "vintage": 2018,
-      "vintage_factor": 0.99,
-      "expected_per_bottle": 747,
-      "expected_basis": "Producer's own 2018 avg hammer/bt (4 lots)"
+      "vintage_factor": 0.99
     },
     {
       "lot_id": "2489715",
@@ -9179,9 +8421,7 @@
       "rating_score": 4,
       "rating_reason": "Great vintage, hold until 2030+",
       "vintage": 2018,
-      "vintage_factor": 0.99,
-      "expected_per_bottle": 2326,
-      "expected_basis": "Producer avg hammer/bt x 0.99 burgundy vintage index (2018)"
+      "vintage_factor": 0.99
     },
     {
       "lot_id": "2493260",
@@ -9195,9 +8435,7 @@
       "rating_score": 4,
       "rating_reason": "Outstanding year, hold 5+ years",
       "vintage": 2018,
-      "vintage_factor": 0.99,
-      "expected_per_bottle": 120717,
-      "expected_basis": "Producer avg hammer/bt x 0.99 burgundy vintage index (2018)"
+      "vintage_factor": 0.99
     },
     {
       "lot_id": "2491053",
@@ -9211,9 +8449,7 @@
       "rating_score": 3,
       "rating_reason": "Great vintage, hold until 2030+",
       "vintage": 2018,
-      "vintage_factor": 0.99,
-      "expected_per_bottle": 1336,
-      "expected_basis": "Producer avg hammer/bt x 0.99 burgundy vintage index (2018)"
+      "vintage_factor": 0.99
     },
     {
       "lot_id": "2499541",
@@ -9261,9 +8497,7 @@
       "rating_score": 4,
       "rating_reason": "Great vintage, hold 5+ years",
       "vintage": 2018,
-      "vintage_factor": 0.99,
-      "expected_per_bottle": 3436,
-      "expected_basis": "Producer avg hammer/bt x 0.99 burgundy vintage index (2018)"
+      "vintage_factor": 0.99
     },
     {
       "lot_id": "2496498",
@@ -9277,9 +8511,7 @@
       "rating_score": 4,
       "rating_reason": "Ripe vintage, drink 2028-2045",
       "vintage": 2018,
-      "vintage_factor": 0.99,
-      "expected_per_bottle": 5478,
-      "expected_basis": "Producer avg hammer/bt x 0.99 burgundy vintage index (2018)"
+      "vintage_factor": 0.99
     },
     {
       "lot_id": "2491052",
@@ -9293,9 +8525,7 @@
       "rating_score": 4,
       "rating_reason": "Hold 5+ more years",
       "vintage": 2018,
-      "vintage_factor": 0.99,
-      "expected_per_bottle": 4554,
-      "expected_basis": "Producer avg hammer/bt x 0.99 burgundy vintage index (2018)"
+      "vintage_factor": 0.99
     },
     {
       "lot_id": "2491754",
@@ -9309,9 +8539,7 @@
       "rating_score": 3,
       "rating_reason": "Drink 2028-2040, still youthful",
       "vintage": 2018,
-      "vintage_factor": 0.99,
-      "expected_per_bottle": 2376,
-      "expected_basis": "Producer avg hammer/bt x 0.99 burgundy vintage index (2018)"
+      "vintage_factor": 0.99
     },
     {
       "lot_id": "2496515",
@@ -9341,9 +8569,7 @@
       "rating_score": 3,
       "rating_reason": "Great vintage, drink 2026-2034",
       "vintage": 2018,
-      "vintage_factor": 0.99,
-      "expected_per_bottle": 726,
-      "expected_basis": "Producer avg hammer/bt x 0.99 burgundy vintage index (2018)"
+      "vintage_factor": 0.99
     },
     {
       "lot_id": "2496461",
@@ -9405,7 +8631,8 @@
       "rating_score": 4,
       "rating_reason": "Structured year, needs more cellaring",
       "vintage": 2019,
-      "vintage_factor": 1.04
+      "vintage_factor": 1.04,
+      "estimate_trend": -1
     },
     {
       "lot_id": "2491426",
@@ -9419,9 +8646,7 @@
       "rating_score": 4,
       "rating_reason": "Stellar vintage, drink 2027-2040",
       "vintage": 2019,
-      "vintage_factor": 1.04,
-      "expected_per_bottle": 2666,
-      "expected_basis": "Producer avg hammer/bt x 1.04 burgundy vintage index (2019)"
+      "vintage_factor": 1.04
     },
     {
       "lot_id": "2489852",
@@ -9436,9 +8661,7 @@
       "rating_score": 4,
       "rating_reason": "Top vintage, hold to 2035",
       "vintage": 2019,
-      "vintage_factor": 1.04,
-      "expected_per_bottle": 3120,
-      "expected_basis": "Producer avg hammer/bt x 1.04 burgundy vintage index (2019)"
+      "vintage_factor": 1.04
     },
     {
       "lot_id": "2489929",
@@ -9484,9 +8707,7 @@
       "rating_score": 3,
       "rating_reason": "Excellent vintage, drink through 2035",
       "vintage": 2019,
-      "vintage_factor": 1.04,
-      "expected_per_bottle": 1114,
-      "expected_basis": "Producer avg hammer/bt x 1.04 burgundy vintage index (2019)"
+      "vintage_factor": 1.04
     },
     {
       "lot_id": "2490485",
@@ -9503,8 +8724,7 @@
       "rating_reason": "Classic vintage, hold to 2036",
       "vintage": 2019,
       "vintage_factor": 1.04,
-      "expected_per_bottle": 890,
-      "expected_basis": "Producer's own 2019 avg hammer/bt (4 lots)"
+      "estimate_trend": 1
     },
     {
       "lot_id": "2496212",
@@ -9520,7 +8740,8 @@
       "rating_score": 3,
       "rating_reason": "Strong vintage, drink through 2030",
       "vintage": 2019,
-      "vintage_factor": 1.04
+      "vintage_factor": 1.04,
+      "estimate_trend": 1
     },
     {
       "lot_id": "2489858",
@@ -9536,9 +8757,7 @@
       "rating_score": 4,
       "rating_reason": "Great vintage, hold until 2030+",
       "vintage": 2019,
-      "vintage_factor": 1.04,
-      "expected_per_bottle": 2704,
-      "expected_basis": "Producer avg hammer/bt x 1.04 burgundy vintage index (2019)"
+      "vintage_factor": 1.04
     },
     {
       "lot_id": "2489565",
@@ -9569,8 +8788,7 @@
       "rating_reason": "Hold 8+ more years",
       "vintage": 2019,
       "vintage_factor": 1.04,
-      "expected_per_bottle": 6816,
-      "expected_basis": "Producer's own 2019 avg hammer/bt (3 lots)"
+      "estimate_trend": -1
     },
     {
       "lot_id": "2497405",
@@ -9585,8 +8803,7 @@
       "rating_reason": "Ripe vintage, hold 5+ years",
       "vintage": 2019,
       "vintage_factor": 1.04,
-      "expected_per_bottle": 19486,
-      "expected_basis": "Producer avg hammer/bt x 1.04 burgundy vintage index (2019)"
+      "estimate_trend": -1
     },
     {
       "lot_id": "2490569",
@@ -9602,9 +8819,7 @@
       "rating_score": 3,
       "rating_reason": "Strong vintage, drink 2026-2036",
       "vintage": 2019,
-      "vintage_factor": 1.04,
-      "expected_per_bottle": 762,
-      "expected_basis": "Producer avg hammer/bt x 1.04 burgundy vintage index (2019)"
+      "vintage_factor": 1.04
     },
     {
       "lot_id": "2500987",
@@ -9620,9 +8835,7 @@
       "rating_score": 3,
       "rating_reason": "Ripe vintage, drink 2027-2038",
       "vintage": 2019,
-      "vintage_factor": 1.04,
-      "expected_per_bottle": 762,
-      "expected_basis": "Producer avg hammer/bt x 1.04 burgundy vintage index (2019)"
+      "vintage_factor": 1.04
     },
     {
       "lot_id": "2490604",
@@ -9638,8 +8851,7 @@
       "rating_reason": "Strong vintage, drink through 2032",
       "vintage": 2019,
       "vintage_factor": 1.04,
-      "expected_per_bottle": 692,
-      "expected_basis": "Producer avg hammer/bt x 1.04 burgundy vintage index (2019)"
+      "estimate_trend": 1
     },
     {
       "lot_id": "2490085",
@@ -9653,9 +8865,7 @@
       "rating_score": 4,
       "rating_reason": "Stellar vintage, hold 5+ years",
       "vintage": 2019,
-      "vintage_factor": 1.04,
-      "expected_per_bottle": 8320,
-      "expected_basis": "Producer avg hammer/bt x 1.04 burgundy vintage index (2019)"
+      "vintage_factor": 1.04
     },
     {
       "lot_id": "2489572",
@@ -9671,9 +8881,7 @@
       "rating_score": 4,
       "rating_reason": "Excellent vintage, hold 5+ years",
       "vintage": 2019,
-      "vintage_factor": 1.04,
-      "expected_per_bottle": 2080,
-      "expected_basis": "Producer avg hammer/bt x 1.04 burgundy vintage index (2019)"
+      "vintage_factor": 1.04
     },
     {
       "lot_id": "2496507",
@@ -9703,9 +8911,7 @@
       "rating_score": 3,
       "rating_reason": "Top vintage, drink 2027-2040",
       "vintage": 2019,
-      "vintage_factor": 1.04,
-      "expected_per_bottle": 1884,
-      "expected_basis": "Producer avg hammer/bt x 1.04 burgundy vintage index (2019)"
+      "vintage_factor": 1.04
     },
     {
       "lot_id": "2496214",
@@ -9719,9 +8925,7 @@
       "rating_score": 3,
       "rating_reason": "Strong vintage, drink 2027-2038",
       "vintage": 2019,
-      "vintage_factor": 1.04,
-      "expected_per_bottle": 1664,
-      "expected_basis": "Producer avg hammer/bt x 1.04 burgundy vintage index (2019)"
+      "vintage_factor": 1.04
     },
     {
       "lot_id": "2488731",
@@ -9768,9 +8972,8 @@
       "rating_score": 2,
       "rating_reason": "Drink 2027-2034, still youthful",
       "vintage": 2020,
-      "vintage_factor": 0.97,
-      "expected_per_bottle": 1067,
-      "expected_basis": "Producer avg hammer/bt x 0.97 burgundy vintage index (2020)"
+      "vintage_factor": 0.96,
+      "estimate_trend": 1
     },
     {
       "lot_id": "2490217",
@@ -9784,7 +8987,7 @@
       "rating_score": 4,
       "rating_reason": "Hold 5+ more years",
       "vintage": 2020,
-      "vintage_factor": 0.97
+      "vintage_factor": 0.96
     },
     {
       "lot_id": "2496496",
@@ -9798,9 +9001,7 @@
       "rating_score": 4,
       "rating_reason": "Hold 5+ more years",
       "vintage": 2020,
-      "vintage_factor": 0.97,
-      "expected_per_bottle": 4074,
-      "expected_basis": "Producer avg hammer/bt x 0.97 burgundy vintage index (2020)"
+      "vintage_factor": 0.96
     },
     {
       "lot_id": "2496494",
@@ -9814,9 +9015,7 @@
       "rating_score": 4,
       "rating_reason": "Excellent vintage, hold 8+ years",
       "vintage": 2020,
-      "vintage_factor": 0.97,
-      "expected_per_bottle": 5000,
-      "expected_basis": "Producer avg hammer/bt x 0.97 burgundy vintage index (2020)"
+      "vintage_factor": 0.96
     },
     {
       "lot_id": "2498709",
@@ -9830,9 +9029,8 @@
       "rating_score": 4,
       "rating_reason": "Hold 5+ more years",
       "vintage": 2020,
-      "vintage_factor": 0.97,
-      "expected_per_bottle": 4292,
-      "expected_basis": "Producer avg hammer/bt x 0.97 burgundy vintage index (2020)"
+      "vintage_factor": 0.96,
+      "estimate_trend": -1
     },
     {
       "lot_id": "2496500",
@@ -9846,9 +9044,8 @@
       "rating_score": 4,
       "rating_reason": "Hold 8+ more years",
       "vintage": 2020,
-      "vintage_factor": 0.97,
-      "expected_per_bottle": 10806,
-      "expected_basis": "Producer avg hammer/bt x 0.97 burgundy vintage index (2020)"
+      "vintage_factor": 0.96,
+      "estimate_trend": 1
     },
     {
       "lot_id": "2497187",
@@ -9864,9 +9061,7 @@
       "rating_score": 3,
       "rating_reason": "Drink 2028-2040, structured, young",
       "vintage": 2020,
-      "vintage_factor": 0.97,
-      "expected_per_bottle": 1116,
-      "expected_basis": "Producer avg hammer/bt x 0.97 burgundy vintage index (2020)"
+      "vintage_factor": 0.96
     },
     {
       "lot_id": "2498509",
@@ -9880,9 +9075,7 @@
       "rating_score": 4,
       "rating_reason": "Powerful, needs long cellaring",
       "vintage": 2020,
-      "vintage_factor": 0.97,
-      "expected_per_bottle": 32126,
-      "expected_basis": "Producer avg hammer/bt x 0.97 burgundy vintage index (2020)"
+      "vintage_factor": 0.96
     },
     {
       "lot_id": "2490201",
@@ -9896,7 +9089,7 @@
       "rating_score": 3,
       "rating_reason": "Excellent 2020 vintage, drink 2028-2040",
       "vintage": 2020,
-      "vintage_factor": 0.97
+      "vintage_factor": 0.96
     },
     {
       "lot_id": "2490204",
@@ -9910,9 +9103,8 @@
       "rating_score": 3,
       "rating_reason": "Hold 5+ more years",
       "vintage": 2020,
-      "vintage_factor": 0.97,
-      "expected_per_bottle": 1358,
-      "expected_basis": "Producer avg hammer/bt x 0.97 burgundy vintage index (2020)"
+      "vintage_factor": 0.96,
+      "estimate_trend": 1
     },
     {
       "lot_id": "2497188",
@@ -9928,9 +9120,7 @@
       "rating_score": 4,
       "rating_reason": "Powerful year, needs more cellaring",
       "vintage": 2020,
-      "vintage_factor": 0.97,
-      "expected_per_bottle": 1940,
-      "expected_basis": "Producer avg hammer/bt x 0.97 burgundy vintage index (2020)"
+      "vintage_factor": 0.96
     },
     {
       "lot_id": "2490465",
@@ -9945,9 +9135,8 @@
       "rating_score": 3,
       "rating_reason": "Young; hold until 2030",
       "vintage": 2020,
-      "vintage_factor": 0.97,
-      "expected_per_bottle": 1382,
-      "expected_basis": "Producer avg hammer/bt x 0.97 burgundy vintage index (2020)"
+      "vintage_factor": 0.96,
+      "estimate_trend": 1
     },
     {
       "lot_id": "2496466",
@@ -9961,9 +9150,7 @@
       "rating_score": 3,
       "rating_reason": "Classic vintage, hold 3+ years",
       "vintage": 2021,
-      "vintage_factor": 0.9,
-      "expected_per_bottle": 1440,
-      "expected_basis": "Producer avg hammer/bt x 0.90 burgundy vintage index (2021)"
+      "vintage_factor": 0.92
     },
     {
       "lot_id": "2490210",
@@ -9979,9 +9166,8 @@
       "rating_score": 3,
       "rating_reason": "Drink 2028-2038, still youthful",
       "vintage": 2020,
-      "vintage_factor": 0.97,
-      "expected_per_bottle": 824,
-      "expected_basis": "Producer avg hammer/bt x 0.97 burgundy vintage index (2020)"
+      "vintage_factor": 0.96,
+      "estimate_trend": 1
     },
     {
       "lot_id": "2485250",
@@ -9995,9 +9181,7 @@
       "rating_score": 4,
       "rating_reason": "Young, hold 10+ more years",
       "vintage": 2021,
-      "vintage_factor": 0.9,
-      "expected_per_bottle": 16574,
-      "expected_basis": "Producer avg hammer/bt x 0.90 burgundy vintage index (2021)"
+      "vintage_factor": 0.92
     },
     {
       "lot_id": "2498502",
@@ -10011,9 +9195,8 @@
       "rating_score": 4,
       "rating_reason": "Structured, needs more cellaring",
       "vintage": 2021,
-      "vintage_factor": 0.9,
-      "expected_per_bottle": 16863,
-      "expected_basis": "Producer avg hammer/bt x 0.90 burgundy vintage index (2021)"
+      "vintage_factor": 0.92,
+      "estimate_trend": -1
     },
     {
       "lot_id": "2491831",
@@ -10027,7 +9210,8 @@
       "rating_score": 3,
       "rating_reason": "Top 2022 vintage, hold until 2030",
       "vintage": 2022,
-      "vintage_factor": 1.03
+      "vintage_factor": 1.01,
+      "estimate_trend": 1
     },
     {
       "lot_id": "2490212",
@@ -10041,7 +9225,7 @@
       "rating_score": 4,
       "rating_reason": "Stellar year, hold 5+ years",
       "vintage": 2022,
-      "vintage_factor": 1.03
+      "vintage_factor": 1.01
     },
     {
       "lot_id": "2491806",
@@ -10055,9 +9239,7 @@
       "rating_score": 3,
       "rating_reason": "Stellar year, hold to 2035+",
       "vintage": 2022,
-      "vintage_factor": 1.03,
-      "expected_per_bottle": 3090,
-      "expected_basis": "Producer avg hammer/bt x 1.03 burgundy vintage index (2022)"
+      "vintage_factor": 1.01
     },
     {
       "lot_id": "2498503",
@@ -10071,9 +9253,8 @@
       "rating_score": 4,
       "rating_reason": "Great year, hold 8+ years",
       "vintage": 2022,
-      "vintage_factor": 1.03,
-      "expected_per_bottle": 19299,
-      "expected_basis": "Producer avg hammer/bt x 1.03 burgundy vintage index (2022)"
+      "vintage_factor": 1.01,
+      "estimate_trend": -1
     },
     {
       "lot_id": "2491804",
@@ -10088,7 +9269,7 @@
       "rating_score": 4,
       "rating_reason": "Excellent 2022, hold until 2030+",
       "vintage": 2022,
-      "vintage_factor": 1.03
+      "vintage_factor": 1.01
     },
     {
       "lot_id": "2489891",
@@ -10104,7 +9285,7 @@
       "rating_score": 4,
       "rating_reason": "Stellar 2022, hold until 2030+",
       "vintage": 2022,
-      "vintage_factor": 1.03
+      "vintage_factor": 1.01
     },
     {
       "lot_id": "2489674",
@@ -10118,7 +9299,7 @@
       "rating_score": 3,
       "rating_reason": "Strong 2022, hold until 2030",
       "vintage": 2022,
-      "vintage_factor": 1.03
+      "vintage_factor": 1.01
     },
     {
       "lot_id": "2498512",
@@ -10132,9 +9313,8 @@
       "rating_score": 4,
       "rating_reason": "Superb year, hold 10+ years",
       "vintage": 2022,
-      "vintage_factor": 1.03,
-      "expected_per_bottle": 24590,
-      "expected_basis": "Producer avg hammer/bt x 1.03 burgundy vintage index (2022)"
+      "vintage_factor": 1.01,
+      "estimate_trend": -1
     },
     {
       "lot_id": "2499110",
@@ -10150,9 +9330,7 @@
       "rating_score": 3,
       "rating_reason": "Young, hold 5+ more years",
       "vintage": 2021,
-      "vintage_factor": 0.9,
-      "expected_per_bottle": 930,
-      "expected_basis": "Producer avg hammer/bt x 0.90 burgundy vintage index (2021)"
+      "vintage_factor": 0.92
     },
     {
       "lot_id": "2489868",
@@ -10166,7 +9344,7 @@
       "rating_score": 3,
       "rating_reason": "Top vintage, hold 5+ years",
       "vintage": 2022,
-      "vintage_factor": 1.03
+      "vintage_factor": 1.01
     },
     {
       "lot_id": "2489901",
@@ -10180,7 +9358,7 @@
       "rating_score": 3,
       "rating_reason": "Stellar 2022, hold until 2030+",
       "vintage": 2022,
-      "vintage_factor": 1.03
+      "vintage_factor": 1.01
     },
     {
       "lot_id": "2488755",
@@ -10196,9 +9374,8 @@
       "rating_score": 3,
       "rating_reason": "Stellar 2022, drink 2028-2038",
       "vintage": 2022,
-      "vintage_factor": 1.03,
-      "expected_per_bottle": 824,
-      "expected_basis": "Producer avg hammer/bt x 1.03 burgundy vintage index (2022)"
+      "vintage_factor": 1.01,
+      "estimate_trend": 1
     },
     {
       "lot_id": "2488692",
@@ -10212,9 +9389,7 @@
       "rating_score": 4,
       "rating_reason": "Top 2022 vintage, hold 8+ years",
       "vintage": 2022,
-      "vintage_factor": 1.03,
-      "expected_per_bottle": 1815,
-      "expected_basis": "Producer avg hammer/bt x 1.03 burgundy vintage index (2022)"
+      "vintage_factor": 1.01
     },
     {
       "lot_id": "2498859",
@@ -10229,9 +9404,7 @@
       "rating_score": 4,
       "rating_reason": "Guide-favored year, hold 8+ years",
       "vintage": 2023,
-      "vintage_factor": 0.85,
-      "expected_per_bottle": 1221,
-      "expected_basis": "Producer avg hammer/bt x 0.85 burgundy vintage index (2023)"
+      "vintage_factor": 0.89
     },
     {
       "lot_id": "2498504",
@@ -10245,9 +9418,7 @@
       "rating_score": 4,
       "rating_reason": "Glorious young vintage; hold 10+ years",
       "vintage": 2023,
-      "vintage_factor": 0.85,
-      "expected_per_bottle": 17115,
-      "expected_basis": "Producer avg hammer/bt x 0.85 burgundy vintage index (2023)"
+      "vintage_factor": 0.89
     },
     {
       "lot_id": "2498921",
@@ -10278,7 +9449,7 @@
       "rating_score": 3,
       "rating_reason": "Young; hold until 2030+",
       "vintage": 2023,
-      "vintage_factor": 0.85
+      "vintage_factor": 0.89
     },
     {
       "lot_id": "2491422",
@@ -10309,9 +9480,7 @@
       "rating_score": 3,
       "rating_reason": "Fine year, hold 5+ years",
       "vintage": 2023,
-      "vintage_factor": 0.85,
-      "expected_per_bottle": 906,
-      "expected_basis": "Producer avg hammer/bt x 0.85 burgundy vintage index (2023)"
+      "vintage_factor": 0.89
     },
     {
       "lot_id": "2498969",
@@ -10387,7 +9556,8 @@
       "rating_score": 3,
       "rating_reason": "Mature, drink through 2030",
       "vintage": 2012,
-      "vintage_factor": 1.06
+      "vintage_factor": 1.05,
+      "estimate_trend": 1
     },
     {
       "lot_id": "2491791",
@@ -10403,7 +9573,7 @@
       "rating_score": 3,
       "rating_reason": "Both drinking well, through 2032",
       "vintage": 2016,
-      "vintage_factor": 1.02
+      "vintage_factor": 1.0
     },
     {
       "lot_id": "2501275",
@@ -10418,7 +9588,8 @@
       "hammer_price_per_bottle": "905 SEK",
       "rating_score": 3,
       "rating_reason": "Both mature, drink now",
-      "vintage": 1998
+      "vintage": 1998,
+      "vintage_factor": 0.88
     }
   ]
 }

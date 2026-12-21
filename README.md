@@ -46,10 +46,10 @@ Vinslipp is a native iOS app and supporting infrastructure that helps wine enthu
 ### Auctions
 - Aggregated Bukowskis auction data across 70+ Bordeaux and Burgundy catalogs
 - Producer-level statistics: total lots, sold count, sell rate, average estimate, average hammer price, hammer-to-estimate ratio, premium percentage
-- Region vintage index and per-vintage producer prices (vintages with fewer than 3 lots are hidden)
+- Region vintage index and per-vintage producer prices (vintages with fewer than 3 lots shown in grey)
 - Producer info from wine guide reference
-- Live auction lot tracking with estimates, hammer prices, and AI ratings
-- Region and rating filters
+- Live auction lots with estimates, hammer prices, a vintage strength dot and a likely above or below estimate marker
+- Region filter
 - Add auction lots directly to cellar
 
 ### Notifications
@@ -73,7 +73,7 @@ Systembolaget API                         Bukowskis
        |                                      |
   releases.json                    wines.json, auction_stats.json
        |                                      |
-  rate_wines.py (AI agent)        rate_auction_wines.py (AI agent)
+  rate_wines.py (AI agent)                    |
        |                                      |
        +----> GitHub Pages <------------------+
                    |
@@ -219,9 +219,9 @@ The website at [vinslipp.app](https://vinslipp.app) serves two purposes:
 - Handles accent normalization for producer name matching
 - Outputs `wines.json` (full historical data) and `live_wines.json` (active lots)
 
-The same script aggregates per-producer statistics (sell rates, average prices, hammer-to-estimate ratios, a vintage price index) into `auction_stats.json`, and adds an expected price per bottle to each live lot.
+The same script aggregates per-producer statistics (sell rates, average prices, hammer-to-estimate ratios, a vintage price index) into `auction_stats.json`, and marks each live lot as likely to sell above or below its estimate, from the producer's record against estimates and the price level.
 
-`rate_auction_wines.py` rates active auction lots using an AI agent. `daily_auction.py` runs the whole auction flow each night.
+`daily_auction.py` runs the whole auction flow each night.
 
 The rating and auction scripts are kept private and are not part of this repository.
 
@@ -232,7 +232,7 @@ The rating and auction scripts are kept private and are not part of this reposit
 A Chrome Manifest V3 extension that enhances Systembolaget and Bukowskis pages:
 
 - **Systembolaget**: injects Vinslipp rating badges on wine product cards
-- **Bukowskis**: shows ratings, an expected winning price and a vintage indicator on live auction lots
+- **Bukowskis**: shows a vintage strength dot and, where the data supports it, whether a lot usually sells above or below its estimate
 - Fetches `releases.json` and `live_wines.json` from `https://vinslipp.app/data/` at runtime
 
 ---
@@ -247,7 +247,7 @@ A Chrome Manifest V3 extension that enhances Systembolaget and Bukowskis pages:
 git pull --rebase --autostash
 python wine_cellar.py        # Fetch Systembolaget releases
 python rate_wines.py         # Rate new wines with AI agent
-python daily_auction.py      # Auction data and ratings
+python daily_auction.py      # Auction data
 git push                     # Triggers GitHub Pages deploy
 ```
 

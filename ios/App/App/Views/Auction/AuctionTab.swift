@@ -467,24 +467,6 @@ func recordColor(_ percent: Double?) -> Color {
     return .secondary
 }
 
-/// Whether a lot tends to sell above (+1) or below (-1) its estimate, 0 when nothing stands out.
-/// From an analysis of 5 471 sold lots (2026-12-21): the producer's own record against estimates,
-/// shrunk toward zero for producers with few sales, plus the price level (cheap lots go over, dear ones under).
-/// Lots marked -1 sold at a median 0.90x estimate; Bukowskis' estimate alone is otherwise the best guess.
-func estimateTrend(producer: AuctionProducer, estimatePerBottle: Int) -> Int {
-    guard estimatePerBottle > 0 else { return 0 }
-    let record = producer.avgRatio.map { log($0) * Double(producer.sold) / Double(producer.sold + 5) } ?? 0
-    let level: Double
-    switch estimatePerBottle {
-    case ..<1000: level = 0.052
-    case ..<2000: level = 0.040
-    case ..<4000: level = 0.003
-    default: level = -0.040
-    }
-    let score = record + level
-    return score > 0.08 ? 1 : score < -0.08 ? -1 : 0
-}
-
 // MARK: - Producer Row
 
 struct ProducerRow: View {
@@ -637,7 +619,7 @@ struct ProducerDetail: View {
                             wine: lot,
                             isExpanded: expandedLotId == lot.id,
                             vintageFactor: vintageFactor(for: lot),
-                            trend: estimateTrend(producer: producer, estimatePerBottle: lot.displayEstimate.priceNumeric)
+                            trend: lot.estimate_trend ?? 0
                         )
                             .contentShape(Rectangle())
                             .onTapGesture {
@@ -746,7 +728,7 @@ struct LiveWineRow: View {
     let isExpanded: Bool
     /// Region vintage index, only when backed by enough lots.
     var vintageFactor: Double?
-    /// +1 likely above the estimate, -1 likely below, 0 nothing stands out (see estimateTrend).
+    /// +1 likely above the estimate, -1 likely below, 0 nothing stands out (estimate_trend in the data).
     var trend: Int = 0
     @EnvironmentObject var cellarService: CellarService
     @State private var safariURL: URL?
