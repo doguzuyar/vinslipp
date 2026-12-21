@@ -7,7 +7,7 @@ enum AuctionSortField: String, CaseIterable {
         switch self {
         case .producer: return "Producer"
         case .lots: return "Lots"
-        case .ratio: return "Ratio"
+        case .ratio: return "vs Est."
         case .hammer: return "Hammer"
         }
     }
@@ -21,7 +21,6 @@ struct AuctionTab: View {
     @AppStorage("auction_sortDirection") private var sortDirection: SortDirection = .descending
     @AppStorage("auction_showLive") private var showLive = false
     @AppStorage("auction_showVintageAnalysis") private var showVintageAnalysis = false
-    @AppStorage("live_selectedRating") private var liveSelectedRating = ""
     @AppStorage("auction_selectedRegionsData") private var auctionSelectedRegionsData: Data = {
         (try? JSONEncoder().encode(Set(["Bordeaux", "Burgundy"]))) ?? Data()
     }()
@@ -66,8 +65,7 @@ struct AuctionTab: View {
 
     private var hasActiveFilters: Bool {
         // Both regions selected is the default and filters nothing.
-        (!auctionSelectedRegions.isEmpty && auctionSelectedRegions != Set(regionFilters))
-            || (showLive && !liveSelectedRating.isEmpty)
+        !auctionSelectedRegions.isEmpty && auctionSelectedRegions != Set(regionFilters)
     }
 
     private var liveLotsByProducer: [String: [LiveWine]] {
@@ -99,15 +97,6 @@ struct AuctionTab: View {
         return folded.split(separator: " ").joined(separator: " ")
     }
 
-    private func matchesRatingFilter(_ wine: LiveWine) -> Bool {
-        switch liveSelectedRating {
-        case "4 Stars": return wine.rating_score == 4
-        case "3+ Stars": return wine.rating_score >= 3
-        case "3 Stars": return wine.rating_score == 3
-        default: return true
-        }
-    }
-
     private var producers: [AuctionProducer] {
         guard let data = dataService.auctionData else { return [] }
         return data.producers.map { AuctionProducer(name: $0.key, data: $0.value) }
@@ -136,9 +125,8 @@ struct AuctionTab: View {
 
         if showLive {
             list = list.filter { producer in
-                guard let lots = map[normalizedProducerKey(producer.name)], !lots.isEmpty else { return false }
-                if liveSelectedRating.isEmpty { return true }
-                return lots.contains { matchesRatingFilter($0) }
+                guard let lots = map[normalizedProducerKey(producer.name)] else { return false }
+                return !lots.isEmpty
             }
         }
 
@@ -236,7 +224,7 @@ struct AuctionTab: View {
             Spacer()
             if showLive {
                 let lots = liveLotsByProducer
-                Text("\(shown.reduce(0) { $0 + (lots[normalizedProducerKey($1.name)]?.filter(matchesRatingFilter).count ?? 0) }) recent lots")
+                Text("\(shown.reduce(0) { $0 + (lots[normalizedProducerKey($1.name)]?.count ?? 0) }) recent lots")
                     .font(.subheadline.weight(.semibold))
                     .foregroundStyle(.secondary)
             } else {
@@ -296,25 +284,6 @@ struct AuctionTab: View {
                     }
                 }
 
-                if showLive {
-                    Menu {
-                        ForEach(["3 Stars", "3+ Stars", "4 Stars"], id: \.self) { rating in
-                            Button {
-                                liveSelectedRating = liveSelectedRating == rating ? "" : rating
-                            } label: {
-                                HStack {
-                                    Text(ratingLabel(for: rating))
-                                    if liveSelectedRating == rating {
-                                        Image(systemName: "checkmark")
-                                    }
-                                }
-                            }
-                        }
-                    } label: {
-                        FilterChipLabel(label: "Rating", isActive: !liveSelectedRating.isEmpty)
-                    }
-                }
-
                 if hasActiveFilters {
                     Button(action: clearAllFilters) {
                         Image(systemName: "arrow.counterclockwise")
@@ -367,12 +336,10 @@ struct AuctionTab: View {
     private var producerList: some View {
         let map = liveLotsByProducer
         let index = vintageIndex
-        let ratingActive = showLive && !liveSelectedRating.isEmpty
         return ScrollView {
             LazyVStack(spacing: 0) {
                 ForEach(filtered) { producer in
-                    let allLots = map[normalizedProducerKey(producer.name)] ?? []
-                    let lots = ratingActive ? allLots.filter(matchesRatingFilter) : allLots
+                    let lots = map[normalizedProducerKey(producer.name)] ?? []
                     ProducerRow(
                         producer: producer,
                         liveLots: lots,
@@ -479,7 +446,6 @@ struct AuctionTab: View {
 
     private func clearAllFilters() {
         auctionSelectedRegions = []
-        liveSelectedRating = ""
         searchText = ""
     }
 }
@@ -491,6 +457,34 @@ func vintageFactorColor(_ factor: Double) -> Color {
     return .red
 }
 
+/// A producer's record against estimates: within 5% either way is just "as estimated".
+func recordColor(_ percent: Double?) -> Color {
+    guard let percent else { return .gray }
+    // Rounded like the label, so "-5%" is never grey.
+    let shown = percent.rounded()
+    if shown >= 5 { return .green }
+    if shown <= -5 { return .red }
+    return .secondary
+}
+
+/// Whether a lot tends to sell above (+1) or below (-1) its estimate, 0 when nothing stands out.
+/// From an analysis of 5 471 sold lots (2026-12-21): the producer's own record against estimates,
+/// shrunk toward zero for producers with few sales, plus the price level (cheap lots go over, dear ones under).
+/// Lots marked -1 sold at a median 0.90x estimate; Bukowskis' estimate alone is otherwise the best guess.
+func estimateTrend(producer: AuctionProducer, estimatePerBottle: Int) -> Int {
+    guard estimatePerBottle > 0 else { return 0 }
+    let record = producer.avgRatio.map { log($0) * Double(producer.sold) / Double(producer.sold + 5) } ?? 0
+    let level: Double
+    switch estimatePerBottle {
+    case ..<1000: level = 0.052
+    case ..<2000: level = 0.040
+    case ..<4000: level = 0.003
+    default: level = -0.040
+    }
+    let score = record + level
+    return score > 0.08 ? 1 : score < -0.08 ? -1 : 0
+}
+
 // MARK: - Producer Row
 
 struct ProducerRow: View {
@@ -500,17 +494,12 @@ struct ProducerRow: View {
     let isExpanded: Bool
     @State private var expandedLotId: String?
 
-    private var barColor: Color {
-        guard let ratio = producer.avgRatio else { return .gray }
-        return ratio >= 1 ? .green : .red
-    }
-
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
             HStack(spacing: 12) {
                 RoundedRectangle(cornerRadius: 2)
-                    .fill(barColor)
-                    .frame(width: 4, height: 44)
+                    .fill(recordColor(producer.premiumPercent))
+                    .frame(width: 4, height: 32)
 
                 VStack(alignment: .leading, spacing: 2) {
                     HStack {
@@ -527,37 +516,17 @@ struct ProducerRow: View {
                                 .clipShape(Capsule())
                         }
                         Spacer()
-                        if let ratio = producer.avgRatio {
-                            Text(String(format: "%.3f", ratio))
-                                .font(.caption.weight(.medium))
-                                .foregroundStyle(ratio >= 1 ? .green : .red)
-                        }
-                    }
-                    HStack {
-                        Text("\(producer.totalLots) \(producer.totalLots == 1 ? "lot" : "lots")")
-                            .font(.caption)
-                            .foregroundStyle(.secondary)
-                            .lineLimit(1)
-                        Spacer()
-                        Text("\(producer.avgHammerSek.formatted()) SEK")
-                            .font(.caption)
-                            .foregroundStyle(.secondary)
-                    }
-                    HStack(spacing: 8) {
-                        Text("\(producer.sold)/\(producer.totalLots) sold")
-                            .font(.caption2)
-                            .foregroundStyle(.tertiary)
-                            .lineLimit(1)
-                        Text(String(format: "%.0f%%", producer.sellRate))
-                            .font(.caption2)
-                            .foregroundStyle(.tertiary)
-                        Spacer()
+                        // The producer's track record against Bukowskis' estimates, the one stats number that predicts.
                         if let prem = producer.premiumPercent {
-                            Text("\(prem >= 0 ? "+" : "")\(String(format: "%.1f", prem))%")
-                                .font(.caption2.weight(.medium))
-                                .foregroundStyle(prem >= 0 ? .green : .red)
+                            Text("\(prem >= 0 ? "+" : "")\(Int(prem.rounded()))% vs est.")
+                                .font(.caption.weight(.medium))
+                                .foregroundStyle(recordColor(prem))
                         }
                     }
+                    Text("\(producer.sold) sold, avg \(producer.avgHammerSek.formatted()) SEK/bt")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                        .lineLimit(1)
                 }
             }
             .padding(.vertical, 8)
@@ -657,13 +626,6 @@ struct ProducerDetail: View {
         VStack(alignment: .leading, spacing: 8) {
             Divider()
 
-            HStack(spacing: 16) {
-                DetailChip(label: "Sold", value: "\(producer.sold)/\(producer.totalLots)")
-                DetailChip(label: "Sell Rate", value: String(format: "%.0f%%", producer.sellRate))
-                DetailChip(label: "Avg Est.", value: "\(producer.avgEstimateSek.formatted()) SEK")
-                DetailChip(label: "Avg Hammer", value: "\(producer.avgHammerSek.formatted()) SEK")
-            }
-
             if !liveLots.isEmpty {
                 // Not "for sale": the list also holds lots that already ended unsold.
                 sectionHeader("Current Auction (\(liveLots.count))")
@@ -674,9 +636,7 @@ struct ProducerDetail: View {
                             wine: lot,
                             isExpanded: expandedLotId == lot.id,
                             vintageFactor: vintageFactor(for: lot),
-                            expectedPerBottle: lot.expected_per_bottle,
-                            history: producer.vintageStats[String(lot.vintage)],
-                            historyRatio: vintageRatio(lot.vintage)
+                            trend: estimateTrend(producer: producer, estimatePerBottle: lot.displayEstimate.priceNumeric)
                         )
                             .contentShape(Rectangle())
                             .onTapGesture {
@@ -774,8 +734,7 @@ struct ProducerDetail: View {
     }
 
     private func liveLotOrder(_ a: LiveWine, _ b: LiveWine) -> Bool {
-        if a.rating_score != b.rating_score { return a.rating_score > b.rating_score }
-        return a.vintage > b.vintage
+        a.vintage > b.vintage
     }
 }
 
@@ -784,21 +743,16 @@ struct ProducerDetail: View {
 struct LiveWineRow: View {
     let wine: LiveWine
     let isExpanded: Bool
+    /// Region vintage index, only when backed by enough lots.
     var vintageFactor: Double?
-    var expectedPerBottle: Int?
-    /// Earlier sales of this producer's vintage, and their price against the producer's average.
-    var history: AuctionVintageStat?
-    var historyRatio: Double?
+    /// +1 likely above the estimate, -1 likely below, 0 nothing stands out (see estimateTrend).
+    var trend: Int = 0
     @EnvironmentObject var cellarService: CellarService
     @State private var safariURL: URL?
     @State private var showAddToCellar = false
 
     private var barColor: Color {
         wine.category == "bordeaux" ? .vinslippBordeaux : .vinslippBurgundy
-    }
-
-    private var starsText: String {
-        String(repeating: "\u{2605}", count: wine.rating_score)
     }
 
     private var cellarEntry: CellarEntry {
@@ -830,64 +784,40 @@ struct LiveWineRow: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
             HStack(spacing: 12) {
-                // Four text lines here, so the bar is taller than the three-line rows elsewhere.
                 RoundedRectangle(cornerRadius: 2)
                     .fill(barColor)
-                    .frame(width: 4, height: 60)
+                    .frame(width: 4, height: 32)
 
                 VStack(alignment: .leading, spacing: 2) {
-                    HStack {
+                    HStack(spacing: 6) {
+                        // How strong the year is for the region: green, yellow or red like the Vintage view.
+                        if let vintageFactor {
+                            Circle()
+                                .fill(vintageFactorColor(vintageFactor))
+                                .frame(width: 6, height: 6)
+                                .accessibilityLabel(vintageFactor >= 1 ? "Strong vintage" : vintageFactor >= 0.8 ? "Average vintage" : "Weak vintage")
+                        }
                         Text(wine.title)
                             .font(.subheadline.weight(.semibold))
                             .lineLimit(1)
                         Spacer()
-                        Text(starsText)
-                            .font(.caption)
-                            .foregroundStyle(.yellow)
+                        Text(wine.hammer_price)
+                            .font(.caption.weight(.medium))
                     }
-                    HStack {
-                        Text(wine.category.capitalized)
-                            .font(.caption)
-                            .foregroundStyle(.secondary)
+                    HStack(spacing: 6) {
+                        Text("Est. \(wine.estimate)\(wine.isMultiBottle ? ", \(wine.bottles) bts" : "")")
                             .lineLimit(1)
                         Spacer()
-                        Text(wine.hammer_price)
-                            .font(.caption)
-                            .foregroundStyle(.secondary)
-                    }
-                    HStack {
-                        if let age = wine.age {
-                            Text("\(age) years")
-                                .font(.caption2)
-                                .foregroundStyle(.tertiary)
+                        if trend != 0 {
+                            Label(trend > 0 ? "Likely above" : "Likely below",
+                                  systemImage: trend > 0 ? "arrow.up" : "arrow.down")
+                                .labelStyle(.titleAndIcon)
+                                .foregroundStyle(trend > 0 ? .red : .green)
+                                .accessibilityLabel(trend > 0 ? "Likely to sell above estimate" : "Likely to sell below estimate")
                         }
-                        if wine.isMultiBottle {
-                            Text("\(wine.bottles) bts")
-                                .font(.caption2)
-                                .foregroundStyle(.tertiary)
-                        }
-                        Spacer()
-                        Text("Est. \(wine.estimate)")
-                            .font(.caption2)
-                            .foregroundStyle(.tertiary)
                     }
-                    // The ratio sits with the history text: it describes the vintage, not this lot's bid.
-                    HStack(spacing: 4) {
-                        if let history, history.avg_hammer_sek > 0 {
-                            Text("Vintage sold \(history.avg_hammer_sek.formatted()) SEK/bt, \(history.lots) \(history.lots == 1 ? "lot" : "lots")")
-                            if let historyRatio {
-                                Text(String(format: "%.2fx", historyRatio))
-                                    .fontWeight(.medium)
-                                    .foregroundStyle(history.lots >= AuctionTab.minLots ? vintageFactorColor(historyRatio) : .secondary)
-                            }
-                        } else {
-                            Text("No earlier sales of this vintage")
-                        }
-                        Spacer(minLength: 0)
-                    }
-                    .lineLimit(1)
-                    .font(.caption2)
-                    .foregroundStyle(.tertiary)
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
                 }
             }
             .padding(.vertical, 8)
@@ -897,10 +827,11 @@ struct LiveWineRow: View {
                 VStack(alignment: .leading, spacing: 8) {
                     Divider()
 
-                    Text(wine.rating_reason)
-                        .font(.caption)
-                        .foregroundStyle(.secondary)
-                        .fixedSize(horizontal: false, vertical: true)
+                    if wine.isMultiBottle {
+                        Text("Per bottle: est. \(wine.displayEstimate)\(wine.hammer_price.priceNumeric > 0 ? ", bid \(wine.displayHammer)" : "")")
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+                    }
 
                     HStack(spacing: 12) {
                         if let url = URL(string: wine.url) {
@@ -916,32 +847,6 @@ struct LiveWineRow: View {
                                 .font(.caption.weight(.medium))
                         }
                         Spacer()
-                    }
-
-                    HStack(spacing: 16) {
-                        DetailChip(label: "Category", value: wine.category.capitalized)
-                        if wine.isMultiBottle {
-                            DetailChip(label: "Bottles", value: "\(wine.bottles)")
-                            DetailChip(label: "Est./bt", value: wine.displayEstimate)
-                            DetailChip(label: "Hammer/bt", value: wine.displayHammer)
-                        } else {
-                            DetailChip(label: "Estimate", value: wine.estimate)
-                            DetailChip(label: "Hammer", value: wine.hammer_price)
-                        }
-                    }
-
-                    if vintageFactor != nil || expectedPerBottle != nil {
-                        HStack(spacing: 16) {
-                            if let factor = vintageFactor {
-                                DetailChip(label: "Vintage Index", value: String(format: "%.2fx", factor))
-                            }
-                            if let expected = expectedPerBottle {
-                                DetailChip(
-                                    label: wine.isMultiBottle ? "Expected/bt" : "Expected",
-                                    value: "\(expected.formatted()) SEK"
-                                )
-                            }
-                        }
                     }
                 }
                 .padding(.horizontal, 28)
