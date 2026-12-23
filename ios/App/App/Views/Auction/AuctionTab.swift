@@ -17,6 +17,11 @@ struct AuctionTab: View {
     @ObservedObject var dataService: DataService
     @State private var searchText = ""
     @State private var expandedProducerId: String?
+    // The open producer's own state lives here, so it survives moving between the row and the detail pane.
+    @State private var expandedLotId: String?
+    @State private var pickedDetailTab: ProducerDetail.DetailTab?
+    @State private var safariURL: URL?
+    @State private var cellarDraft: CellarEntry?
     @AppStorage("auction_sortField") private var sortField: AuctionSortField = .lots
     @AppStorage("auction_sortDirection") private var sortDirection: SortDirection = .descending
     @AppStorage("auction_showLive") private var showLive = false
@@ -33,9 +38,11 @@ struct AuctionTab: View {
         (try? JSONEncoder().encode(set)) ?? Data()
     }
 
-    private func toggleExpanded(_ binding: Binding<String?>, to id: String) {
+    private func toggleProducer(_ id: String) {
         withAnimation(.easeInOut(duration: 0.2)) {
-            binding.wrappedValue = binding.wrappedValue == id ? nil : id
+            expandedProducerId = expandedProducerId == id ? nil : id
+            expandedLotId = nil
+            pickedDetailTab = nil
         }
     }
 
@@ -78,6 +85,21 @@ struct AuctionTab: View {
     }
 
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+    @Environment(\.horizontalSizeClass) private var horizontalSizeClass
+    @EnvironmentObject private var cellarService: CellarService
+
+    /// Room for a second pane: the open producer, or the second region's vintages.
+    /// Elsewhere (and on iPad) a producer opens inside its row.
+    private var hasDetailPane: Bool {
+        UIDevice.current.userInterfaceIdiom != .pad && horizontalSizeClass == .regular
+    }
+
+    private var showsVintageTable: Bool { showVintageAnalysis && !showLive }
+
+    private var vintageRegions: [String] {
+        regionFilters.filter { auctionSelectedRegions.isEmpty || auctionSelectedRegions.contains($0) }
+    }
+
     @Environment(\.hasTopBand) private var hasTopBand
     // At accessibility text sizes the tab bar grows into the header's row, so keep the header below it.
     private var pullIntoTopBand: Bool { hasTopBand && !dynamicTypeSize.isAccessibilitySize }
@@ -170,12 +192,29 @@ struct AuctionTab: View {
     }
 
     var body: some View {
-        VStack(spacing: 0) {
-            aggregateContent
+        SplitPanes(
+            fitsPrimary: false,
+            isCollapsed: !hasDetailPane || dataService.auctionData == nil
+                || (showsVintageTable && vintageRegions.count < 2)
+        ) {
+            VStack(spacing: 0) {
+                aggregateContent
+            }
+            .safeAreaInset(edge: .bottom) {
+                if dataService.auctionData != nil && !showsVintageTable {
+                    searchBar
+                }
+            }
+        } secondary: {
+            if hasDetailPane { detailPane }
         }
-        .safeAreaInset(edge: .bottom) {
-            if dataService.auctionData != nil && !(showVintageAnalysis && !showLive) {
-                searchBar
+        .sheet(item: $safariURL) { url in
+            SafariView(url: url)
+                .ignoresSafeArea()
+        }
+        .sheet(item: $cellarDraft) { draft in
+            WineEditSheet(entry: draft, isNew: true) { entry in
+                cellarService.addEntry(entry)
             }
         }
         .task {
@@ -195,8 +234,8 @@ struct AuctionTab: View {
 
             VStack(spacing: 0) {
                 filterBar
-                if showVintageAnalysis && !showLive {
-                    vintageAnalysisList
+                if showsVintageTable {
+                    vintageAnalysisList(regions: hasDetailPane ? Array(vintageRegions.prefix(1)) : vintageRegions)
                 } else if showLive && dataService.liveWinesData == nil {
                     liveWinesStatus
                 } else {
@@ -223,6 +262,39 @@ struct AuctionTab: View {
             }
             Spacer()
         }
+    }
+
+    @ViewBuilder
+    private var detailPane: some View {
+        if showsVintageTable {
+            vintageAnalysisList(regions: Array(vintageRegions.dropFirst()))
+        } else if let producer = filtered.first(where: { $0.id == expandedProducerId }) {
+            ScrollView {
+                VStack(alignment: .leading, spacing: 12) {
+                    Text(producer.name)
+                        .font(.headline)
+                        .padding(.horizontal, 28)
+                    producerDetail(producer)
+                }
+                .padding(.top, 16)
+            }
+            .id(producer.id)
+        } else {
+            ContentUnavailableView("No Producer Selected", systemImage: "wineglass")
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
+        }
+    }
+
+    private func producerDetail(_ producer: AuctionProducer) -> some View {
+        ProducerDetail(
+            producer: producer,
+            liveLots: liveLotsByProducer[normalizedProducerKey(producer.name)] ?? [],
+            vintageIndex: vintageIndex,
+            expandedLotId: $expandedLotId,
+            pickedTab: $pickedDetailTab,
+            onOpenLink: { safariURL = $0 },
+            onAddToCellar: { cellarDraft = $0 }
+        )
     }
 
     // Recent mode needs live_wines.json; without it the list would just be empty.
@@ -379,19 +451,20 @@ struct AuctionTab: View {
 
     private var producerList: some View {
         let map = liveLotsByProducer
-        let index = vintageIndex
         return ScrollView {
             LazyVStack(spacing: 0) {
                 ForEach(filtered) { producer in
                     let lots = map[normalizedProducerKey(producer.name)] ?? []
-                    ProducerRow(
-                        producer: producer,
-                        liveLots: lots,
-                        vintageIndex: index,
-                        isExpanded: expandedProducerId == producer.id
-                    )
+                    let isOpen = expandedProducerId == producer.id
+                    VStack(alignment: .leading, spacing: 0) {
+                        ProducerRow(producer: producer, recentCount: lots.count)
+                        if isOpen && !hasDetailPane {
+                            producerDetail(producer)
+                        }
+                    }
+                    .background(isOpen && hasDetailPane ? Color(.systemGray5) : Color.clear, ignoresSafeAreaEdges: [])
                     .contentShape(Rectangle())
-                    .onTapGesture { toggleExpanded($expandedProducerId, to: producer.id) }
+                    .onTapGesture { toggleProducer(producer.id) }
                     Divider().padding(.leading, 28)
                 }
             }
@@ -408,13 +481,10 @@ struct AuctionTab: View {
         }
     }
 
-    private var vintageAnalysisList: some View {
+    private func vintageAnalysisList(regions: [String]) -> some View {
         // Every vintage, thin ones included: vintageSection greys those under minLots.
         let index = dataService.auctionData?.vintage_index ?? [:]
         let lotsIndex = dataService.auctionData?.vintage_index_lots ?? [:]
-        let regions = regionFilters.filter {
-            auctionSelectedRegions.isEmpty || auctionSelectedRegions.contains($0)
-        }
         return ScrollView {
             LazyVStack(alignment: .leading, spacing: 0) {
                 ForEach(regions, id: \.self) { region in
@@ -456,7 +526,7 @@ struct AuctionTab: View {
                     }
                     .padding(.horizontal, 16)
                     .padding(.vertical, 6)
-                    .background(isSignal ? vintageFactorColor(factor).opacity(0.08) : Color.clear)
+                    .background(isSignal ? vintageFactorColor(factor).opacity(0.08) : Color.clear, ignoresSafeAreaEdges: [])
                     Divider().padding(.leading, 16)
                 }
             }
@@ -522,67 +592,53 @@ func recordColor(_ percent: Double?) -> Color {
 
 struct ProducerRow: View {
     let producer: AuctionProducer
-    let liveLots: [LiveWine]
-    let vintageIndex: [String: [String: Double]]
-    let isExpanded: Bool
-    @State private var expandedLotId: String?
+    let recentCount: Int
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 0) {
-            HStack(spacing: 12) {
-                // The region; the percentage on the right carries the green or red.
-                RoundedRectangle(cornerRadius: 2)
-                    .fill(producer.regions.first == "burgundy" ? Color.vinslippBurgundy : .vinslippBordeaux)
-                    .frame(width: 4, height: 32)
+        HStack(spacing: 12) {
+            // The region; the percentage on the right carries the green or red.
+            RoundedRectangle(cornerRadius: 2)
+                .fill(producer.regions.first == "burgundy" ? Color.vinslippBurgundy : .vinslippBordeaux)
+                .frame(width: 4, height: 32)
 
-                VStack(alignment: .leading, spacing: 2) {
-                    HStack {
-                        Text(producer.name)
-                            .font(.subheadline.weight(.semibold))
-                            .lineLimit(1)
-                        if !liveLots.isEmpty {
-                            Text("\(liveLots.count) recent")
-                                .font(.system(size: 9, weight: .semibold))
-                                .padding(.horizontal, 5)
-                                .padding(.vertical, 1)
-                                .background(Color.accentColor.opacity(0.15))
-                                .foregroundStyle(Color.accentColor)
-                                .clipShape(Capsule())
-                        }
-                        Spacer()
-                        // The producer's track record against Bukowskis' estimates, the one stats number that predicts.
-                        if let prem = producer.premiumPercent {
-                            // Sign from the rounded value, so a tiny plus never reads "+0%".
-                            Text("\(Int(prem.rounded()) > 0 ? "+" : "")\(Int(prem.rounded()))%")
-                                .font(.caption.weight(.medium))
-                                .foregroundStyle(recordColor(prem))
-                                .accessibilityLabel("\(Int(prem.rounded())) percent versus estimate")
-                        }
+            VStack(alignment: .leading, spacing: 2) {
+                HStack {
+                    Text(producer.name)
+                        .font(.subheadline.weight(.semibold))
+                        .lineLimit(1)
+                    if recentCount > 0 {
+                        Text("\(recentCount) recent")
+                            .font(.system(size: 9, weight: .semibold))
+                            .padding(.horizontal, 5)
+                            .padding(.vertical, 1)
+                            .background(Color.accentColor.opacity(0.15))
+                            .foregroundStyle(Color.accentColor)
+                            .clipShape(Capsule())
                     }
-                    // Like a release row: the price sits under the figure on the right.
-                    HStack {
-                        Text("\(producer.sold) sold")
-                            .lineLimit(1)
-                        Spacer()
-                        Text("\(producer.avgHammerSek.formatted()) SEK")
-                            .accessibilityLabel("Average \(producer.avgHammerSek) SEK per bottle")
+                    Spacer()
+                    // The producer's track record against Bukowskis' estimates, the one stats number that predicts.
+                    if let prem = producer.premiumPercent {
+                        // Sign from the rounded value, so a tiny plus never reads "+0%".
+                        Text("\(Int(prem.rounded()) > 0 ? "+" : "")\(Int(prem.rounded()))%")
+                            .font(.caption.weight(.medium))
+                            .foregroundStyle(recordColor(prem))
+                            .accessibilityLabel("\(Int(prem.rounded())) percent versus estimate")
                     }
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
                 }
-            }
-            .padding(.vertical, 8)
-            .padding(.horizontal, 12)
-
-            if isExpanded {
-                ProducerDetail(
-                    producer: producer,
-                    liveLots: liveLots,
-                    vintageIndex: vintageIndex,
-                    expandedLotId: $expandedLotId
-                )
+                // Like a release row: the price sits under the figure on the right.
+                HStack {
+                    Text("\(producer.sold) sold")
+                        .lineLimit(1)
+                    Spacer()
+                    Text("\(producer.avgHammerSek.formatted()) SEK")
+                        .accessibilityLabel("Average \(producer.avgHammerSek) SEK per bottle")
+                }
+                .font(.caption)
+                .foregroundStyle(.secondary)
             }
         }
+        .padding(.vertical, 8)
+        .padding(.horizontal, 12)
     }
 }
 
@@ -593,6 +649,12 @@ struct ProducerDetail: View {
     let liveLots: [LiveWine]
     let vintageIndex: [String: [String: Double]]
     @Binding var expandedLotId: String?
+    /// nil until tapped: opens on the current auction, or on the price history when nothing is for sale.
+    @Binding var pickedTab: DetailTab?
+    let onOpenLink: (URL) -> Void
+    let onAddToCellar: (CellarEntry) -> Void
+
+    enum DetailTab { case auction, history }
 
     private func vintageFactor(for lot: LiveWine) -> Double? {
         guard lot.vintage > 0 else { return nil }
@@ -624,11 +686,6 @@ struct ProducerDetail: View {
                 .foregroundStyle(.tertiary)
         }
     }
-
-    private enum DetailTab { case auction, history }
-
-    // nil until tapped: opens on the current auction, or on the price history when nothing is for sale.
-    @State private var pickedTab: DetailTab?
 
     /// Years with at least one sale; years whose lots all went unsold have no price to show.
     private var soldVintages: [Int] {
@@ -690,7 +747,9 @@ struct ProducerDetail: View {
                             wine: lot,
                             isExpanded: expandedLotId == lot.id,
                             vintageFactor: vintageFactor(for: lot),
-                            trend: lot.estimate_trend ?? 0
+                            trend: lot.estimate_trend ?? 0,
+                            onOpenLink: onOpenLink,
+                            onAddToCellar: onAddToCellar
                         )
                             .contentShape(Rectangle())
                             .onTapGesture {
@@ -754,7 +813,7 @@ struct ProducerDetail: View {
                             }
                             .padding(.horizontal, 28)
                             .padding(.vertical, 4)
-                            .background(isSignal ? ratio.map { vintageFactorColor($0).opacity(0.08) } ?? Color.clear : Color.clear)
+                            .background(isSignal ? ratio.map { vintageFactorColor($0).opacity(0.08) } ?? Color.clear : Color.clear, ignoresSafeAreaEdges: [])
                         }
                     }
                     .padding(.horizontal, -28)
@@ -779,9 +838,8 @@ struct LiveWineRow: View {
     var vintageFactor: Double?
     /// +1 likely above the estimate, -1 likely below, 0 nothing stands out (estimate_trend in the data).
     var trend: Int = 0
-    @EnvironmentObject var cellarService: CellarService
-    @State private var safariURL: URL?
-    @State private var showAddToCellar = false
+    let onOpenLink: (URL) -> Void
+    let onAddToCellar: (CellarEntry) -> Void
 
     /// How strong the year is for the region: green, yellow or red like the Vintage view, grey with too little data.
     private var barColor: Color {
@@ -863,13 +921,13 @@ struct LiveWineRow: View {
 
                     HStack(spacing: 12) {
                         if let url = URL(string: wine.url) {
-                            Button { safariURL = url } label: {
+                            Button { onOpenLink(url) } label: {
                                 Label("Bukowskis", systemImage: "globe")
                                     .font(.caption.weight(.medium))
                             }
                         }
                         Button {
-                            showAddToCellar = true
+                            onAddToCellar(cellarEntry)
                         } label: {
                             Label("Cellar", systemImage: "plus.circle")
                                 .font(.caption.weight(.medium))
@@ -879,19 +937,11 @@ struct LiveWineRow: View {
                 }
                 .padding(.horizontal, 28)
                 .padding(.bottom, 10)
-                .sheet(item: $safariURL) { url in
-                    SafariView(url: url)
-                        .ignoresSafeArea()
-                }
-                .sheet(isPresented: $showAddToCellar) {
-                    WineEditSheet(entry: cellarEntry, isNew: true) { entry in
-                        cellarService.addEntry(entry)
-                    }
-                }
             }
         }
         .background(
-            isExpanded ? barColor.opacity(0.15) : Color.clear
+            isExpanded ? barColor.opacity(0.15) : Color.clear,
+            ignoresSafeAreaEdges: []
         )
     }
 }

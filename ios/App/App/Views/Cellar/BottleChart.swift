@@ -4,7 +4,7 @@ struct BottleChart: View {
     let yearCounts: [String: Int]
     let colorPalette: [String: String]
     @Binding var selectedYear: String?
-    var vertical = false
+    @Environment(\.panesAreSideBySide) private var isSideBySide
 
     private var sortedYears: [(year: String, count: Int)] {
         // "-" holds wines without a year; it sorts after the real years.
@@ -23,14 +23,14 @@ struct BottleChart: View {
     }
 
     var body: some View {
-        if vertical {
+        if isSideBySide {
             verticalChart
         } else {
             horizontalChart
         }
     }
 
-    // MARK: - Horizontal (iPhone)
+    // MARK: - Horizontal (above the list)
 
     private var horizontalChart: some View {
         ScrollView(.horizontal, showsIndicators: false) {
@@ -69,7 +69,7 @@ struct BottleChart: View {
         .contentMargins(.horizontal, 8)
     }
 
-    // MARK: - Vertical (iPad)
+    // MARK: - Vertical (beside the list)
 
     private var verticalChart: some View {
         ScrollView(.vertical, showsIndicators: false) {

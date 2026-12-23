@@ -33,6 +33,7 @@
 		EE000005000000000000EE01 /* WineEditSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE000005000000000000EE02 /* WineEditSheet.swift */; };
 		F1F1F1F22F3A5C2E00F1F1F1 /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = F1F1F1F12F3A5C2E00F1F1F1 /* GoogleService-Info.plist */; };
 		FF000001000000000000FF01 /* SafariView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FF000001000000000000FF00 /* SafariView.swift */; };
+		AA0000D0000000000000AA01 /* SplitPanes.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000D0000000000000AA00 /* SplitPanes.swift */; };
 		WS000001000000000000WS01 /* WineSuggestion.swift in Sources */ = {isa = PBXBuildFile; fileRef = WS000001000000000000WS00 /* WineSuggestion.swift */; };
 /* End PBXBuildFile section */
 
@@ -63,6 +64,7 @@
 		EE000005000000000000EE02 /* WineEditSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WineEditSheet.swift; sourceTree = "<group>"; };
 		F1F1F1F12F3A5C2E00F1F1F1 /* GoogleService-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "GoogleService-Info.plist"; sourceTree = "<group>"; };
 		FF000001000000000000FF00 /* SafariView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SafariView.swift; sourceTree = "<group>"; };
+		AA0000D0000000000000AA00 /* SplitPanes.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SplitPanes.swift; sourceTree = "<group>"; };
 		WS000001000000000000WS00 /* WineSuggestion.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WineSuggestion.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -148,6 +150,7 @@
 			children = (
 				AA000004000000000000AA00 /* ContentView.swift */,
 				FF000001000000000000FF00 /* SafariView.swift */,
+				AA0000D0000000000000AA00 /* SplitPanes.swift */,
 				AA00000F000000000000AA00 /* Release */,
 				DD000003000000000000DD00 /* Auction */,
 				EE000005000000000000EE00 /* Cellar */,
@@ -302,6 +305,7 @@
 				EE000004000000000000EE01 /* CellarTab.swift in Sources */,
 				EE000005000000000000EE01 /* WineEditSheet.swift in Sources */,
 				FF000001000000000000FF01 /* SafariView.swift in Sources */,
+				AA0000D0000000000000AA01 /* SplitPanes.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

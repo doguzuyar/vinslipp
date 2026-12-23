@@ -35,13 +35,8 @@ struct CellarTab: View {
     @State private var showClearConfirm = false
     @State private var showImportConfirm = false
 
-    @Environment(\.horizontalSizeClass) private var horizontalSizeClass
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
-
-    // A narrow iPad window (Slide Over, a small Split View side) is compact and gets the phone layout.
-    private var isSideBySide: Bool {
-        UIDevice.current.userInterfaceIdiom == .pad && horizontalSizeClass == .regular
-    }
+    @Environment(\.verticalSizeClass) private var verticalSizeClass
 
     private var filtered: [CellarEntry] {
         guard let data = cellarService.cellarData else { return [] }
@@ -83,32 +78,11 @@ struct CellarTab: View {
                 VStack(spacing: 0) {
                     historyBar
                     historyList
+                        .safeAreaInset(edge: .bottom) { searchBar }
                 }
             } else if let data = cellarService.cellarData {
-                if isSideBySide {
-                    HStack(alignment: .top, spacing: 0) {
-                        VStack(spacing: 8) {
-                            BottleChart(
-                                yearCounts: showVintage ? data.vintageCounts : data.yearCounts,
-                                colorPalette: showVintage ? data.vintagePalette : data.colorPalette,
-                                selectedYear: $selectedYear,
-                                vertical: true
-                            )
-                            .padding(.horizontal, 12)
-                            .padding(.top, 4)
-
-                            Spacer()
-                            summaryBar(data: data)
-                            sortBar
-                        }
-                        .frame(width: 400)
-
-                        Divider()
-
-                        wineList
-                    }
-                } else {
-                    VStack(spacing: 0) {
+                SplitPanes {
+                    ControlsPane {
                         BottleChart(
                             yearCounts: showVintage ? data.vintageCounts : data.yearCounts,
                             colorPalette: showVintage ? data.vintagePalette : data.colorPalette,
@@ -116,11 +90,13 @@ struct CellarTab: View {
                         )
                         .padding(.horizontal, 12)
                         .padding(.top, 4)
-
+                    } bars: {
                         summaryBar(data: data)
                         sortBar
-                        wineList
                     }
+                } secondary: {
+                    wineList
+                        .safeAreaInset(edge: .bottom) { searchBar }
                 }
             } else if cellarService.isProcessing {
                 VStack {
@@ -130,11 +106,6 @@ struct CellarTab: View {
                 }
             } else {
                 emptyState
-            }
-        }
-        .safeAreaInset(edge: .bottom) {
-            if cellarService.cellarData != nil || (showHistory && cellarService.hasHistory) {
-                searchBar
             }
         }
         .fileImporter(
@@ -275,8 +246,7 @@ struct CellarTab: View {
     // MARK: - Empty State
 
     private var emptyState: some View {
-        VStack(spacing: 16) {
-            Spacer()
+        CenteredPanes(spacing: 16) {
             Image(systemName: "cube.box")
                 .font(.system(size: 48))
                 .foregroundStyle(.secondary)
@@ -321,7 +291,7 @@ struct CellarTab: View {
                         .font(.caption.weight(.medium))
                 }
             }
-
+        } second: {
             VStack(alignment: .leading, spacing: 10) {
                 Text("Ways to build your cellar:")
                     .font(.caption.weight(.semibold))
@@ -356,8 +326,6 @@ struct CellarTab: View {
             }
             .padding(.horizontal, 32)
             .padding(.top, 4)
-
-            Spacer()
         }
     }
 
@@ -436,8 +404,9 @@ struct CellarTab: View {
 
     private func summaryBar(data: CellarData) -> some View {
         Group {
-            // Accessibility text sizes don't fit one row (the iPad column is 400 pt): totals go below.
-            if dynamicTypeSize.isAccessibilitySize {
+            // Accessibility text sizes don't fit one row (the iPad column is 400 pt), nor does
+            // the half width beside the list on a phone held sideways: totals go below.
+            if dynamicTypeSize.isAccessibilitySize || verticalSizeClass == .compact {
                 VStack(alignment: .leading, spacing: 6) {
                     HStack(spacing: 6) {
                         summaryChips
@@ -763,7 +732,8 @@ struct CellarWineRow: View {
             }
         }
         .background(
-            isExpanded ? color.opacity(0.15) : Color.clear
+            isExpanded ? color.opacity(0.15) : Color.clear,
+            ignoresSafeAreaEdges: []
         )
     }
 }
@@ -875,7 +845,7 @@ private struct HistoryWineRow: View {
                 }
             }
         }
-        .background(isExpanded ? Color(.systemGray5).opacity(0.5) : Color.clear)
+        .background(isExpanded ? Color(.systemGray5).opacity(0.5) : Color.clear, ignoresSafeAreaEdges: [])
     }
 }
 

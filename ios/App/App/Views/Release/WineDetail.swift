@@ -18,23 +18,19 @@ struct WineDetail: View {
                         .fixedSize(horizontal: false, vertical: true)
                 }
 
-                HStack(spacing: 12) {
-                    if let url = URL(string: wine.searchLink) {
-                        Button { safariURL = url } label: {
-                            Label("Search", systemImage: "globe")
-                        }
+                // Two rows where the pane is too narrow for all three.
+                ViewThatFits(in: .horizontal) {
+                    HStack(spacing: 12) {
+                        shopButtons
+                        cellarButton
                     }
-                    if let url = URL(string: wine.sbLink) {
-                        Button { safariURL = url } label: {
-                            Label("Systembolaget", systemImage: "cart")
-                        }
+                    VStack(alignment: .leading, spacing: 8) {
+                        HStack(spacing: 12) { shopButtons }
+                        cellarButton
                     }
-                    Button { showAddToCellar = true } label: {
-                        Label("Cellar", systemImage: "plus.circle")
-                    }
-                    Spacer()
                 }
                 .font(.caption.weight(.medium))
+                .frame(maxWidth: .infinity, alignment: .leading)
 
                 HStack(spacing: 16) {
                     if !wine.region.isEmpty {
@@ -82,6 +78,26 @@ struct WineDetail: View {
             ) { entry in
                 cellarService.addEntry(entry)
             }
+        }
+    }
+
+    @ViewBuilder
+    private var shopButtons: some View {
+        if let url = URL(string: wine.searchLink) {
+            Button { safariURL = url } label: {
+                Label("Search", systemImage: "globe")
+            }
+        }
+        if let url = URL(string: wine.sbLink) {
+            Button { safariURL = url } label: {
+                Label("Systembolaget", systemImage: "cart")
+            }
+        }
+    }
+
+    private var cellarButton: some View {
+        Button { showAddToCellar = true } label: {
+            Label("Cellar", systemImage: "plus.circle")
         }
     }
 }

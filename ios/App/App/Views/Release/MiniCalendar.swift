@@ -4,9 +4,9 @@ struct MiniCalendar: View {
     let dateColors: [String: String]
     let filteredDateCounts: [String: Int]
     @Binding var selectedDate: String?
-    var showThreeMonths = false
     @State private var displayMonth = Date()
     @Environment(\.hasTopBand) private var hasTopBand
+    @Environment(\.panesAreSideBySide) private var isSideBySide
 
     // Gregorian like the data's dates, whatever calendar the device uses.
     private let calendar = Calendar(identifier: .gregorian)
@@ -19,14 +19,15 @@ struct MiniCalendar: View {
     }()
 
     var body: some View {
-        if showThreeMonths {
+        if isSideBySide {
             threeMonthView
         } else {
             singleMonthView
+                .offset(y: hasTopBand ? -15 : 0)
         }
     }
 
-    // MARK: - Single Month (iPhone)
+    // MARK: - Single Month (above the list)
 
     private var singleMonthView: some View {
         VStack(spacing: 4) {
@@ -50,7 +51,7 @@ struct MiniCalendar: View {
         }
     }
 
-    // MARK: - Scrollable Months (iPad)
+    // MARK: - Scrollable Months (beside the list)
 
     private var scrollableMonths: [Date] {
         var months: Set<String> = []
@@ -82,7 +83,8 @@ struct MiniCalendar: View {
                 }
                 .padding(.vertical, 8)
             }
-            .onAppear {
+            // After the first layout: in a short space scrolling in onAppear came too early.
+            .task {
                 proxy.scrollTo(currentMonthID, anchor: .center)
             }
         }

@@ -58,52 +58,24 @@ struct ReleaseTab: View {
         return counts
     }
 
-    @Environment(\.horizontalSizeClass) private var horizontalSizeClass
-    @Environment(\.hasTopBand) private var hasTopBand
-
-    // A narrow iPad window (Slide Over, a small Split View side) is compact and gets the phone layout.
-    private var isSideBySide: Bool {
-        UIDevice.current.userInterfaceIdiom == .pad && horizontalSizeClass == .regular
-    }
-
     var body: some View {
         Group {
             if dataService.releaseData != nil {
-                if isSideBySide {
-                    HStack(alignment: .top, spacing: 0) {
-                        VStack(spacing: 8) {
-                            MiniCalendar(
-                                dateColors: dateColors,
-                                filteredDateCounts: filteredDateCounts,
-                                selectedDate: $selectedDate,
-                                showThreeMonths: true
-                            )
-                            .padding(.horizontal, 12)
-
-                            Spacer()
-                            filterBar
-                            sortBar
-                        }
-                        .frame(width: 400)
-
-                        Divider()
-
-                        wineList
-                    }
-                } else {
-                    VStack(spacing: 0) {
+                SplitPanes {
+                    ControlsPane {
                         MiniCalendar(
                             dateColors: dateColors,
                             filteredDateCounts: filteredDateCounts,
                             selectedDate: $selectedDate
                         )
                         .padding(.horizontal, 12)
-                        .offset(y: hasTopBand ? -15 : 0)
-
+                    } bars: {
                         filterBar
                         sortBar
-                        wineList
                     }
+                } secondary: {
+                    wineList
+                        .safeAreaInset(edge: .bottom) { SearchBar(text: $searchText) }
                 }
             } else if dataService.isLoading {
                 VStack {
@@ -124,11 +96,6 @@ struct ReleaseTab: View {
                     }
                     Spacer()
                 }
-            }
-        }
-        .safeAreaInset(edge: .bottom) {
-            if dataService.releaseData != nil {
-                SearchBar(text: $searchText)
             }
         }
         .onAppear {
@@ -296,7 +263,7 @@ struct ReleaseTab: View {
                         }
                         .padding(.horizontal, 16)
                         .padding(.vertical, 10)
-                        .background(Color(.systemGray6).opacity(0.5))
+                        .background(Color(.systemGray6).opacity(0.5), ignoresSafeAreaEdges: [])
                     }
 
                     if showPastReleases {

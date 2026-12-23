@@ -46,9 +46,7 @@ struct ProfileTab: View {
     // MARK: - Signed Out
 
     private var signedOutView: some View {
-        VStack(spacing: 20) {
-            Spacer()
-
+        CenteredPanes(spacing: 20) {
             Image(systemName: "person.circle")
                 .font(.system(size: 56))
                 .foregroundStyle(.secondary)
@@ -63,20 +61,16 @@ struct ProfileTab: View {
                 authManager.signIn()
             }
             .frame(width: 220, height: 44)
-
+        } second: {
             themeButton
             notificationButton
-
-            Spacer()
         }
     }
 
     // MARK: - Signed In
 
     private func signedInView(user: User) -> some View {
-        VStack(spacing: 20) {
-            Spacer()
-
+        CenteredPanes(spacing: 20) {
             let initial = String((user.displayName ?? "?").prefix(1)).uppercased()
             ZStack {
                 Circle()
@@ -97,7 +91,7 @@ struct ProfileTab: View {
             }
 
             cellarSyncStatus
-
+        } second: {
             themeButton
             notificationButton
 
@@ -120,8 +114,6 @@ struct ProfileTab: View {
                     .font(.caption.weight(.medium))
                     .foregroundStyle(.secondary)
             }
-
-            Spacer()
         }
         .alert("Delete Account", isPresented: $showDeleteConfirm) {
             Button("Delete Account", role: .destructive) {

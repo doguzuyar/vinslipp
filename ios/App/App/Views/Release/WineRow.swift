@@ -56,7 +56,8 @@ struct WineRow: View {
             }
         }
         .background(
-            isExpanded ? Color(hex: rowColor).opacity(0.15) : Color.clear
+            isExpanded ? Color(hex: rowColor).opacity(0.15) : Color.clear,
+            ignoresSafeAreaEdges: []
         )
     }
 }
