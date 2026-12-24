@@ -195,7 +195,7 @@ struct AuctionTab: View {
         SplitPanes(
             fitsPrimary: false,
             isCollapsed: !hasDetailPane || dataService.auctionData == nil
-                || (showsVintageTable && vintageRegions.count < 2)
+                || (showsVintageTable ? vintageRegions.count < 2 : selectedProducer == nil)
         ) {
             VStack(spacing: 0) {
                 aggregateContent
@@ -264,11 +264,15 @@ struct AuctionTab: View {
         }
     }
 
+    private var selectedProducer: AuctionProducer? {
+        filtered.first { $0.id == expandedProducerId }
+    }
+
     @ViewBuilder
     private var detailPane: some View {
         if showsVintageTable {
             vintageAnalysisList(regions: Array(vintageRegions.dropFirst()))
-        } else if let producer = filtered.first(where: { $0.id == expandedProducerId }) {
+        } else if let producer = selectedProducer {
             ScrollView {
                 VStack(alignment: .leading, spacing: 12) {
                     Text(producer.name)
@@ -279,9 +283,6 @@ struct AuctionTab: View {
                 .padding(.top, 16)
             }
             .id(producer.id)
-        } else {
-            ContentUnavailableView("No Producer Selected", systemImage: "wineglass")
-                .frame(maxWidth: .infinity, maxHeight: .infinity)
         }
     }
 
@@ -451,32 +452,39 @@ struct AuctionTab: View {
 
     private var producerList: some View {
         let map = liveLotsByProducer
-        return ScrollView {
-            LazyVStack(spacing: 0) {
-                ForEach(filtered) { producer in
-                    let lots = map[normalizedProducerKey(producer.name)] ?? []
-                    let isOpen = expandedProducerId == producer.id
-                    VStack(alignment: .leading, spacing: 0) {
-                        ProducerRow(producer: producer, recentCount: lots.count)
-                        if isOpen && !hasDetailPane {
-                            producerDetail(producer)
+        return ScrollViewReader { proxy in
+            ScrollView {
+                LazyVStack(spacing: 0) {
+                    ForEach(filtered) { producer in
+                        let lots = map[normalizedProducerKey(producer.name)] ?? []
+                        let isOpen = expandedProducerId == producer.id
+                        VStack(alignment: .leading, spacing: 0) {
+                            ProducerRow(producer: producer, recentCount: lots.count)
+                            if isOpen && !hasDetailPane {
+                                producerDetail(producer)
+                            }
                         }
+                        .background(isOpen && hasDetailPane ? Color(.systemGray5) : Color.clear, ignoresSafeAreaEdges: [])
+                        .contentShape(Rectangle())
+                        .onTapGesture { toggleProducer(producer.id) }
+                        Divider().padding(.leading, 28)
                     }
-                    .background(isOpen && hasDetailPane ? Color(.systemGray5) : Color.clear, ignoresSafeAreaEdges: [])
-                    .contentShape(Rectangle())
-                    .onTapGesture { toggleProducer(producer.id) }
-                    Divider().padding(.leading, 28)
                 }
             }
-        }
-        .contentMargins(.bottom, 16)
-        .refreshable {
-            await dataService.loadAuction()
-            await dataService.loadLiveWines()
-        }
-        .overlay {
-            if filtered.isEmpty {
-                NoResultsView(searchText: searchText)
+            .contentMargins(.bottom, 16)
+            .refreshable {
+                await dataService.loadAuction()
+                await dataService.loadLiveWines()
+            }
+            .overlay {
+                if filtered.isEmpty {
+                    NoResultsView(searchText: searchText)
+                }
+            }
+            .onChange(of: selectedProducer?.id) { previous, id in
+                // The detail pane opens over the lower part of the list; keep the tapped row in view.
+                guard hasDetailPane, previous == nil, let id else { return }
+                Task { withAnimation { proxy.scrollTo(id) } }
             }
         }
     }
